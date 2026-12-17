@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "action-button",
+  "title": "Action Button",
+  "description": "High-density workbench button with loading spinner and optional keyboard shortcut hint.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "path": "registry/react/ui/action-button.tsx",
+      "content": "import * as React from \"react\"\nimport { Loader2 } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface ActionButtonProps extends React.ComponentProps<typeof Button> {\n  /** Shows a loading spinner and disables interaction while true. */\n  loading?: boolean\n  /** Optional keyboard shortcut label rendered as a compact kbd pill (e.g. \"⌘S\"). */\n  shortcut?: string\n}\n\nexport function ActionButton({\n  loading = false,\n  shortcut,\n  disabled,\n  className,\n  children,\n  ...props\n}: ActionButtonProps) {\n  return (\n    <Button\n      disabled={disabled || loading}\n      aria-busy={loading || undefined}\n      className={cn(\"h-8 gap-1.5 px-2.5 text-xs font-medium\", className)}\n      {...props}\n    >\n      {loading ? (\n        <Loader2 className=\"size-3.5 animate-spin\" aria-hidden=\"true\" />\n      ) : null}\n      <span>{children}</span>\n      {shortcut ? (\n        <kbd className=\"pointer-events-none ml-1 inline-flex h-4 items-center rounded border border-current/20 bg-current/10 px-1 font-mono text-[10px] leading-none opacity-75\">\n          {shortcut}\n        </kbd>\n      ) : null}\n    </Button>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

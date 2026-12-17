@@ -1,0 +1,8 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "quiteer-registry",
+  "homepage": "https://github.com/TaiAiAc/quiteer-registry",
+  "include": [
+    "registry/react/registry.json"
+  ]
+}

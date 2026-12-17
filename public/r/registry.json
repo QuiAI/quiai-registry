@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "quiteer-registry",
+  "homepage": "https://github.com/TaiAiAc/quiteer-registry",
+  "items": [
+    {
+      "name": "action-button",
+      "title": "Action Button",
+      "description": "High-density workbench button with loading spinner and optional keyboard shortcut hint.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/action-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    }
+  ]
+}
