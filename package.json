@@ -35,6 +35,13 @@
     "shadcn": "latest",
     "tailwindcss": "^4.1.7",
     "typescript": "^5.8.3",
-    "vite": "^6.3.5"
+    "vite": "^6.3.5",
+    "@tanstack/react-table": "^8.21.0",
+    "react-dropzone": "^14.3.8"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
   }
 }

@@ -20,6 +20,37 @@
         }
       ],
       "type": "registry:ui"
+    },
+    {
+      "name": "data-table",
+      "title": "Standard Admin DataTable",
+      "description": "TanStack Table 强类型后台标准表格（内置加载态、空态、错误重试与 data-testid 锚点）。",
+      "dependencies": [
+        "@tanstack/react-table"
+      ],
+      "files": [
+        {
+          "path": "registry/react/blocks/data-table.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:block"
+    },
+    {
+      "name": "file-upload",
+      "title": "Standard Admin FileUpload",
+      "description": "react-dropzone 后台标准拖拽上传区块（内置大小校验、错误提示与 data-testid）。",
+      "dependencies": [
+        "react-dropzone",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/react/blocks/file-upload.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:block"
     }
   ]
 }
