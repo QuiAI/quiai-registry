@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "quiteer-registry",
-  "homepage": "https://github.com/TaiAiAc/quiteer-registry",
+  "name": "quiai-registry",
+  "homepage": "https://github.com/QuiAI/quiai-registry",
   "items": [
     {
       "name": "data-table",

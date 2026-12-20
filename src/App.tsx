@@ -18,7 +18,7 @@ export function App() {
     <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-6 px-6 py-10">
       <header className="space-y-1 border-b pb-4">
         <h1 className="text-base font-semibold tracking-tight">
-          quiteer-registry
+          quiai-registry
         </h1>
         <p className="text-xs text-muted-foreground">
           高密度桌面端 / 开发者工具私有 shadcn 组件源本地预览
@@ -34,7 +34,7 @@ export function App() {
             </p>
           </div>
           <code className="rounded bg-muted px-2 py-0.5 text-[11px]">
-            @quiteer/action-button
+            @quiai/action-button
           </code>
         </div>
 

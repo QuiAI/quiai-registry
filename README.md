@@ -1,11 +1,11 @@
-# quiteer-registry
+# quiai-registry
 
 个人高密度桌面端 / 开发者工具风格的 **shadcn 私有组件源（Private Registry）**，基于 `pnpm` + `TypeScript`（严格模式）+ `Vite` + `React` + `Tailwind CSS`。
 
 ## 目录结构
 
 ```text
-quiteer-registry/
+quiai-registry/
 ├── registry.json               # 根清单（include 聚合各框架子清单）
 ├── registry/
 │   └── react/
@@ -41,7 +41,7 @@ pnpm check
 
 ### 方式一：通过 GitHub Raw + PAT 远程拉取（推荐，零服务器）
 
-1. 在 GitHub 生成一个 Fine-grained Personal Access Token，仅授予 `TaiAiAc/quiteer-registry` 仓库的 **Contents: Read-only** 权限。
+1. 在 GitHub 生成一个 Fine-grained Personal Access Token，仅授予 `QuiAI/quiai-registry` 仓库的 **Contents: Read-only** 权限。
 2. 在消费项目的 `.env.local`（不要提交到 Git）中写入：
 
 ```bash
@@ -54,7 +54,7 @@ QUITEER_REGISTRY_TOKEN=github_pat_xxxxxxxxx
 {
   "registries": {
     "@quiteer": {
-      "url": "https://raw.githubusercontent.com/TaiAiAc/quiteer-registry/main/public/r/{name}.json",
+      "url": "https://raw.githubusercontent.com/QuiAI/quiai-registry/main/public/r/{name}.json",
       "headers": {
         "Authorization": "Bearer ${QUITEER_REGISTRY_TOKEN}"
       }
@@ -66,7 +66,7 @@ QUITEER_REGISTRY_TOKEN=github_pat_xxxxxxxxx
 4. 执行 CLI 一键拉取：
 
 ```bash
-pnpm dlx shadcn@latest add @quiteer/action-button
+pnpm dlx shadcn@latest add @quiai/action-button
 ```
 
 ### 方式二：本机联调拉取（免 Token）
