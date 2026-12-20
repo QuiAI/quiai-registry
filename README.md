@@ -48,12 +48,12 @@ pnpm check
 QUITEER_REGISTRY_TOKEN=github_pat_xxxxxxxxx
 ```
 
-3. 在消费项目的 `components.json` 中添加 `registries`：
+3. 在消费项目的 `components.json` 中配置 `registries`。已有项目可并列保留 `@quiteer`，使用相同的 URL 和请求头：
 
 ```json
 {
   "registries": {
-    "@quiteer": {
+    "@quiai": {
       "url": "https://raw.githubusercontent.com/QuiAI/quiai-registry/main/public/r/{name}.json",
       "headers": {
         "Authorization": "Bearer ${QUITEER_REGISTRY_TOKEN}"
