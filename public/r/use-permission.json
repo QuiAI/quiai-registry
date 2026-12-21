@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-permission",
+  "title": "usePermission",
+  "description": "权限判断。依据当前权限控制界面元素的显示和可用状态。",
+  "files": [
+    {
+      "path": "registry/react/hooks/use-permission.ts",
+      "content": "\"use client\"\n\nimport { useCallback, useMemo } from \"react\"\n\n/** 用于控制界面可见性。多项权限默认满足任意一项即可。 */\nexport function usePermission(granted: readonly string[], allowAll = false) {\n  const permissions = useMemo(() => new Set(granted), [granted])\n  const hasPermission = useCallback(\n    (required: string | readonly string[], mode: \"any\" | \"all\" = \"any\") => {\n      if (allowAll) return true\n      if (typeof required === \"string\") return permissions.has(required)\n      if (!required.length) return false\n      return mode === \"all\"\n        ? required.every(key => permissions.has(key))\n        : required.some(key => permissions.has(key))\n    },\n    [permissions, allowAll]\n  )\n\n  return { hasPermission }\n}\n",
+      "type": "registry:hook"
+    }
+  ],
+  "type": "registry:hook"
+}

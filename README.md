@@ -76,3 +76,40 @@ pnpm dlx shadcn@latest add @quiai/action-button
 ```bash
 pnpm dlx shadcn@latest add http://localhost:5173/r/action-button.json
 ```
+
+## ThemeConfig 主题配置
+
+[本地交互预览](http://127.0.0.1:5173/#theme-config) · [区块入口](registry/react/blocks/theme-config/index.ts) · [安装产物](public/r/theme-config.json)
+
+区块基于 Soybean Admin 2.3.1 的主题抽屉和配置结构，适用于 React、Vite 和 Tailwind CSS 4。它独立于轻量的 `settings-drawer`。修改源码后运行 `pnpm check` 重新生成清单。
+
+在使用方安装本地构建产物。发布到已配置的私有源后也可以使用 `@quiai/theme-config`。
+
+```sh
+pnpm dlx shadcn@latest add http://127.0.0.1:5173/r/theme-config.json
+```
+
+在全局 CSS 的 Tailwind 导入后追加下面的导入。路径以 `src/styles/globals.css` 为例。
+
+```css
+@import '../components/theme-config/theme.css';
+```
+
+在根组件挂载一次 Sonner 的 `Toaster`。已有布局可以直接把 `<ThemeConfig userName={userName} />` 放在工具栏，并通过 `useThemeConfig(s => s.settings)` 读取设置。需要布局、菜单和页签联动时，按下面的方式接入。第一个页面作为固定首页。
+
+```tsx
+import { ThemeConfig, ThemeLayout } from '@/components/theme-config'
+
+<ThemeLayout
+  title="Soybean 管理系统"
+  pages={[{ id: '/', label: '首页' }]}
+  active={pathname}
+  onNavigate={navigate}
+  userName={userName}
+  themeConfig={<ThemeConfig userName={userName} />}
+>
+  {children}
+</ThemeLayout>
+```
+
+`ThemeConfig` 支持 `defaultOpen` 和受控的 `open`、`onOpenChange`。复制配置会输出可用于替换 `settings/theme.ts` 中 `themeSettings` 的对象。浏览器使用 `quiai-theme-v2` 保存偏好和可选的标签缓存。切页动画依赖宿主路由启用 View Transitions。亮暗切换的圆形过渡会尊重系统减少动态效果的设置。

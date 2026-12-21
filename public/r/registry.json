@@ -4,6 +4,21 @@
   "homepage": "https://github.com/QuiAI/quiai-registry",
   "items": [
     {
+      "name": "loading",
+      "title": "Loading",
+      "description": "统一的内容区加载状态和按钮加载图标。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/loading.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
       "name": "action-button",
       "title": "Action Button",
       "description": "High-density workbench button with loading spinner and optional keyboard shortcut hint.",
@@ -17,23 +32,766 @@
         {
           "path": "registry/react/ui/action-button.tsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "registry/react/ui/loading.tsx",
+          "type": "registry:component"
         }
       ],
       "type": "registry:ui"
     },
     {
       "name": "data-table",
-      "title": "Standard Admin DataTable",
-      "description": "TanStack Table 强类型后台标准表格（内置加载态、空态、错误重试与 data-testid 锚点）。",
+      "title": "DataTable",
+      "description": "数据表格。支持分页、行选择和自定义操作列，内置加载、空数据与错误重试状态。",
       "dependencies": [
+        "lucide-react",
+        "radix-ui",
         "@tanstack/react-table"
+      ],
+      "registryDependencies": [
+        "button"
       ],
       "files": [
         {
           "path": "registry/react/blocks/data-table.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "registry/react/ui/loading.tsx",
+          "type": "registry:component"
         }
       ],
+      "type": "registry:block"
+    },
+    {
+      "name": "table-toolbar",
+      "title": "TableToolbar",
+      "description": "表格工具栏。组合搜索、新增、批量操作、刷新和导出。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/react/blocks/table-toolbar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/react/ui/loading.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:block"
+    },
+    {
+      "name": "column-settings",
+      "title": "ColumnSettings",
+      "description": "列设置。勾选可见列，拖动手柄调整列的展示顺序。",
+      "dependencies": [
+        "@dnd-kit/core",
+        "@dnd-kit/sortable",
+        "@dnd-kit/utilities",
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/react/blocks/column-settings.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:block"
+    },
+    {
+      "name": "form-dialog",
+      "title": "FormDialog",
+      "description": "表单弹窗。在同一个弹窗中处理新增、编辑、表单校验与异步提交。",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/react/blocks/form-dialog.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/react/ui/loading.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:block"
+    },
+    {
+      "name": "confirm-action",
+      "title": "ConfirmAction",
+      "description": "操作确认。为删除等操作提供二次确认与提交反馈。",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/confirm-action.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/react/ui/loading.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "loading-empty-wrapper",
+      "title": "LoadingEmptyWrapper",
+      "description": "加载与空状态。统一展示加载、空数据和错误重试状态。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/loading-empty-wrapper.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/react/ui/loading.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "icon-picker",
+      "title": "IconPicker",
+      "description": "图标选择器。按名称搜索图标，预览并选择需要的图标。",
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/icon-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "icon-button",
+      "title": "IconButton",
+      "description": "图标按钮。带悬浮提示与无障碍标签的紧凑操作按钮。",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/icon-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "status-badge",
+      "title": "StatusBadge",
+      "description": "状态标签。用一致的颜色和文本区分业务状态。",
+      "files": [
+        {
+          "path": "registry/react/ui/status-badge.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "page-tabs",
+      "title": "PageTabs",
+      "description": "多页签。同时打开多个页面，右键刷新或批量关闭页签。",
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "registry/react/blocks/page-tabs.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:block"
+    },
+    {
+      "name": "command-palette",
+      "title": "CommandPalette",
+      "description": "命令面板。搜索组件，使用方向键选择，按 Enter 打开。",
+      "dependencies": [
+        "cmdk",
+        "lucide-react",
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "registry/react/blocks/command-palette.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:block"
+    },
+    {
+      "name": "admin-layout",
+      "title": "AdminLayout",
+      "description": "后台布局。组合顶栏、侧栏、页签和内容区，支持折叠与移动端导航。",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/react/blocks/admin-layout.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:block"
+    },
+    {
+      "name": "navigation-menu",
+      "title": "NavigationMenu",
+      "description": "导航菜单。展示多级导航，切换内嵌、折叠和混合模式。",
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "registry/react/blocks/navigation-menu.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:block"
+    },
+    {
+      "name": "breadcrumb-menu",
+      "title": "BreadcrumbMenu",
+      "description": "面包屑。沿路径返回上级，或通过下拉菜单切换同级页面。",
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/breadcrumb-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "notification-center",
+      "title": "NotificationCenter",
+      "description": "消息中心。分类查看未读消息，支持标记已读与清空。",
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/notification-center.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "user-menu",
+      "title": "UserMenu",
+      "description": "用户菜单。在头像菜单中展示身份信息与账号操作。",
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/user-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "fullscreen-button",
+      "title": "FullscreenButton",
+      "description": "全屏按钮。进入或退出浏览器全屏，同步显示当前状态。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/fullscreen-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "theme-switcher",
+      "title": "ThemeSwitcher",
+      "description": "主题切换。以点击位置为中心，切换整个页面的明暗主题。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/theme-switcher.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "color-picker",
+      "title": "ColorPicker",
+      "description": "颜色选择器。从预设色板选色，或输入自定义颜色。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/color-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "settings-drawer",
+      "title": "SettingsDrawer",
+      "description": "设置抽屉。调整主题和布局，预览、复制或重置配置。",
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/react/blocks/settings-drawer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:block"
+    },
+    {
+      "name": "count-to",
+      "title": "CountTo",
+      "description": "数字动画。为数值变化添加过渡动画，支持精度与格式设置。",
+      "files": [
+        {
+          "path": "registry/react/ui/count-to.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "statistic-card",
+      "title": "StatisticCard",
+      "description": "指标卡片。展示核心数据和变化趋势。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/statistic-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "exception-page",
+      "title": "ExceptionPage",
+      "description": "异常页面。展示 403、404、500 页面及对应的恢复操作。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/react/blocks/exception-page.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:block"
+    },
+    {
+      "name": "app-loading",
+      "title": "AppLoading",
+      "description": "应用加载。在应用初始化时显示品牌标识和加载进度。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/app-loading.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/react/ui/loading.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "chart",
+      "title": "Chart",
+      "description": "图表。响应容器尺寸与主题变化，悬停查看数据详情。",
+      "dependencies": [
+        "recharts"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "use-table",
+      "title": "useTable",
+      "description": "表格请求。管理异步分页请求、参数更新、结果转换与刷新。",
+      "files": [
+        {
+          "path": "registry/react/hooks/use-table.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "type": "registry:hook"
+    },
+    {
+      "name": "use-countdown",
+      "title": "useCountdown",
+      "description": "倒计时。控制倒计时的启动、暂停和重置。",
+      "files": [
+        {
+          "path": "registry/react/hooks/use-countdown.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "type": "registry:hook"
+    },
+    {
+      "name": "use-permission",
+      "title": "usePermission",
+      "description": "权限判断。依据当前权限控制界面元素的显示和可用状态。",
+      "files": [
+        {
+          "path": "registry/react/hooks/use-permission.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "type": "registry:hook"
+    },
+    {
+      "name": "use-boolean",
+      "title": "useBoolean",
+      "description": "布尔状态。使用独立的开、关和切换操作管理布尔值。",
+      "files": [
+        {
+          "path": "registry/react/hooks/use-boolean.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "type": "registry:hook"
+    },
+    {
+      "name": "use-loading",
+      "title": "useLoading",
+      "description": "异步加载。跟踪异步任务的执行状态，支持并发操作。",
+      "files": [
+        {
+          "path": "registry/react/hooks/use-loading.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "type": "registry:hook"
+    },
+    {
+      "name": "theme-config",
+      "title": "ThemeConfig",
+      "description": "Soybean Admin 主题配置。支持独立主题抽屉、六种布局、三种主题模式、主题预设、水印、页签、动画和配置持久化。",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react",
+        "zustand",
+        "usehooks-ts",
+        "sonner",
+        "tw-animate-css"
+      ],
+      "files": [
+        {
+          "path": "registry/react/blocks/theme-config/LICENSE.md",
+          "type": "registry:file",
+          "target": "src/components/theme-config/LICENSE.md"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/admin-layout.tsx",
+          "type": "registry:component",
+          "target": "src/components/theme-config/admin-layout.tsx"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/components/page-tabs-chrome.svg",
+          "type": "registry:file",
+          "target": "src/components/theme-config/components/page-tabs-chrome.svg"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/components/page-tabs-close.svg",
+          "type": "registry:file",
+          "target": "src/components/theme-config/components/page-tabs-close.svg"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/components/page-tabs.css",
+          "type": "registry:file",
+          "target": "src/components/theme-config/components/page-tabs.css"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/components/page-tabs.tsx",
+          "type": "registry:component",
+          "target": "src/components/theme-config/components/page-tabs.tsx"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/header-tools.tsx",
+          "type": "registry:component",
+          "target": "src/components/theme-config/header-tools.tsx"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/icons/ant-design-close-outlined.svg",
+          "type": "registry:file",
+          "target": "src/components/theme-config/icons/ant-design-close-outlined.svg"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/icons/ant-design-column-width-outlined.svg",
+          "type": "registry:file",
+          "target": "src/components/theme-config/icons/ant-design-column-width-outlined.svg"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/icons/ant-design-line-outlined.svg",
+          "type": "registry:file",
+          "target": "src/components/theme-config/icons/ant-design-line-outlined.svg"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/icons/ant-design-reload-outlined.svg",
+          "type": "registry:file",
+          "target": "src/components/theme-config/icons/ant-design-reload-outlined.svg"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/icons/color-swatch-line.svg",
+          "type": "registry:file",
+          "target": "src/components/theme-config/icons/color-swatch-line.svg"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/icons/hdr-auto.svg",
+          "type": "registry:file",
+          "target": "src/components/theme-config/icons/hdr-auto.svg"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/icons/logo.svg",
+          "type": "registry:file",
+          "target": "src/components/theme-config/icons/logo.svg"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/icons/mdi-format-horizontal-align-left.svg",
+          "type": "registry:file",
+          "target": "src/components/theme-config/icons/mdi-format-horizontal-align-left.svg"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/icons/mdi-format-horizontal-align-right.svg",
+          "type": "registry:file",
+          "target": "src/components/theme-config/icons/mdi-format-horizontal-align-right.svg"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/icons/mdi-refresh.svg",
+          "type": "registry:file",
+          "target": "src/components/theme-config/icons/mdi-refresh.svg"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/icons/nightlight-rounded.svg",
+          "type": "registry:file",
+          "target": "src/components/theme-config/icons/nightlight-rounded.svg"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/icons/sunny.svg",
+          "type": "registry:file",
+          "target": "src/components/theme-config/icons/sunny.svg"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/index.ts",
+          "type": "registry:file",
+          "target": "src/components/theme-config/index.ts"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/mask-icon.tsx",
+          "type": "registry:component",
+          "target": "src/components/theme-config/mask-icon.tsx"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/navigation.tsx",
+          "type": "registry:component",
+          "target": "src/components/theme-config/navigation.tsx"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/preferences.ts",
+          "type": "registry:file",
+          "target": "src/components/theme-config/preferences.ts"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/settings-colors.tsx",
+          "type": "registry:component",
+          "target": "src/components/theme-config/settings-colors.tsx"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/settings-controls.tsx",
+          "type": "registry:component",
+          "target": "src/components/theme-config/settings-controls.tsx"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/settings-data.ts",
+          "type": "registry:file",
+          "target": "src/components/theme-config/settings-data.ts"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/settings-panels.tsx",
+          "type": "registry:component",
+          "target": "src/components/theme-config/settings-panels.tsx"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/settings.tsx",
+          "type": "registry:component",
+          "target": "src/components/theme-config/settings.tsx"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/settings/color-space.ts",
+          "type": "registry:file",
+          "target": "src/components/theme-config/settings/color-space.ts"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/settings/en-us.json",
+          "type": "registry:file",
+          "target": "src/components/theme-config/settings/en-us.json"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/settings/palette.ts",
+          "type": "registry:file",
+          "target": "src/components/theme-config/settings/palette.ts"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/settings/preset/azir.json",
+          "type": "registry:file",
+          "target": "src/components/theme-config/settings/preset/azir.json"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/settings/preset/compact.json",
+          "type": "registry:file",
+          "target": "src/components/theme-config/settings/preset/compact.json"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/settings/preset/dark.json",
+          "type": "registry:file",
+          "target": "src/components/theme-config/settings/preset/dark.json"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/settings/preset/default.json",
+          "type": "registry:file",
+          "target": "src/components/theme-config/settings/preset/default.json"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/settings/recommend.ts",
+          "type": "registry:file",
+          "target": "src/components/theme-config/settings/recommend.ts"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/settings/theme.ts",
+          "type": "registry:file",
+          "target": "src/components/theme-config/settings/theme.ts"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/settings/zh-cn.json",
+          "type": "registry:file",
+          "target": "src/components/theme-config/settings/zh-cn.json"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/theme-color-picker.tsx",
+          "type": "registry:component",
+          "target": "src/components/theme-config/theme-color-picker.tsx"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/theme-layout.tsx",
+          "type": "registry:component",
+          "target": "src/components/theme-config/theme-layout.tsx"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/theme-transition.ts",
+          "type": "registry:file",
+          "target": "src/components/theme-config/theme-transition.ts"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/theme.css",
+          "type": "registry:file",
+          "target": "src/components/theme-config/theme.css"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/use-basic-layout.ts",
+          "type": "registry:file",
+          "target": "src/components/theme-config/use-basic-layout.ts"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/watermark.tsx",
+          "type": "registry:component",
+          "target": "src/components/theme-config/watermark.tsx"
+        },
+        {
+          "path": "registry/react/ui/loading.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "在全局 CSS 的 @import \"tailwindcss\" 后引入 src/components/theme-config/theme.css。独立挂载 ThemeConfig 或传给 ThemeLayout 的 themeConfig 属性。在应用根节点挂载 Sonner Toaster。",
       "type": "registry:block"
     },
     {

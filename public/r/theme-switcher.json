@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-switcher",
+  "title": "ThemeSwitcher",
+  "description": "主题切换。以点击位置为中心，切换整个页面的明暗主题。",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "path": "registry/react/ui/theme-switcher.tsx",
+      "content": "\"use client\"\n\nimport { useEffect, useState } from \"react\"\nimport { flushSync } from \"react-dom\"\nimport { Moon, Sun } from \"lucide-react\"\nimport { Button } from \"@/components/ui/button\"\n\nexport interface ThemeSwitcherProps {\n  dark?: boolean\n  onDarkChange?: (dark: boolean) => void\n  animate?: boolean\n}\n\nexport function ThemeSwitcher({ dark, onDarkChange, animate = true }: ThemeSwitcherProps) {\n  const [internal, setInternal] = useState(() =>\n    typeof document !== \"undefined\" && document.documentElement.classList.contains(\"dark\")\n  )\n  const active = dark ?? internal\n  useEffect(() => {\n    if (dark === undefined) document.documentElement.classList.toggle(\"dark\", internal)\n  }, [dark, internal])\n\n  const label = active ? \"切换到浅色模式\" : \"切换到深色模式\"\n  function change() {\n    if (dark === undefined) setInternal(!active)\n    onDarkChange?.(!active)\n  }\n\n  return (\n    <Button type=\"button\" variant=\"ghost\" size=\"icon\" title={label} aria-label={label}\n      onClick={event => {\n        if (!animate || !document.startViewTransition || matchMedia(\"(prefers-reduced-motion: reduce)\").matches) {\n          change()\n          return\n        }\n        const { clientX: x, clientY: y } = event\n        const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))\n        const transition = document.startViewTransition(() => flushSync(change))\n        transition.ready.then(() => {\n          document.documentElement.animate({\n            clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`],\n            opacity: [1, 1],\n          }, { duration: 320, easing: \"ease-out\", pseudoElement: \"::view-transition-new(root)\" })\n        }).catch(() => { /* A subsequent toggle may skip this transition. */ })\n      }}>\n      {active ? <Sun /> : <Moon />}\n    </Button>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

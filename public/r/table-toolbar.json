@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table-toolbar",
+  "title": "TableToolbar",
+  "description": "表格工具栏。组合搜索、新增、批量操作、刷新和导出。",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "path": "registry/react/blocks/table-toolbar.tsx",
+      "content": "'use client'\n\nimport type { ReactNode } from 'react'\nimport { Download, Plus, RefreshCw, Search, Trash2, X } from 'lucide-react'\nimport { Button } from '@/components/ui/button'\nimport { Loading } from '@/components/loading'\nimport { cn } from '@/lib/utils'\n\nexport interface TableToolbarProps {\n  search?: string\n  onSearchChange?: (value: string) => void\n  placeholder?: string\n  selectedCount?: number\n  onDelete?: () => void\n  onExport?: () => void\n  onRefresh?: () => void\n  refreshing?: boolean\n  onAdd?: () => void\n  addLabel?: string\n  children?: ReactNode\n  className?: string\n  testId?: string\n}\n\nexport function TableToolbar({\n  search = '',\n  onSearchChange,\n  placeholder = '搜索…',\n  selectedCount = 0,\n  onDelete,\n  onExport,\n  onRefresh,\n  refreshing,\n  onAdd,\n  addLabel = '新增',\n  children,\n  className,\n  testId = 'table-toolbar',\n}: TableToolbarProps) {\n  return (\n    <div\n      role=\"group\"\n      aria-label=\"表格工具栏\"\n      data-testid={testId}\n      className={cn('flex flex-wrap items-center gap-2', className)}\n    >\n      {onSearchChange && (\n        <div className=\"flex h-9 w-full items-center gap-2 rounded-md border bg-background px-3 text-muted-foreground shadow-xs focus-within:ring-2 focus-within:ring-ring/50 sm:w-64\">\n          <Search className=\"size-4 shrink-0\" aria-hidden />\n          <input\n            value={search}\n            onChange={(event) => onSearchChange(event.target.value)}\n            aria-label={placeholder}\n            placeholder={placeholder}\n            className=\"min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground\"\n          />\n          {search && (\n            <button\n              type=\"button\"\n              aria-label=\"清空搜索\"\n              onClick={() => onSearchChange('')}\n              className=\"hover:text-foreground\"\n            >\n              <X className=\"size-4\" />\n            </button>\n          )}\n        </div>\n      )}\n      <div className=\"ml-auto flex flex-wrap items-center justify-end gap-2\">\n        {selectedCount > 0 && onDelete && (\n          <Button\n            type=\"button\"\n            variant=\"outline\"\n            className=\"text-destructive hover:text-destructive\"\n            onClick={onDelete}\n          >\n            <Trash2 />\n            批量删除 ({selectedCount})\n          </Button>\n        )}\n        {onRefresh && (\n          <Button\n            type=\"button\"\n            variant=\"outline\"\n            size=\"icon\"\n            aria-label=\"刷新\"\n            title=\"刷新\"\n            disabled={refreshing}\n            aria-busy={refreshing}\n            onClick={onRefresh}\n          >\n            {refreshing ? <Loading iconOnly /> : <RefreshCw />}\n          </Button>\n        )}\n        {onExport && (\n          <Button\n            type=\"button\"\n            variant=\"outline\"\n            size=\"icon\"\n            aria-label=\"导出 CSV\"\n            title=\"导出 CSV\"\n            onClick={onExport}\n          >\n            <Download />\n          </Button>\n        )}\n        {children}\n        {onAdd && (\n          <Button type=\"button\" onClick={onAdd}>\n            <Plus />\n            {addLabel}\n          </Button>\n        )}\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "registry/react/ui/loading.tsx",
+      "content": "import { LoaderCircle } from 'lucide-react'\nimport { cn } from '@/lib/utils'\n\ninterface LoadingProps {\n  text?: string\n  iconOnly?: boolean\n  className?: string\n}\n\nexport function Loading({ text = '正在加载…', iconOnly = false, className }: LoadingProps) {\n  const spinner = (\n    <LoaderCircle\n      data-slot=\"loading-spinner\"\n      aria-hidden\n      className={cn(\n        'shrink-0 motion-safe:animate-spin',\n        iconOnly ? 'size-4' : 'size-5',\n        iconOnly && className,\n      )}\n    />\n  )\n  if (iconOnly) return spinner\n\n  return (\n    <div\n      data-slot=\"loading\"\n      role=\"status\"\n      className={cn(\n        'flex flex-col items-center justify-center gap-2 text-center text-sm text-muted-foreground',\n        className,\n      )}\n    >\n      {spinner}\n      <span className=\"wrap-anywhere\">{text}</span>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

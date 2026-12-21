@@ -1,11 +1,12 @@
-import { StrictMode } from "react"
+import { StrictMode, lazy, Suspense } from "react"
 import { createRoot } from "react-dom/client"
 
-import { App } from "./App"
-import "./index.css"
+const App = lazy(() => new URLSearchParams(location.search).get("preview") === "theme-config"
+  ? import("./ThemeConfigDemo")
+  : import("./App").then(module => ({default: module.App})))
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <App />
+    <Suspense fallback={null}><App /></Suspense>
   </StrictMode>
 )

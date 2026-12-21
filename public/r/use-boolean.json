@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-boolean",
+  "title": "useBoolean",
+  "description": "布尔状态。使用独立的开、关和切换操作管理布尔值。",
+  "files": [
+    {
+      "path": "registry/react/hooks/use-boolean.ts",
+      "content": "\"use client\"\n\nimport { useCallback, useState } from \"react\"\n\nexport function useBoolean(initialValue = false) {\n  const [value, setValue] = useState(initialValue)\n  const setTrue = useCallback(() => setValue(true), [])\n  const setFalse = useCallback(() => setValue(false), [])\n  const toggle = useCallback(() => setValue(previous => !previous), [])\n\n  return { value, setValue, setTrue, setFalse, toggle }\n}\n",
+      "type": "registry:hook"
+    }
+  ],
+  "type": "registry:hook"
+}

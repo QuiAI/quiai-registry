@@ -1,6 +1,6 @@
 import { Upload } from 'lucide-react'
 import { type Accept, useDropzone } from 'react-dropzone'
-import { cn } from '@/sdk'
+import { cn } from '@/lib/utils'
 
 export interface FileUploadProps {
   onFilesAccepted: (files: File[]) => void

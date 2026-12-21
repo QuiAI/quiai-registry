@@ -4,21 +4,6 @@
   "homepage": "https://github.com/QuiAI/quiai-registry",
   "items": [
     {
-      "name": "data-table",
-      "type": "registry:block",
-      "title": "Standard Admin DataTable",
-      "description": "TanStack Table 强类型后台标准表格（内置加载态、空态、错误重试与 data-testid 锚点）。",
-      "dependencies": [
-        "@tanstack/react-table"
-      ],
-      "files": [
-        {
-          "path": "registry/react/blocks/data-table.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
       "name": "file-upload",
       "type": "registry:block",
       "title": "Standard Admin FileUpload",

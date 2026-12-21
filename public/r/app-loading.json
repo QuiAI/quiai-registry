@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "app-loading",
+  "title": "AppLoading",
+  "description": "应用加载。在应用初始化时显示品牌标识和加载进度。",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "registry/react/ui/app-loading.tsx",
+      "content": "import type { ReactNode } from \"react\"\nimport { Loading } from \"@/components/loading\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface AppLoadingProps {\n  logo?: ReactNode\n  title?: ReactNode\n  message?: string\n  progress?: number\n  fullscreen?: boolean\n  className?: string\n}\n\nexport function AppLoading({\n  logo, title, message, progress, fullscreen = true, className,\n}: AppLoadingProps) {\n  const percent = progress !== undefined && Number.isFinite(progress)\n    ? Math.max(0, Math.min(100, Math.round(progress)))\n    : undefined\n\n  return (\n    <div\n      data-testid=\"app-loading\"\n      className={cn(\n        \"flex flex-col items-center justify-center gap-4 bg-background p-6 text-foreground\",\n        fullscreen && \"fixed inset-0 z-50\",\n        className,\n      )}\n    >\n      {logo}\n      {title && <h2 className=\"text-base font-semibold tracking-tight\">{title}</h2>}\n      {percent === 100 ? (\n        <span role=\"status\" className=\"text-sm text-muted-foreground\">{message ?? \"加载完成\"}</span>\n      ) : (\n        <Loading text={message} />\n      )}\n      {percent !== undefined && (\n        <span role=\"progressbar\" aria-label={message ?? \"加载进度\"} aria-valuenow={percent}\n          className=\"text-xs text-muted-foreground tabular-nums\">\n          {percent}%\n        </span>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/react/ui/loading.tsx",
+      "content": "import { LoaderCircle } from 'lucide-react'\nimport { cn } from '@/lib/utils'\n\ninterface LoadingProps {\n  text?: string\n  iconOnly?: boolean\n  className?: string\n}\n\nexport function Loading({ text = '正在加载…', iconOnly = false, className }: LoadingProps) {\n  const spinner = (\n    <LoaderCircle\n      data-slot=\"loading-spinner\"\n      aria-hidden\n      className={cn(\n        'shrink-0 motion-safe:animate-spin',\n        iconOnly ? 'size-4' : 'size-5',\n        iconOnly && className,\n      )}\n    />\n  )\n  if (iconOnly) return spinner\n\n  return (\n    <div\n      data-slot=\"loading\"\n      role=\"status\"\n      className={cn(\n        'flex flex-col items-center justify-center gap-2 text-center text-sm text-muted-foreground',\n        className,\n      )}\n    >\n      {spinner}\n      <span className=\"wrap-anywhere\">{text}</span>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,7 +1,7 @@
 import * as React from "react"
-import { Loader2 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { Loading } from "@/components/loading"
 import { cn } from "@/lib/utils"
 
 export interface ActionButtonProps extends React.ComponentProps<typeof Button> {
@@ -26,9 +26,7 @@ export function ActionButton({
       className={cn("h-8 gap-1.5 px-2.5 text-xs font-medium", className)}
       {...props}
     >
-      {loading ? (
-        <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
-      ) : null}
+      {loading && <Loading iconOnly className="size-3.5" />}
       <span>{children}</span>
       {shortcut ? (
         <kbd className="pointer-events-none ml-1 inline-flex h-4 items-center rounded border border-current/20 bg-current/10 px-1 font-mono text-[10px] leading-none opacity-75">

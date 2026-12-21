@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "admin-layout",
+  "title": "AdminLayout",
+  "description": "后台布局。组合顶栏、侧栏、页签和内容区，支持折叠与移动端导航。",
+  "dependencies": [
+    "radix-ui",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "registry/react/blocks/admin-layout.tsx",
+      "content": "\"use client\"\n\nimport type { ReactNode } from \"react\"\nimport { Dialog } from \"radix-ui\"\nimport { X } from \"lucide-react\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface AdminLayoutProps {\n  header: ReactNode\n  sidebar: ReactNode\n  tabs?: ReactNode\n  footer?: ReactNode\n  children: ReactNode\n  collapsed?: boolean\n  mobileOpen?: boolean\n  onMobileOpenChange?: (open: boolean) => void\n  className?: string\n  contentClassName?: string\n  sidebarClassName?: string\n}\n\nexport function AdminLayout({\n  header, sidebar, tabs, footer, children, collapsed, mobileOpen,\n  onMobileOpenChange, className, contentClassName, sidebarClassName,\n}: AdminLayoutProps) {\n  return (\n    <div className={cn(\"flex h-dvh overflow-hidden bg-background text-foreground\", className)}>\n      <aside className={cn(\"hidden shrink-0 overflow-y-auto border-r md:block\", collapsed ? \"w-16\" : \"w-60\", sidebarClassName)}>\n        {sidebar}\n      </aside>\n      <Dialog.Root open={mobileOpen} onOpenChange={onMobileOpenChange}>\n        <Dialog.Portal>\n          <Dialog.Overlay className=\"fixed inset-0 z-40 bg-black/40\" />\n          <Dialog.Content className=\"fixed inset-y-0 left-0 z-50 w-72 max-w-[90vw] overflow-y-auto bg-background shadow-xl\" aria-describedby={undefined}>\n            <Dialog.Title className=\"sr-only\">导航菜单</Dialog.Title>\n            <Dialog.Close className=\"absolute top-4 right-3 rounded p-1 hover:bg-muted\" aria-label=\"关闭导航\">\n              <X className=\"size-4\" />\n            </Dialog.Close>\n            {sidebar}\n          </Dialog.Content>\n        </Dialog.Portal>\n      </Dialog.Root>\n      <div className=\"flex min-w-0 flex-1 flex-col\">\n        <header className=\"shrink-0 border-b\">{header}</header>\n        {tabs}\n        <main className={cn(\"min-h-0 flex-1 overflow-auto\", contentClassName)}>{children}</main>\n        {footer && <footer className=\"shrink-0 border-t\">{footer}</footer>}\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

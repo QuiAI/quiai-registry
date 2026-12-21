@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fullscreen-button",
+  "title": "FullscreenButton",
+  "description": "全屏按钮。进入或退出浏览器全屏，同步显示当前状态。",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "path": "registry/react/ui/fullscreen-button.tsx",
+      "content": "\"use client\"\n\nimport { useState, useSyncExternalStore } from \"react\"\nimport { Maximize, Minimize } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface FullscreenButtonProps {\n  className?: string\n  disabled?: boolean\n  onError?: (error: unknown) => void\n}\n\nfunction subscribe(onChange: () => void) {\n  document.addEventListener(\"fullscreenchange\", onChange)\n  return () => document.removeEventListener(\"fullscreenchange\", onChange)\n}\n\nfunction getFullscreenState() {\n  if (document.fullscreenElement) return \"active\"\n  return document.fullscreenEnabled ? \"available\" : \"unsupported\"\n}\n\nexport function FullscreenButton({ className, disabled, onError }: FullscreenButtonProps) {\n  const state = useSyncExternalStore(subscribe, getFullscreenState, () => \"unsupported\" as const)\n  const [pending, setPending] = useState(false)\n  const [failed, setFailed] = useState(false)\n  const active = state === \"active\"\n  const label = active ? \"退出全屏\" : state === \"available\" ? \"进入全屏\" : \"当前环境不支持全屏\"\n  const Icon = active ? Minimize : Maximize\n\n  async function toggle() {\n    setPending(true)\n    setFailed(false)\n    try {\n      if (document.fullscreenElement) await document.exitFullscreen()\n      else await document.documentElement.requestFullscreen()\n    } catch (error) {\n      setFailed(true)\n      onError?.(error)\n    } finally {\n      setPending(false)\n    }\n  }\n\n  return (\n    <Button\n      data-testid=\"fullscreen-button\"\n      type=\"button\"\n      variant=\"ghost\"\n      size=\"icon\"\n      className={cn(\"size-8\", className)}\n      title={failed ? \"全屏切换失败，点击重试\" : label}\n      aria-label={label}\n      disabled={disabled || pending || state === \"unsupported\"}\n      onClick={toggle}\n    >\n      <Icon aria-hidden />\n      {failed && <span role=\"alert\" className=\"sr-only\">全屏切换失败</span>}\n    </Button>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
