@@ -1,7 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Dialog, DropdownMenu } from 'radix-ui'
 import {
-  CircleUserRound,
   Languages,
   Maximize,
   Minimize,
@@ -15,6 +14,7 @@ import { toast } from 'sonner'
 import { useThemeConfig, useDarkMode } from './preferences'
 import { switchScheme } from './theme-transition'
 import type { ThemePage } from './navigation'
+import { UserAvatar } from './user-avatar'
 
 interface ToolsProps {
   pages: readonly ThemePage[]
@@ -22,8 +22,11 @@ interface ToolsProps {
   mobile: boolean
   children: ReactNode
   userName?: string
+  onLogin?: () => void
+  onLogout?: () => void
+  onUserCenter?: () => void
 }
-export function HeaderTools({ pages, go, mobile, children, userName }: ToolsProps) {
+export function HeaderTools({ pages, go, mobile, children, userName, onLogin, onLogout, onUserCenter }: ToolsProps) {
   const {
     locale,
     settings: { header, themeScheme },
@@ -172,12 +175,7 @@ export function HeaderTools({ pages, go, mobile, children, userName }: ToolsProp
         <Mode />
       </button>
       {children}
-      {userName && (
-        <span className="ml-2 flex items-center gap-2 px-1 text-base">
-          <CircleUserRound size={20} />
-          {!mobile && userName}
-        </span>
-      )}
+      <UserAvatar userName={userName} mobile={mobile} onLogin={onLogin} onLogout={onLogout} onUserCenter={onUserCenter} />
     </div>
   )
 }

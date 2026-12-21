@@ -11,10 +11,11 @@ const pages = [
 
 export default function ThemeConfigDemo() {
   const [active, navigate] = useState("preview")
+  const [userName, setUserName] = useState<string | undefined>("Super")
   const settings = useThemeConfig(state => state.settings)
   return (
     <>
-      <ThemeLayout title="QuiAI UI" themeConfig={<ThemeConfig defaultOpen userName="Super" />} userName="Super" groupLabel="主题预览" pages={pages} active={active} onNavigate={navigate}>
+      <ThemeLayout title="QuiAI UI" themeConfig={<ThemeConfig defaultOpen userName={userName} />} userName={userName} onLogin={() => setUserName("Super")} onLogout={() => setUserName(undefined)} groupLabel="主题预览" pages={pages} active={active} onNavigate={navigate}>
         <section className="max-w-2xl rounded-lg bg-card p-5 shadow-sm">
           {active === "config" ? (
             <pre className="text-sm break-all whitespace-pre-wrap">{JSON.stringify(settings, null, 2)}</pre>

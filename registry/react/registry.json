@@ -601,6 +601,36 @@
           "target": "src/components/theme-config/header-tools.tsx"
         },
         {
+          "path": "blocks/theme-config/user-avatar.tsx",
+          "type": "registry:component",
+          "target": "src/components/theme-config/user-avatar.tsx"
+        },
+        {
+          "path": "blocks/theme-config/exception-base.tsx",
+          "type": "registry:component",
+          "target": "src/components/theme-config/exception-base.tsx"
+        },
+        {
+          "path": "blocks/theme-config/icons/avatar.svg",
+          "type": "registry:file",
+          "target": "src/components/theme-config/icons/avatar.svg"
+        },
+        {
+          "path": "blocks/theme-config/icons/no-permission.svg",
+          "type": "registry:file",
+          "target": "src/components/theme-config/icons/no-permission.svg"
+        },
+        {
+          "path": "blocks/theme-config/icons/not-found.svg",
+          "type": "registry:file",
+          "target": "src/components/theme-config/icons/not-found.svg"
+        },
+        {
+          "path": "blocks/theme-config/icons/service-error.svg",
+          "type": "registry:file",
+          "target": "src/components/theme-config/icons/service-error.svg"
+        },
+        {
           "path": "blocks/theme-config/icons/ant-design-close-outlined.svg",
           "type": "registry:file",
           "target": "src/components/theme-config/icons/ant-design-close-outlined.svg"
