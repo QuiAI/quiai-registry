@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-22T05:41:43.440Z",
-  "commit_sha": "2dc71a5bf628ff1b9f21ccd67a54228e849b6728",
+  "generated_at": "2026-12-22T06:30:15.442Z",
+  "commit_sha": "8809e4be2d50618325beabd83c8b8691aede02ea",
   "registry": "QuiAI/quiai-registry",
   "total": 37,
   "items": [
@@ -26,9 +26,11 @@
       ],
       "registry_dependencies": [],
       "install_command": "pnpm dlx shadcn@latest add @quiai/admin-layout",
-      "exports": [],
+      "exports": [
+        "AdminLayout"
+      ],
       "files": [
-        "blocks/admin-layout.tsx"
+        "registry/react/blocks/admin-layout.tsx"
       ]
     },
     {
@@ -55,9 +57,11 @@
         "button"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/column-settings",
-      "exports": [],
+      "exports": [
+        "ColumnSettings"
+      ],
       "files": [
-        "blocks/column-settings.tsx"
+        "registry/react/blocks/column-settings.tsx"
       ]
     },
     {
@@ -81,9 +85,11 @@
       ],
       "registry_dependencies": [],
       "install_command": "pnpm dlx shadcn@latest add @quiai/command-palette",
-      "exports": [],
+      "exports": [
+        "CommandPalette"
+      ],
       "files": [
-        "blocks/command-palette.tsx"
+        "registry/react/blocks/command-palette.tsx"
       ]
     },
     {
@@ -110,10 +116,14 @@
         "button"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/data-table",
-      "exports": [],
+      "exports": [
+        "DataTable",
+        "Loading",
+        "dataTableFeatures"
+      ],
       "files": [
-        "blocks/data-table.tsx",
-        "ui/loading.tsx"
+        "registry/react/blocks/data-table.tsx",
+        "registry/react/ui/loading.tsx"
       ]
     },
     {
@@ -139,9 +149,11 @@
         "button"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/exception-page",
-      "exports": [],
+      "exports": [
+        "ExceptionPage"
+      ],
       "files": [
-        "blocks/exception-page.tsx"
+        "registry/react/blocks/exception-page.tsx"
       ]
     },
     {
@@ -198,10 +210,13 @@
         "button"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/form-dialog",
-      "exports": [],
+      "exports": [
+        "FormDialog",
+        "Loading"
+      ],
       "files": [
-        "blocks/form-dialog.tsx",
-        "ui/loading.tsx"
+        "registry/react/blocks/form-dialog.tsx",
+        "registry/react/ui/loading.tsx"
       ]
     },
     {
@@ -224,9 +239,11 @@
       ],
       "registry_dependencies": [],
       "install_command": "pnpm dlx shadcn@latest add @quiai/navigation-menu",
-      "exports": [],
+      "exports": [
+        "NavigationMenu"
+      ],
       "files": [
-        "blocks/navigation-menu.tsx"
+        "registry/react/blocks/navigation-menu.tsx"
       ]
     },
     {
@@ -248,9 +265,11 @@
       ],
       "registry_dependencies": [],
       "install_command": "pnpm dlx shadcn@latest add @quiai/page-tabs",
-      "exports": [],
+      "exports": [
+        "PageTabs"
+      ],
       "files": [
-        "blocks/page-tabs.tsx"
+        "registry/react/blocks/page-tabs.tsx"
       ]
     },
     {
@@ -275,9 +294,12 @@
         "button"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/settings-drawer",
-      "exports": [],
+      "exports": [
+        "SettingsDrawer",
+        "defaultDisplaySettings"
+      ],
       "files": [
-        "blocks/settings-drawer.tsx"
+        "registry/react/blocks/settings-drawer.tsx"
       ]
     },
     {
@@ -302,10 +324,13 @@
         "button"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/table-toolbar",
-      "exports": [],
+      "exports": [
+        "Loading",
+        "TableToolbar"
+      ],
       "files": [
-        "blocks/table-toolbar.tsx",
-        "ui/loading.tsx"
+        "registry/react/blocks/table-toolbar.tsx",
+        "registry/react/ui/loading.tsx"
       ]
     },
     {
@@ -329,6 +354,7 @@
         "页签"
       ],
       "dependencies": [
+        "@base-ui/react",
         "colord",
         "defu",
         "lucide-react",
@@ -340,70 +366,143 @@
       ],
       "registry_dependencies": [],
       "install_command": "pnpm dlx shadcn@latest add @quiai/theme-config",
-      "exports": [],
+      "exports": [
+        "AdminLayout",
+        "Appearance",
+        "Brand",
+        "Breadcrumbs",
+        "Choice",
+        "ExceptionBase",
+        "GeneralSettings",
+        "HeaderTools",
+        "LayoutCards",
+        "LayoutSettings",
+        "Loading",
+        "PageTabs",
+        "PresetSettings",
+        "Section",
+        "SideMenu",
+        "Size",
+        "ThemeColorPicker",
+        "ThemeConfig",
+        "ThemeLayout",
+        "Toggle",
+        "TopMenu",
+        "UserAvatar",
+        "Watermark",
+        "addColorAlpha",
+        "colorNameMap",
+        "colorNames",
+        "colorPalettes",
+        "colord",
+        "getAntDColorPalette",
+        "getAntDPaletteColorByIndex",
+        "getColorName",
+        "getColorPalette",
+        "getDeltaE",
+        "getHex",
+        "getHsl",
+        "getHsv",
+        "getPaletteColorByNumber",
+        "getRecommendedColorPalette",
+        "getRecommendedColorPaletteFamily",
+        "getRecommendedPaletteColorByNumber",
+        "getRgb",
+        "hsl2hsv",
+        "hsv2hsl",
+        "hsv2rgb",
+        "isValidColor",
+        "isWhiteColor",
+        "maskIcon",
+        "menuLeaves",
+        "menuPath",
+        "mixColor",
+        "modes",
+        "presetSettings",
+        "presets",
+        "recommend",
+        "rgb2hsv",
+        "schemes",
+        "swatches",
+        "switchScheme",
+        "themeColors",
+        "themeSettings",
+        "timeFormats",
+        "toHSV",
+        "toHexString",
+        "toHslString",
+        "toRgbString",
+        "transformColorWithOpacity",
+        "transformHslToHex",
+        "useApplyTheme",
+        "useBasicLayout",
+        "useDarkMode",
+        "useLabels",
+        "useThemeConfig"
+      ],
       "files": [
-        "blocks/theme-config/LICENSE.md",
-        "blocks/theme-config/admin-layout.tsx",
-        "blocks/theme-config/components/page-tabs-chrome.svg",
-        "blocks/theme-config/components/page-tabs-close.svg",
-        "blocks/theme-config/components/page-tabs.css",
-        "blocks/theme-config/components/page-tabs.tsx",
-        "blocks/theme-config/header-tools.tsx",
-        "blocks/theme-config/user-avatar.tsx",
-        "blocks/theme-config/exception-base.tsx",
-        "blocks/theme-config/icons/avatar.svg",
-        "blocks/theme-config/icons/no-permission.svg",
-        "blocks/theme-config/icons/not-found.svg",
-        "blocks/theme-config/icons/service-error.svg",
-        "blocks/theme-config/icons/ant-design-close-outlined.svg",
-        "blocks/theme-config/icons/ant-design-column-width-outlined.svg",
-        "blocks/theme-config/icons/ant-design-line-outlined.svg",
-        "blocks/theme-config/icons/ant-design-reload-outlined.svg",
-        "blocks/theme-config/icons/color-swatch-line.svg",
-        "blocks/theme-config/icons/hdr-auto.svg",
-        "blocks/theme-config/icons/logo.svg",
-        "blocks/theme-config/icons/mdi-format-horizontal-align-left.svg",
-        "blocks/theme-config/icons/mdi-format-horizontal-align-right.svg",
-        "blocks/theme-config/icons/mdi-refresh.svg",
-        "blocks/theme-config/icons/nightlight-rounded.svg",
-        "blocks/theme-config/icons/sunny.svg",
-        "blocks/theme-config/index.ts",
-        "blocks/theme-config/mask-icon.tsx",
-        "blocks/theme-config/navigation.tsx",
-        "blocks/theme-config/preferences.ts",
-        "blocks/theme-config/settings-colors.tsx",
-        "blocks/theme-config/settings-controls.tsx",
-        "blocks/theme-config/settings-data.ts",
-        "blocks/theme-config/settings-panels.tsx",
-        "blocks/theme-config/settings.tsx",
-        "blocks/theme-config/settings/color-space.ts",
-        "blocks/theme-config/settings/en-us.json",
-        "blocks/theme-config/settings/palette.ts",
-        "blocks/theme-config/settings/preset/azir.json",
-        "blocks/theme-config/settings/preset/compact.json",
-        "blocks/theme-config/settings/preset/dark.json",
-        "blocks/theme-config/settings/preset/default.json",
-        "blocks/theme-config/settings/recommend.ts",
-        "blocks/theme-config/settings/theme.ts",
-        "blocks/theme-config/settings/zh-cn.json",
-        "blocks/theme-config/theme-color-picker.tsx",
-        "blocks/theme-config/theme-layout.tsx",
-        "blocks/theme-config/theme-transition.ts",
-        "blocks/theme-config/theme.css",
-        "blocks/theme-config/use-basic-layout.ts",
-        "blocks/theme-config/watermark.tsx",
-        "ui/loading.tsx",
-        "blocks/theme-config/settings/color/constant/index.ts",
-        "blocks/theme-config/settings/color/constant/name.ts",
-        "blocks/theme-config/settings/color/constant/palette.ts",
-        "blocks/theme-config/settings/color/index.ts",
-        "blocks/theme-config/settings/color/palette/antd.ts",
-        "blocks/theme-config/settings/color/palette/index.ts",
-        "blocks/theme-config/settings/color/palette/recommend.ts",
-        "blocks/theme-config/settings/color/shared/colord.ts",
-        "blocks/theme-config/settings/color/shared/index.ts",
-        "blocks/theme-config/settings/color/shared/name.ts",
-        "blocks/theme-config/settings/color/types/index.ts"
+        "registry/react/blocks/theme-config/LICENSE.md",
+        "registry/react/blocks/theme-config/admin-layout.tsx",
+        "registry/react/blocks/theme-config/components/page-tabs-chrome.svg",
+        "registry/react/blocks/theme-config/components/page-tabs-close.svg",
+        "registry/react/blocks/theme-config/components/page-tabs.css",
+        "registry/react/blocks/theme-config/components/page-tabs.tsx",
+        "registry/react/blocks/theme-config/header-tools.tsx",
+        "registry/react/blocks/theme-config/user-avatar.tsx",
+        "registry/react/blocks/theme-config/exception-base.tsx",
+        "registry/react/blocks/theme-config/icons/avatar.svg",
+        "registry/react/blocks/theme-config/icons/no-permission.svg",
+        "registry/react/blocks/theme-config/icons/not-found.svg",
+        "registry/react/blocks/theme-config/icons/service-error.svg",
+        "registry/react/blocks/theme-config/icons/ant-design-close-outlined.svg",
+        "registry/react/blocks/theme-config/icons/ant-design-column-width-outlined.svg",
+        "registry/react/blocks/theme-config/icons/ant-design-line-outlined.svg",
+        "registry/react/blocks/theme-config/icons/ant-design-reload-outlined.svg",
+        "registry/react/blocks/theme-config/icons/color-swatch-line.svg",
+        "registry/react/blocks/theme-config/icons/hdr-auto.svg",
+        "registry/react/blocks/theme-config/icons/logo.svg",
+        "registry/react/blocks/theme-config/icons/mdi-format-horizontal-align-left.svg",
+        "registry/react/blocks/theme-config/icons/mdi-format-horizontal-align-right.svg",
+        "registry/react/blocks/theme-config/icons/mdi-refresh.svg",
+        "registry/react/blocks/theme-config/icons/nightlight-rounded.svg",
+        "registry/react/blocks/theme-config/icons/sunny.svg",
+        "registry/react/blocks/theme-config/index.ts",
+        "registry/react/blocks/theme-config/mask-icon.tsx",
+        "registry/react/blocks/theme-config/navigation.tsx",
+        "registry/react/blocks/theme-config/preferences.ts",
+        "registry/react/blocks/theme-config/settings-colors.tsx",
+        "registry/react/blocks/theme-config/settings-controls.tsx",
+        "registry/react/blocks/theme-config/settings-data.ts",
+        "registry/react/blocks/theme-config/settings-panels.tsx",
+        "registry/react/blocks/theme-config/settings.tsx",
+        "registry/react/blocks/theme-config/settings/color-space.ts",
+        "registry/react/blocks/theme-config/settings/en-us.json",
+        "registry/react/blocks/theme-config/settings/palette.ts",
+        "registry/react/blocks/theme-config/settings/preset/azir.json",
+        "registry/react/blocks/theme-config/settings/preset/compact.json",
+        "registry/react/blocks/theme-config/settings/preset/dark.json",
+        "registry/react/blocks/theme-config/settings/preset/default.json",
+        "registry/react/blocks/theme-config/settings/recommend.ts",
+        "registry/react/blocks/theme-config/settings/theme.ts",
+        "registry/react/blocks/theme-config/settings/zh-cn.json",
+        "registry/react/blocks/theme-config/theme-color-picker.tsx",
+        "registry/react/blocks/theme-config/theme-layout.tsx",
+        "registry/react/blocks/theme-config/theme-transition.ts",
+        "registry/react/blocks/theme-config/theme.css",
+        "registry/react/blocks/theme-config/use-basic-layout.ts",
+        "registry/react/blocks/theme-config/watermark.tsx",
+        "registry/react/ui/loading.tsx",
+        "registry/react/blocks/theme-config/settings/color/constant/index.ts",
+        "registry/react/blocks/theme-config/settings/color/constant/name.ts",
+        "registry/react/blocks/theme-config/settings/color/constant/palette.ts",
+        "registry/react/blocks/theme-config/settings/color/index.ts",
+        "registry/react/blocks/theme-config/settings/color/palette/antd.ts",
+        "registry/react/blocks/theme-config/settings/color/palette/index.ts",
+        "registry/react/blocks/theme-config/settings/color/palette/recommend.ts",
+        "registry/react/blocks/theme-config/settings/color/shared/colord.ts",
+        "registry/react/blocks/theme-config/settings/color/shared/index.ts",
+        "registry/react/blocks/theme-config/settings/color/shared/name.ts",
+        "registry/react/blocks/theme-config/settings/color/types/index.ts"
       ]
     },
     {
@@ -420,9 +519,11 @@
       ],
       "registry_dependencies": [],
       "install_command": "pnpm dlx shadcn@latest add @quiai/loading",
-      "exports": [],
+      "exports": [
+        "Loading"
+      ],
       "files": [
-        "ui/loading.tsx"
+        "registry/react/ui/loading.tsx"
       ]
     },
     {
@@ -441,9 +542,11 @@
       "dependencies": [],
       "registry_dependencies": [],
       "install_command": "pnpm dlx shadcn@latest add @quiai/use-boolean",
-      "exports": [],
+      "exports": [
+        "useBoolean"
+      ],
       "files": [
-        "hooks/use-boolean.ts"
+        "registry/react/hooks/use-boolean.ts"
       ]
     },
     {
@@ -462,9 +565,11 @@
       "dependencies": [],
       "registry_dependencies": [],
       "install_command": "pnpm dlx shadcn@latest add @quiai/use-countdown",
-      "exports": [],
+      "exports": [
+        "useCountdown"
+      ],
       "files": [
-        "hooks/use-countdown.ts"
+        "registry/react/hooks/use-countdown.ts"
       ]
     },
     {
@@ -483,9 +588,11 @@
       "dependencies": [],
       "registry_dependencies": [],
       "install_command": "pnpm dlx shadcn@latest add @quiai/use-loading",
-      "exports": [],
+      "exports": [
+        "useLoading"
+      ],
       "files": [
-        "hooks/use-loading.ts"
+        "registry/react/hooks/use-loading.ts"
       ]
     },
     {
@@ -507,9 +614,11 @@
         "@quiai/use-online"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/use-loading-empty",
-      "exports": [],
+      "exports": [
+        "useLoadingEmpty"
+      ],
       "files": [
-        "hooks/use-loading-empty.ts"
+        "registry/react/hooks/use-loading-empty.ts"
       ]
     },
     {
@@ -526,9 +635,11 @@
       "dependencies": [],
       "registry_dependencies": [],
       "install_command": "pnpm dlx shadcn@latest add @quiai/use-online",
-      "exports": [],
+      "exports": [
+        "useOnline"
+      ],
       "files": [
-        "hooks/use-online.ts"
+        "registry/react/hooks/use-online.ts"
       ]
     },
     {
@@ -546,9 +657,11 @@
       "dependencies": [],
       "registry_dependencies": [],
       "install_command": "pnpm dlx shadcn@latest add @quiai/use-permission",
-      "exports": [],
+      "exports": [
+        "usePermission"
+      ],
       "files": [
-        "hooks/use-permission.ts"
+        "registry/react/hooks/use-permission.ts"
       ]
     },
     {
@@ -565,9 +678,11 @@
       "dependencies": [],
       "registry_dependencies": [],
       "install_command": "pnpm dlx shadcn@latest add @quiai/use-reload",
-      "exports": [],
+      "exports": [
+        "useReload"
+      ],
       "files": [
-        "hooks/use-reload.ts"
+        "registry/react/hooks/use-reload.ts"
       ]
     },
     {
@@ -587,9 +702,11 @@
       "dependencies": [],
       "registry_dependencies": [],
       "install_command": "pnpm dlx shadcn@latest add @quiai/use-table",
-      "exports": [],
+      "exports": [
+        "useTable"
+      ],
       "files": [
-        "hooks/use-table.ts"
+        "registry/react/hooks/use-table.ts"
       ]
     },
     {
@@ -619,10 +736,13 @@
         "button"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/action-button",
-      "exports": [],
+      "exports": [
+        "ActionButton",
+        "Loading"
+      ],
       "files": [
-        "ui/action-button.tsx",
-        "ui/loading.tsx"
+        "registry/react/ui/action-button.tsx",
+        "registry/react/ui/loading.tsx"
       ]
     },
     {
@@ -642,10 +762,13 @@
       ],
       "registry_dependencies": [],
       "install_command": "pnpm dlx shadcn@latest add @quiai/app-loading",
-      "exports": [],
+      "exports": [
+        "AppLoading",
+        "Loading"
+      ],
       "files": [
-        "ui/app-loading.tsx",
-        "ui/loading.tsx"
+        "registry/react/ui/app-loading.tsx",
+        "registry/react/ui/loading.tsx"
       ]
     },
     {
@@ -667,9 +790,11 @@
       ],
       "registry_dependencies": [],
       "install_command": "pnpm dlx shadcn@latest add @quiai/breadcrumb-menu",
-      "exports": [],
+      "exports": [
+        "BreadcrumbMenu"
+      ],
       "files": [
-        "ui/breadcrumb-menu.tsx"
+        "registry/react/ui/breadcrumb-menu.tsx"
       ]
     },
     {
@@ -688,9 +813,11 @@
       ],
       "registry_dependencies": [],
       "install_command": "pnpm dlx shadcn@latest add @quiai/chart",
-      "exports": [],
+      "exports": [
+        "Chart"
+      ],
       "files": [
-        "ui/chart.tsx"
+        "registry/react/ui/chart.tsx"
       ]
     },
     {
@@ -711,9 +838,11 @@
       ],
       "registry_dependencies": [],
       "install_command": "pnpm dlx shadcn@latest add @quiai/color-picker",
-      "exports": [],
+      "exports": [
+        "ColorPicker"
+      ],
       "files": [
-        "ui/color-picker.tsx"
+        "registry/react/ui/color-picker.tsx"
       ]
     },
     {
@@ -736,10 +865,13 @@
         "button"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/confirm-action",
-      "exports": [],
+      "exports": [
+        "ConfirmAction",
+        "Loading"
+      ],
       "files": [
-        "ui/confirm-action.tsx",
-        "ui/loading.tsx"
+        "registry/react/ui/confirm-action.tsx",
+        "registry/react/ui/loading.tsx"
       ]
     },
     {
@@ -758,9 +890,11 @@
       "dependencies": [],
       "registry_dependencies": [],
       "install_command": "pnpm dlx shadcn@latest add @quiai/count-to",
-      "exports": [],
+      "exports": [
+        "CountTo"
+      ],
       "files": [
-        "ui/count-to.tsx"
+        "registry/react/ui/count-to.tsx"
       ]
     },
     {
@@ -783,9 +917,11 @@
         "button"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/fullscreen-button",
-      "exports": [],
+      "exports": [
+        "FullscreenButton"
+      ],
       "files": [
-        "ui/fullscreen-button.tsx"
+        "registry/react/ui/fullscreen-button.tsx"
       ]
     },
     {
@@ -807,9 +943,11 @@
         "button"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/icon-button",
-      "exports": [],
+      "exports": [
+        "IconButton"
+      ],
       "files": [
-        "ui/icon-button.tsx"
+        "registry/react/ui/icon-button.tsx"
       ]
     },
     {
@@ -833,9 +971,12 @@
         "button"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/icon-picker",
-      "exports": [],
+      "exports": [
+        "IconPicker",
+        "defaultIconOptions"
+      ],
       "files": [
-        "ui/icon-picker.tsx"
+        "registry/react/ui/icon-picker.tsx"
       ]
     },
     {
@@ -859,10 +1000,13 @@
         "button"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/loading-empty-wrapper",
-      "exports": [],
+      "exports": [
+        "Loading",
+        "LoadingEmptyWrapper"
+      ],
       "files": [
-        "ui/loading-empty-wrapper.tsx",
-        "ui/loading.tsx"
+        "registry/react/ui/loading-empty-wrapper.tsx",
+        "registry/react/ui/loading.tsx"
       ]
     },
     {
@@ -886,9 +1030,11 @@
         "button"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/notification-center",
-      "exports": [],
+      "exports": [
+        "NotificationCenter"
+      ],
       "files": [
-        "ui/notification-center.tsx"
+        "registry/react/ui/notification-center.tsx"
       ]
     },
     {
@@ -908,9 +1054,11 @@
       ],
       "registry_dependencies": [],
       "install_command": "pnpm dlx shadcn@latest add @quiai/statistic-card",
-      "exports": [],
+      "exports": [
+        "StatisticCard"
+      ],
       "files": [
-        "ui/statistic-card.tsx"
+        "registry/react/ui/statistic-card.tsx"
       ]
     },
     {
@@ -928,9 +1076,11 @@
       "dependencies": [],
       "registry_dependencies": [],
       "install_command": "pnpm dlx shadcn@latest add @quiai/status-badge",
-      "exports": [],
+      "exports": [
+        "StatusBadge"
+      ],
       "files": [
-        "ui/status-badge.tsx"
+        "registry/react/ui/status-badge.tsx"
       ]
     },
     {
@@ -953,9 +1103,11 @@
         "button"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/theme-switcher",
-      "exports": [],
+      "exports": [
+        "ThemeSwitcher"
+      ],
       "files": [
-        "ui/theme-switcher.tsx"
+        "registry/react/ui/theme-switcher.tsx"
       ]
     },
     {
@@ -978,9 +1130,11 @@
         "button"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/user-menu",
-      "exports": [],
+      "exports": [
+        "UserMenu"
+      ],
       "files": [
-        "ui/user-menu.tsx"
+        "registry/react/ui/user-menu.tsx"
       ]
     }
   ]

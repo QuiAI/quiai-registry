@@ -509,7 +509,8 @@
         "sonner",
         "tw-animate-css",
         "colord",
-        "defu"
+        "defu",
+        "@base-ui/react"
       ],
       "files": [
         {

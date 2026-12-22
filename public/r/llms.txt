@@ -1,54 +1,54 @@
 # QuiAI Registry (`@quiai`)
 
-> Machine-readable component, block, hook, and style catalog (37 items, commit: 2dc71a5bf628ff1b9f21ccd67a54228e849b6728).
+> Machine-readable component, block, hook, and style catalog (37 items, commit: 8809e4be2d50618325beabd83c8b8691aede02ea).
 > Install via `pnpm dlx shadcn@latest add @quiai/<name>`
 > Base UI convention: use `render` prop (with `nativeButton={false}` for non-button triggers) and `data-open:` / `data-pressed:` states.
 
 ## registry:block (12)
 
-- `admin-layout`: AdminLayout — 后台布局。组合顶栏、侧栏、页签和内容区，支持折叠与移动端导航。 [deps: lucide-react, radix-ui]
-- `column-settings`: ColumnSettings — 列设置。勾选可见列，拖动手柄调整列的展示顺序。 [deps: @dnd-kit/core, @dnd-kit/sortable, @dnd-kit/utilities, lucide-react, radix-ui]
-- `command-palette`: CommandPalette — 命令面板。搜索组件，使用方向键选择，按 Enter 打开。 [deps: lucide-react, radix-ui]
-- `data-table`: DataTable — 数据表格。支持分页、行选择和自定义操作列，内置加载、空数据与错误重试状态。 [deps: @tanstack/react-table, lucide-react, radix-ui]
-- `exception-page`: ExceptionPage — 异常页面。展示 403、404、500 页面及对应的恢复操作。 [deps: lucide-react]
+- `admin-layout`: AdminLayout — 后台布局。组合顶栏、侧栏、页签和内容区，支持折叠与移动端导航。 [deps: lucide-react, radix-ui] [exports: AdminLayout]
+- `column-settings`: ColumnSettings — 列设置。勾选可见列，拖动手柄调整列的展示顺序。 [deps: @dnd-kit/core, @dnd-kit/sortable, @dnd-kit/utilities, lucide-react, radix-ui] [exports: ColumnSettings]
+- `command-palette`: CommandPalette — 命令面板。搜索组件，使用方向键选择，按 Enter 打开。 [deps: lucide-react, radix-ui] [exports: CommandPalette]
+- `data-table`: DataTable — 数据表格。支持分页、行选择和自定义操作列，内置加载、空数据与错误重试状态。 [deps: @tanstack/react-table, lucide-react, radix-ui] [exports: DataTable, Loading, dataTableFeatures]
+- `exception-page`: ExceptionPage — 异常页面。展示 403、404、500 页面及对应的恢复操作。 [deps: lucide-react] [exports: ExceptionPage]
 - `file-upload`: Standard Admin FileUpload — react-dropzone 后台标准拖拽上传区块（内置大小校验、错误提示与 data-testid）。 [deps: lucide-react, react-dropzone] [exports: FileUpload]
-- `form-dialog`: FormDialog — 表单弹窗。在同一个弹窗中处理新增、编辑、表单校验与异步提交。 [deps: lucide-react, radix-ui]
-- `navigation-menu`: NavigationMenu — 导航菜单。展示多级导航，切换内嵌、折叠和混合模式。 [deps: lucide-react, radix-ui]
-- `page-tabs`: PageTabs — 多页签。同时打开多个页面，右键刷新或批量关闭页签。 [deps: lucide-react, radix-ui]
-- `settings-drawer`: SettingsDrawer — 设置抽屉。调整主题和布局，预览、复制或重置配置。 [deps: lucide-react, radix-ui]
-- `table-toolbar`: TableToolbar — 表格工具栏。组合搜索、新增、批量操作、刷新和导出。 [deps: lucide-react]
-- `theme-config`: ThemeConfig — Soybean Admin 主题配置。支持独立主题抽屉、六种布局、三种主题模式、主题预设、水印、页签、动画和配置持久化。 [deps: colord, defu, lucide-react, radix-ui, sonner, tw-animate-css, usehooks-ts, zustand]
+- `form-dialog`: FormDialog — 表单弹窗。在同一个弹窗中处理新增、编辑、表单校验与异步提交。 [deps: lucide-react, radix-ui] [exports: FormDialog, Loading]
+- `navigation-menu`: NavigationMenu — 导航菜单。展示多级导航，切换内嵌、折叠和混合模式。 [deps: lucide-react, radix-ui] [exports: NavigationMenu]
+- `page-tabs`: PageTabs — 多页签。同时打开多个页面，右键刷新或批量关闭页签。 [deps: lucide-react, radix-ui] [exports: PageTabs]
+- `settings-drawer`: SettingsDrawer — 设置抽屉。调整主题和布局，预览、复制或重置配置。 [deps: lucide-react, radix-ui] [exports: SettingsDrawer, defaultDisplaySettings]
+- `table-toolbar`: TableToolbar — 表格工具栏。组合搜索、新增、批量操作、刷新和导出。 [deps: lucide-react] [exports: Loading, TableToolbar]
+- `theme-config`: ThemeConfig — Soybean Admin 主题配置。支持独立主题抽屉、六种布局、三种主题模式、主题预设、水印、页签、动画和配置持久化。 [deps: @base-ui/react, colord, defu, lucide-react, radix-ui, sonner, tw-animate-css, usehooks-ts, zustand] [exports: AdminLayout, Appearance, Brand, Breadcrumbs, Choice, ExceptionBase, GeneralSettings, HeaderTools, LayoutCards, LayoutSettings, Loading, PageTabs, PresetSettings, Section, SideMenu, Size, ThemeColorPicker, ThemeConfig, ThemeLayout, Toggle, TopMenu, UserAvatar, Watermark, addColorAlpha, colorNameMap, colorNames, colorPalettes, colord, getAntDColorPalette, getAntDPaletteColorByIndex, getColorName, getColorPalette, getDeltaE, getHex, getHsl, getHsv, getPaletteColorByNumber, getRecommendedColorPalette, getRecommendedColorPaletteFamily, getRecommendedPaletteColorByNumber, getRgb, hsl2hsv, hsv2hsl, hsv2rgb, isValidColor, isWhiteColor, maskIcon, menuLeaves, menuPath, mixColor, modes, presetSettings, presets, recommend, rgb2hsv, schemes, swatches, switchScheme, themeColors, themeSettings, timeFormats, toHSV, toHexString, toHslString, toRgbString, transformColorWithOpacity, transformHslToHex, useApplyTheme, useBasicLayout, useDarkMode, useLabels, useThemeConfig]
 
 ## registry:component (1)
 
-- `loading`: Loading — 统一的内容区加载状态和按钮加载图标。 [deps: lucide-react]
+- `loading`: Loading — 统一的内容区加载状态和按钮加载图标。 [deps: lucide-react] [exports: Loading]
 
 ## registry:hook (8)
 
-- `use-boolean`: useBoolean — 布尔状态。使用独立的开、关和切换操作管理布尔值。
-- `use-countdown`: useCountdown — 倒计时。控制倒计时的启动、暂停和重置。
-- `use-loading`: useLoading — 异步加载。跟踪异步任务的执行状态，支持并发操作。
-- `use-loading-empty`: useLoadingEmpty — 统一加载、空数据及网络状态。
-- `use-online`: useOnline — 响应式浏览器网络状态。
-- `use-permission`: usePermission — 权限判断。依据当前权限控制界面元素的显示和可用状态。
-- `use-reload`: useReload — 可延迟的组件重载状态。
-- `use-table`: useTable — 表格请求。管理异步分页请求、参数更新、结果转换与刷新。
+- `use-boolean`: useBoolean — 布尔状态。使用独立的开、关和切换操作管理布尔值。 [exports: useBoolean]
+- `use-countdown`: useCountdown — 倒计时。控制倒计时的启动、暂停和重置。 [exports: useCountdown]
+- `use-loading`: useLoading — 异步加载。跟踪异步任务的执行状态，支持并发操作。 [exports: useLoading]
+- `use-loading-empty`: useLoadingEmpty — 统一加载、空数据及网络状态。 [exports: useLoadingEmpty]
+- `use-online`: useOnline — 响应式浏览器网络状态。 [exports: useOnline]
+- `use-permission`: usePermission — 权限判断。依据当前权限控制界面元素的显示和可用状态。 [exports: usePermission]
+- `use-reload`: useReload — 可延迟的组件重载状态。 [exports: useReload]
+- `use-table`: useTable — 表格请求。管理异步分页请求、参数更新、结果转换与刷新。 [exports: useTable]
 
 ## registry:ui (16)
 
-- `action-button`: Action Button — High-density workbench button with loading spinner and optional keyboard shortcut hint. [deps: lucide-react]
-- `app-loading`: AppLoading — 应用加载。在应用初始化时显示品牌标识和加载进度。 [deps: lucide-react]
-- `breadcrumb-menu`: BreadcrumbMenu — 面包屑。沿路径返回上级，或通过下拉菜单切换同级页面。 [deps: lucide-react, radix-ui]
-- `chart`: Chart — 图表。响应容器尺寸与主题变化，悬停查看数据详情。 [deps: recharts]
-- `color-picker`: ColorPicker — 颜色选择器。从预设色板选色，或输入自定义颜色。 [deps: lucide-react]
-- `confirm-action`: ConfirmAction — 操作确认。为删除等操作提供二次确认与提交反馈。 [deps: lucide-react, radix-ui]
-- `count-to`: CountTo — 数字动画。为数值变化添加过渡动画，支持精度与格式设置。
-- `fullscreen-button`: FullscreenButton — 全屏按钮。进入或退出浏览器全屏，同步显示当前状态。 [deps: lucide-react]
-- `icon-button`: IconButton — 图标按钮。带悬浮提示与无障碍标签的紧凑操作按钮。 [deps: radix-ui]
-- `icon-picker`: IconPicker — 图标选择器。按名称搜索图标，预览并选择需要的图标。 [deps: lucide-react, radix-ui]
-- `loading-empty-wrapper`: LoadingEmptyWrapper — 加载与空状态。统一展示加载、空数据和错误重试状态。 [deps: lucide-react]
-- `notification-center`: NotificationCenter — 消息中心。分类查看未读消息，支持标记已读与清空。 [deps: lucide-react, radix-ui]
-- `statistic-card`: StatisticCard — 指标卡片。展示核心数据和变化趋势。 [deps: lucide-react]
-- `status-badge`: StatusBadge — 状态标签。用一致的颜色和文本区分业务状态。
-- `theme-switcher`: ThemeSwitcher — 主题切换。以点击位置为中心，切换整个页面的明暗主题。 [deps: lucide-react]
-- `user-menu`: UserMenu — 用户菜单。在头像菜单中展示身份信息与账号操作。 [deps: lucide-react, radix-ui]
+- `action-button`: Action Button — High-density workbench button with loading spinner and optional keyboard shortcut hint. [deps: lucide-react] [exports: ActionButton, Loading]
+- `app-loading`: AppLoading — 应用加载。在应用初始化时显示品牌标识和加载进度。 [deps: lucide-react] [exports: AppLoading, Loading]
+- `breadcrumb-menu`: BreadcrumbMenu — 面包屑。沿路径返回上级，或通过下拉菜单切换同级页面。 [deps: lucide-react, radix-ui] [exports: BreadcrumbMenu]
+- `chart`: Chart — 图表。响应容器尺寸与主题变化，悬停查看数据详情。 [deps: recharts] [exports: Chart]
+- `color-picker`: ColorPicker — 颜色选择器。从预设色板选色，或输入自定义颜色。 [deps: lucide-react] [exports: ColorPicker]
+- `confirm-action`: ConfirmAction — 操作确认。为删除等操作提供二次确认与提交反馈。 [deps: lucide-react, radix-ui] [exports: ConfirmAction, Loading]
+- `count-to`: CountTo — 数字动画。为数值变化添加过渡动画，支持精度与格式设置。 [exports: CountTo]
+- `fullscreen-button`: FullscreenButton — 全屏按钮。进入或退出浏览器全屏，同步显示当前状态。 [deps: lucide-react] [exports: FullscreenButton]
+- `icon-button`: IconButton — 图标按钮。带悬浮提示与无障碍标签的紧凑操作按钮。 [deps: radix-ui] [exports: IconButton]
+- `icon-picker`: IconPicker — 图标选择器。按名称搜索图标，预览并选择需要的图标。 [deps: lucide-react, radix-ui] [exports: IconPicker, defaultIconOptions]
+- `loading-empty-wrapper`: LoadingEmptyWrapper — 加载与空状态。统一展示加载、空数据和错误重试状态。 [deps: lucide-react] [exports: Loading, LoadingEmptyWrapper]
+- `notification-center`: NotificationCenter — 消息中心。分类查看未读消息，支持标记已读与清空。 [deps: lucide-react, radix-ui] [exports: NotificationCenter]
+- `statistic-card`: StatisticCard — 指标卡片。展示核心数据和变化趋势。 [deps: lucide-react] [exports: StatisticCard]
+- `status-badge`: StatusBadge — 状态标签。用一致的颜色和文本区分业务状态。 [exports: StatusBadge]
+- `theme-switcher`: ThemeSwitcher — 主题切换。以点击位置为中心，切换整个页面的明暗主题。 [deps: lucide-react] [exports: ThemeSwitcher]
+- `user-menu`: UserMenu — 用户菜单。在头像菜单中展示身份信息与账号操作。 [deps: lucide-react, radix-ui] [exports: UserMenu]

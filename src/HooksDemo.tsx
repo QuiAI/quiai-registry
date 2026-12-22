@@ -115,6 +115,7 @@ function TableDemo() {
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <Select
+          items={[3, 5, 10].map((size) => ({ value: String(size), label: `每页 ${size} 条` }))}
           value={String(table.pageSize)}
           onValueChange={(value) => table.setPageSize(Number(value))}
         >

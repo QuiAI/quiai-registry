@@ -21,7 +21,18 @@ function readGitSha() {
 
 async function loadRegistryItems(filePath) {
   const data = JSON.parse(await fs.readFile(filePath, 'utf8'))
-  const items = [...(data.items ?? [])]
+  const items = (data.items ?? []).map((item) => ({
+    ...item,
+    files: (item.files ?? []).map((file) => {
+      const entry = typeof file === 'string' ? { path: file } : file
+      return {
+        ...entry,
+        path: path
+          .relative(root, path.resolve(path.dirname(filePath), entry.path))
+          .replaceAll('\\', '/'),
+      }
+    }),
+  }))
   for (const inc of data.include ?? []) {
     const incPath = path.resolve(path.dirname(filePath), inc)
     items.push(...(await loadRegistryItems(incPath)))
@@ -32,7 +43,8 @@ async function loadRegistryItems(filePath) {
 async function extractFileExports(relFiles) {
   const names = new Set()
   for (const rel of relFiles) {
-    const source = await fs.readFile(path.join(root, rel), 'utf8').catch(() => '')
+    if (!/\.[cm]?[tj]sx?$/.test(rel)) continue
+    const source = await fs.readFile(path.join(root, rel), 'utf8')
     for (const m of source.matchAll(
       /export\s+(?:default\s+)?(?:async\s+)?(?:function|const|let|class)\s+([A-Za-z_$][A-Za-z0-9_$]*)/g,
     )) {
