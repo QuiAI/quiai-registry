@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-22T08:29:38.283Z",
-  "commit_sha": "3d84a16a6cfd1649ccab10d1488950ba80082854",
+  "generated_at": "2026-12-22T08:30:42.692Z",
+  "commit_sha": "5a20dfb5ffb5d4f6a20253d1af665cbeb50a5fe1",
   "registry": "QuiAI/quiai-registry",
   "total": 56,
   "items": [
@@ -491,7 +491,7 @@
         "registry/react/blocks/theme-config/icons/no-permission.svg",
         "registry/react/blocks/theme-config/icons/not-found.svg",
         "registry/react/blocks/theme-config/icons/service-error.svg",
-        "registry/react/blocks/theme-config/icons/logo.svg",
+        "registry/react/blocks/theme-config/icons/logo.png",
         "registry/react/blocks/theme-config/index.ts",
         "registry/react/blocks/theme-config/mask-icon.tsx",
         "registry/react/blocks/theme-config/navigation.tsx",

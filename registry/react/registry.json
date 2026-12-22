@@ -865,9 +865,9 @@
           "target": "src/components/theme-config/icons/service-error.svg"
         },
         {
-          "path": "blocks/theme-config/icons/logo.svg",
+          "path": "blocks/theme-config/icons/logo.png",
           "type": "registry:file",
-          "target": "src/components/theme-config/icons/logo.svg"
+          "target": "src/components/theme-config/icons/logo.png"
         },
         {
           "path": "blocks/theme-config/index.ts",

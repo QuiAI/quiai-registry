@@ -1061,9 +1061,9 @@
           "target": "src/components/theme-config/icons/service-error.svg"
         },
         {
-          "path": "registry/react/blocks/theme-config/icons/logo.svg",
+          "path": "registry/react/blocks/theme-config/icons/logo.png",
           "type": "registry:file",
-          "target": "src/components/theme-config/icons/logo.svg"
+          "target": "src/components/theme-config/icons/logo.png"
         },
         {
           "path": "registry/react/blocks/theme-config/index.ts",
