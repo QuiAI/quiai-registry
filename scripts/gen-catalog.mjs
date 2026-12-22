@@ -1,4 +1,3 @@
-import { execFileSync } from 'node:child_process'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -8,16 +7,6 @@ function byCodeUnit(a, b) {
 }
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-
-function readGitSha() {
-  try {
-    return (
-      execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim() || null
-    )
-  } catch {
-    return null
-  }
-}
 
 async function loadRegistryItems(filePath) {
   const data = JSON.parse(await fs.readFile(filePath, 'utf8'))
@@ -98,8 +87,6 @@ items.sort((a, b) => a.type.localeCompare(b.type) || a.name.localeCompare(b.name
 
 const catalog = {
   schema_version: '1.0',
-  generated_at: new Date().toISOString(),
-  commit_sha: readGitSha(),
   registry: 'QuiAI/quiai-registry',
   total: items.length,
   items,
@@ -123,7 +110,7 @@ for (const item of items) {
 const lines = [
   '# QuiAI Registry (`@quiai`)',
   '',
-  `> Machine-readable component, block, hook, and style catalog (${items.length} items, commit: ${catalog.commit_sha ?? 'working-tree'}).`,
+  `> Machine-readable component, block, hook, and style catalog (${items.length} items).`,
   '> Install via `pnpm dlx shadcn@latest add @quiai/<name>`',
   '> Base UI convention: use `render` prop (with `nativeButton={false}` for non-button triggers) and `data-open:` / `data-pressed:` states.',
   '',
