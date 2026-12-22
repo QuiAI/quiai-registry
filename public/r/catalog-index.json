@@ -1,7 +1,5 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-22T09:13:14.888Z",
-  "commit_sha": "da291250157ed39f039cff2e0800018aeed71a03",
   "registry": "QuiAI/quiai-registry",
   "total": 57,
   "items": [
