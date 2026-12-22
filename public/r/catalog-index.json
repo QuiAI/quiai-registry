@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "registry": "QuiAI/quiai-registry",
-  "total": 61,
+  "total": 57,
   "items": [
     {
       "name": "admin-layout",
@@ -31,67 +31,6 @@
       ],
       "files": [
         "registry/react/blocks/admin-layout.tsx"
-      ]
-    },
-    {
-      "name": "chat-composer",
-      "type": "registry:block",
-      "title": "Chat Composer",
-      "description": "OA 消息输入栏组件，组合输入框与表情、图片、文件及发送按钮。",
-      "keywords": [
-        "chat",
-        "composer",
-        "oa",
-        "图片",
-        "文件及发送按钮",
-        "消息输入栏组件",
-        "组合输入框与表情"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registry_dependencies": [
-        "@quiai/button",
-        "@quiai/input"
-      ],
-      "install_command": "pnpm dlx shadcn@latest add @quiai/chat-composer",
-      "exports": [
-        "ChatComposer"
-      ],
-      "files": [
-        "registry/react/blocks/oa/chat-composer.tsx"
-      ]
-    },
-    {
-      "name": "chat-header",
-      "type": "registry:block",
-      "title": "Chat Header",
-      "description": "OA 会话顶栏组件，展示头像、名称、群人数、公告副标题及通话/搜索/设置操作。",
-      "keywords": [
-        "chat",
-        "header",
-        "oa",
-        "会话顶栏组件",
-        "公告副标题及通话",
-        "名称",
-        "展示头像",
-        "搜索",
-        "群人数",
-        "设置操作"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registry_dependencies": [
-        "@quiai/avatar",
-        "@quiai/button"
-      ],
-      "install_command": "pnpm dlx shadcn@latest add @quiai/chat-header",
-      "exports": [
-        "ChatHeader"
-      ],
-      "files": [
-        "registry/react/blocks/oa/chat-header.tsx"
       ]
     },
     {
@@ -156,37 +95,6 @@
       ],
       "files": [
         "registry/react/blocks/command-palette.tsx"
-      ]
-    },
-    {
-      "name": "conversation-list",
-      "type": "registry:block",
-      "title": "Conversation List",
-      "description": "OA 会话列表组件，支持搜索过滤、置顶联系人网格（展开/收起）、未读角标与会话选中态。",
-      "keywords": [
-        "conversation",
-        "list",
-        "oa",
-        "会话列表组件",
-        "展开",
-        "支持搜索过滤",
-        "收起",
-        "未读角标与会话选中态",
-        "置顶联系人网格"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registry_dependencies": [
-        "@quiai/avatar",
-        "@quiai/input"
-      ],
-      "install_command": "pnpm dlx shadcn@latest add @quiai/conversation-list",
-      "exports": [
-        "ConversationList"
-      ],
-      "files": [
-        "registry/react/blocks/oa/conversation-list.tsx"
       ]
     },
     {
@@ -319,38 +227,6 @@
       "files": [
         "registry/react/blocks/form-dialog.tsx",
         "registry/react/ui/loading.tsx"
-      ]
-    },
-    {
-      "name": "message-card",
-      "type": "registry:block",
-      "title": "Message Card",
-      "description": "OA 消息卡片组件，支持文本气泡、文件卡片、个人名片、会话记录卡片、系统通知、分割线与悬停快捷操作栏。",
-      "keywords": [
-        "card",
-        "message",
-        "oa",
-        "个人名片",
-        "会话记录卡片",
-        "分割线与悬停快捷操作栏",
-        "支持文本气泡",
-        "文件卡片",
-        "消息卡片组件",
-        "系统通知"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registry_dependencies": [
-        "@quiai/avatar",
-        "@quiai/button"
-      ],
-      "install_command": "pnpm dlx shadcn@latest add @quiai/message-card",
-      "exports": [
-        "MessageCard"
-      ],
-      "files": [
-        "registry/react/blocks/oa/message-card.tsx"
       ]
     },
     {

@@ -29,13 +29,9 @@ import {
   ToggleLeft,
   RefreshCw,
   FileText,
-  MessagesSquare,
-  MessageSquareText,
-  PanelTopOpen,
-  Send,
 } from 'lucide-react'
 
-export const categories = ['后台通用', '工作台与导航', '展示与主题', 'OA 协同', 'Hooks']
+export const categories = ['后台通用', '工作台与导航', '展示与主题', 'Hooks']
 
 export const catalog = [
   {
@@ -231,42 +227,11 @@ export const catalog = [
     description:
       '基于 Tiptap v3 与 shadcn/ui Zinc 的富文本编辑器，支持常用排版、粘贴/拖拽图片与 HTML 输出。',
   },
-  {
-    name: 'ConversationList',
-    label: '会话列表',
-    icon: MessagesSquare,
-    group: 'OA 协同',
-    description: '支持搜索、置顶联系人网格（展开/收起）、未读角标与会话切换。',
-  },
-  {
-    name: 'ChatHeader',
-    label: '会话顶栏',
-    icon: PanelTopOpen,
-    group: 'OA 协同',
-    description: '展示会话头像、名称、群人数、公告副标题及通话/搜索/设置操作。',
-  },
-  {
-    name: 'MessageCard',
-    label: '消息卡片',
-    icon: MessageSquareText,
-    group: 'OA 协同',
-    description: '支持文本气泡、文件卡片、个人名片、会话记录、系统通知与分割线。',
-  },
-  {
-    name: 'ChatComposer',
-    label: '消息输入栏',
-    icon: Send,
-    group: 'OA 协同',
-    description: '组合输入框与表情、图片、文件、发送按钮，可独立接入任何聊天容器。',
-  },
 ].map((entry, index) => ({
   ...entry,
   id: index + 1,
   number: String(index + 1).padStart(2, '0'),
-  group:
-    'group' in entry && entry.group
-      ? entry.group
-      : categories[index < 9 ? 0 : index < 17 ? 1 : entry.name.startsWith('use') ? 4 : 2]!,
+  group: categories[index < 9 ? 0 : index < 17 ? 1 : entry.name.startsWith('use') ? 3 : 2]!,
   slug: entry.name.replace(/[A-Z]/g, (letter) => '-' + letter.toLowerCase()).replace(/^-/, ''),
 }))
 

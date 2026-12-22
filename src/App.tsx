@@ -30,7 +30,6 @@ import {
 } from '@/components/ui/select'
 import { cn } from '@/lib/utils'
 import RichTextEditorDemo from './RichTextEditorDemo'
-import OaDemo from './OaDemo'
 import logo from '@registry/react/blocks/theme-config/icons/logo.png'
 import { AdminLayout } from '@registry/react/blocks/admin-layout'
 import { CommandPalette } from '@registry/react/blocks/command-palette'
@@ -172,13 +171,6 @@ function ExamplePanel({
   }, [expanded])
 
   function demo() {
-    if (
-      slug === 'conversation-list' ||
-      slug === 'chat-header' ||
-      slug === 'message-card' ||
-      slug === 'chat-composer'
-    )
-      return <OaDemo slug={slug} />
     if (slug === 'rich-text-editor') return <RichTextEditorDemo />
     if (slug === 'theme-config')
       return (
