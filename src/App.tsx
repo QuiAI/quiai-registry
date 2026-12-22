@@ -8,7 +8,6 @@ import {
   Code2,
   Copy,
   Eye,
-  Layers,
   Maximize2,
   Minimize2,
   PanelLeft,
@@ -30,6 +29,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { cn } from '@/lib/utils'
+import logo from '@registry/react/blocks/theme-config/icons/logo.png'
 import { AdminLayout } from '@registry/react/blocks/admin-layout'
 import { CommandPalette } from '@registry/react/blocks/command-palette'
 import { NavigationMenu } from '@registry/react/blocks/navigation-menu'
@@ -370,9 +370,7 @@ export function App() {
           compact && 'justify-center px-0',
         )}
       >
-        <span className="grid size-8 place-items-center rounded-[9px] bg-primary text-primary-foreground shadow-xs">
-          <Layers className="size-5" strokeWidth={2.2} />
-        </span>
+        <img src={logo} alt="" className="size-8 shrink-0 rounded-[9px] object-cover" />
         {!compact && (
           <span className="text-[20px] font-bold tracking-tight">
             QuiAI <span className="font-medium text-muted-foreground">UI</span>
