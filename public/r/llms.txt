@@ -1,6 +1,6 @@
 # QuiAI Registry (`@quiai`)
 
-> Machine-readable component, block, hook, and style catalog (56 items, commit: 5a20dfb5ffb5d4f6a20253d1af665cbeb50a5fe1).
+> Machine-readable component, block, hook, and style catalog (56 items, commit: 120cd6a1c08457a177443ac3790944741c565670).
 > Install via `pnpm dlx shadcn@latest add @quiai/<name>`
 > Base UI convention: use `render` prop (with `nativeButton={false}` for non-button triggers) and `data-open:` / `data-pressed:` states.
 
