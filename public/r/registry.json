@@ -1282,6 +1282,27 @@
       "type": "registry:block"
     },
     {
+      "name": "oa-chat",
+      "title": "OA Chat",
+      "description": "企业协同 OA 即时通讯工作台区块，内置置顶会话网格、未读角标、文件卡片、个人名片、会话记录卡片与悬停快捷操作栏。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@quiai/avatar",
+        "@quiai/button",
+        "@quiai/input"
+      ],
+      "files": [
+        {
+          "path": "registry/react/blocks/oa-chat.tsx",
+          "type": "registry:block",
+          "target": "src/components/blocks/oa-chat.tsx"
+        }
+      ],
+      "type": "registry:block"
+    },
+    {
       "name": "file-upload",
       "title": "Standard Admin FileUpload",
       "description": "react-dropzone 后台标准拖拽上传区块（内置大小校验、错误提示与 data-testid）。",

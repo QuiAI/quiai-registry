@@ -40,7 +40,19 @@ export default function RichTextEditorDemo() {
           重置内容
         </Button>
       </div>
-      <RichTextEditor value={content} onChange={setContent} readOnly={readOnly} />
+      <p className="text-xs text-muted-foreground">
+        支持直接粘贴剪贴板截图、拖拽本地图片到编辑区，或点击工具栏「插入图片」按钮。未传{' '}
+        <code className="rounded bg-muted px-1 py-0.5 font-mono">onUploadImage</code> 时自动转为本地
+        Data URL 预览。
+      </p>
+      <RichTextEditor
+        value={content}
+        onChange={setContent}
+        readOnly={readOnly}
+        onUploadError={() => {
+          /* handled cleanly by consumer toast if needed */
+        }}
+      />
       {showHtml && (
         <pre className="max-h-56 overflow-auto rounded-lg border border-border bg-muted p-4 font-mono text-xs break-all whitespace-pre-wrap text-foreground">
           {content}

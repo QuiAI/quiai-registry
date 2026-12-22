@@ -1,6 +1,7 @@
 'use client'
 
 import * as React from 'react'
+import { mergeAttributes, Node } from '@tiptap/core'
 import { useEditor, EditorContent } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import {
@@ -9,6 +10,7 @@ import {
   CodeXml,
   Heading2,
   Heading3,
+  ImagePlus,
   Italic,
   List,
   ListOrdered,
@@ -22,6 +24,43 @@ import {
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
+const InlineImage = Node.create({
+  name: 'image',
+  group: 'block',
+  draggable: true,
+  atom: true,
+  addAttributes() {
+    return {
+      src: { default: null },
+      alt: { default: null },
+      title: { default: null },
+    }
+  },
+  parseHTML() {
+    return [{ tag: 'img[src]' }]
+  },
+  renderHTML({ HTMLAttributes }) {
+    return [
+      'img',
+      mergeAttributes(HTMLAttributes, {
+        class: 'my-2 block max-w-full rounded-md border border-border object-contain',
+      }),
+    ]
+  },
+})
+
+function fileToDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.addEventListener('load', () => {
+      if (typeof reader.result === 'string') resolve(reader.result)
+      else reject(new Error('无法读取图片文件'))
+    })
+    reader.addEventListener('error', () => reject(new Error('无法读取图片文件')))
+    reader.readAsDataURL(file)
+  })
+}
+
 export interface RichTextEditorProps {
   /** 受控 HTML 内容 */
   value?: string
@@ -29,6 +68,10 @@ export interface RichTextEditorProps {
   defaultValue?: string
   /** 内容变更回调（输出 HTML） */
   onChange?: (html: string) => void
+  /** 可选：自定义图片上传函数，未传时自动转为本地 Data URL 预览 */
+  onUploadImage?: (file: File) => Promise<string>
+  /** 图片上传或读取失败回调 */
+  onUploadError?: (error: unknown) => void
   /** 只读模式 */
   readOnly?: boolean
   /** 编辑器容器类名 */
@@ -71,6 +114,8 @@ export function RichTextEditor({
   value,
   defaultValue = '',
   onChange,
+  onUploadImage,
+  onUploadError,
   readOnly = false,
   className,
   editorClassName,
@@ -78,13 +123,21 @@ export function RichTextEditor({
   showFooter = true,
   'aria-label': ariaLabel = '富文本编辑器',
 }: RichTextEditorProps): React.JSX.Element {
+  const fileInputId = React.useId()
+  const [uploading, setUploading] = React.useState(false)
   const onChangeRef = React.useRef(onChange)
+  const onUploadImageRef = React.useRef(onUploadImage)
+  const onUploadErrorRef = React.useRef(onUploadError)
+  const insertImagesRef = React.useRef<(files: File[]) => void>(() => {})
+
   React.useEffect(() => {
     onChangeRef.current = onChange
-  }, [onChange])
+    onUploadImageRef.current = onUploadImage
+    onUploadErrorRef.current = onUploadError
+  }, [onChange, onUploadImage, onUploadError])
 
   const editor = useEditor({
-    extensions: [StarterKit],
+    extensions: [StarterKit, InlineImage],
     content: value ?? defaultValue,
     editable: !readOnly,
     editorProps: {
@@ -92,11 +145,54 @@ export function RichTextEditor({
         'aria-label': ariaLabel,
         class: cn('px-4 py-3 text-sm text-foreground', proseClasses, editorClassName),
       },
+      handlePaste: (_view, event) => {
+        const files = Array.from(event.clipboardData?.files ?? []).filter((file) =>
+          file.type.startsWith('image/'),
+        )
+        if (!files.length) return false
+        event.preventDefault()
+        insertImagesRef.current(files)
+        return true
+      },
+      handleDrop: (_view, event, _slice, moved) => {
+        if (moved) return false
+        const files = Array.from(event.dataTransfer?.files ?? []).filter((file) =>
+          file.type.startsWith('image/'),
+        )
+        if (!files.length) return false
+        event.preventDefault()
+        insertImagesRef.current(files)
+        return true
+      },
     },
     onUpdate: ({ editor: current }) => {
       onChangeRef.current?.(current.getHTML())
     },
   })
+
+  React.useEffect(() => {
+    insertImagesRef.current = (files: File[]) => {
+      if (!editor || readOnly || !files.length) return
+      setUploading(true)
+      const uploader = onUploadImageRef.current ?? fileToDataUrl
+      void Promise.all(
+        files.map(async (file) => {
+          const src = await uploader(file)
+          return { src, alt: file.name || 'image' }
+        }),
+      )
+        .then((images) => {
+          const nodes = images.map((attrs) => ({ type: 'image', attrs }))
+          editor.chain().focus().insertContent(nodes).run()
+        })
+        .catch((error: unknown) => {
+          onUploadErrorRef.current?.(error)
+        })
+        .finally(() => {
+          setUploading(false)
+        })
+    }
+  }, [editor, readOnly])
 
   React.useEffect(() => {
     if (!editor) return
@@ -186,6 +282,14 @@ export function RichTextEditor({
             icon: Minus,
             action: () => editor.chain().focus().setHorizontalRule().run(),
           },
+          {
+            label: '插入图片',
+            icon: ImagePlus,
+            disabled: uploading,
+            action: () => {
+              document.getElementById(fileInputId)?.click()
+            },
+          },
         ],
         [
           {
@@ -215,6 +319,18 @@ export function RichTextEditor({
         className,
       )}
     >
+      <input
+        id={fileInputId}
+        type="file"
+        accept="image/*"
+        multiple
+        hidden
+        onChange={(event) => {
+          const files = Array.from(event.target.files ?? [])
+          event.target.value = ''
+          if (files.length) insertImagesRef.current(files)
+        }}
+      />
       {!readOnly && (
         <div
           role="toolbar"
@@ -254,7 +370,9 @@ export function RichTextEditor({
       </div>
       {showFooter && (
         <div className="flex items-center justify-between border-t border-border bg-muted/20 px-3 py-1.5 text-xs text-muted-foreground">
-          <span>{readOnly ? '只读预览' : 'Tiptap v3'}</span>
+          <span>
+            {uploading ? '正在插入图片…' : readOnly ? '只读预览' : 'Tiptap v3 · 支持粘贴/拖拽图片'}
+          </span>
           <span className="tabular-nums">{textLength} 字符</span>
         </div>
       )}

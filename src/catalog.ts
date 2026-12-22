@@ -29,6 +29,7 @@ import {
   ToggleLeft,
   RefreshCw,
   FileText,
+  MessagesSquare,
 } from 'lucide-react'
 
 export const categories = ['后台通用', '工作台与导航', '展示与主题', 'Hooks']
@@ -224,7 +225,15 @@ export const catalog = [
     name: 'RichTextEditor',
     label: '富文本编辑器',
     icon: FileText,
-    description: '基于 Tiptap v3 与 shadcn/ui Zinc 的富文本编辑器，支持常用排版与 HTML 输出。',
+    description:
+      '基于 Tiptap v3 与 shadcn/ui Zinc 的富文本编辑器，支持常用排版、粘贴/拖拽图片与 HTML 输出。',
+  },
+  {
+    name: 'OaChat',
+    label: '协同会话工作台',
+    icon: MessagesSquare,
+    description:
+      'OA 即时通讯特化区块，内置置顶网格、文件卡片、个人名片、会话记录卡片与快捷操作栏。',
   },
 ].map((entry, index) => ({
   ...entry,
