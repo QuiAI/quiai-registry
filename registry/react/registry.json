@@ -2,6 +2,19 @@
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "items": [
     {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "shadcn 基础卡片容器，支持头部、标题、操作区、内容区与底部，适配浅灰画布单卡/多卡布局。",
+      "files": [
+        {
+          "path": "ui/card.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/card.tsx"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",

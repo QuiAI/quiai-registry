@@ -4,6 +4,19 @@
   "homepage": "https://github.com/QuiAI/quiai-registry",
   "items": [
     {
+      "name": "card",
+      "title": "Card",
+      "description": "shadcn 基础卡片容器，支持头部、标题、操作区、内容区与底部，适配浅灰画布单卡/多卡布局。",
+      "files": [
+        {
+          "path": "registry/react/ui/card.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/card.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
       "name": "button",
       "title": "Button",
       "description": "基于 shadcn Base UI 的按钮，提供项目统一的视觉样式和 render 组合接口。",

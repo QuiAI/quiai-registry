@@ -1,6 +1,6 @@
 # QuiAI Registry (`@quiai`)
 
-> Machine-readable component, block, hook, and style catalog (57 items).
+> Machine-readable component, block, hook, and style catalog (58 items).
 > Install via `pnpm dlx shadcn@latest add @quiai/<name>`
 > Base UI convention: use `render` prop (with `nativeButton={false}` for non-button triggers) and `data-open:` / `data-pressed:` states.
 
@@ -35,7 +35,7 @@
 - `use-reload`: useReload — 可延迟的组件重载状态。 [exports: useReload]
 - `use-table`: useTable — 表格请求。管理异步分页请求、参数更新、结果转换与刷新。 [exports: useTable]
 
-## registry:ui (35)
+## registry:ui (36)
 
 - `action-button`: Action Button — High-density workbench button with loading spinner and optional keyboard shortcut hint. [deps: lucide-react] [exports: ActionButton, Loading]
 - `alert-dialog`: Alert Dialog — shadcn Base UI 基础组件，统一样式和交互。 [deps: @base-ui/react] [exports: AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogClose, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogMedia, AlertDialogOverlay, AlertDialogPortal, AlertDialogTitle, AlertDialogTrigger]
@@ -44,6 +44,7 @@
 - `badge`: Badge — shadcn Base UI 基础组件，统一样式和交互。 [deps: @base-ui/react, class-variance-authority] [exports: Badge, badgeVariants]
 - `breadcrumb-menu`: BreadcrumbMenu — 面包屑。沿路径返回上级，或通过下拉菜单切换同级页面。 [deps: @base-ui/react, lucide-react] [exports: BreadcrumbMenu]
 - `button`: Button — 基于 shadcn Base UI 的按钮，提供项目统一的视觉样式和 render 组合接口。 [deps: @base-ui/react, class-variance-authority] [exports: Button, buttonVariants]
+- `card`: Card — shadcn 基础卡片容器，支持头部、标题、操作区、内容区与底部，适配浅灰画布单卡/多卡布局。 [exports: Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle]
 - `chart`: Chart — 图表。响应容器尺寸与主题变化，悬停查看数据详情。 [deps: recharts] [exports: Chart]
 - `checkbox`: Checkbox — shadcn Base UI 基础组件，统一样式和交互。 [deps: @base-ui/react, lucide-react] [exports: Checkbox]
 - `color-picker`: ColorPicker — 颜色选择器。从预设色板选色，或输入自定义颜色。 [deps: lucide-react] [exports: ColorPicker]

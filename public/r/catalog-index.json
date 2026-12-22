@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "registry": "QuiAI/quiai-registry",
-  "total": 57,
+  "total": 58,
   "items": [
     {
       "name": "admin-layout",
@@ -994,6 +994,38 @@
       ],
       "files": [
         "registry/react/ui/button.tsx"
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "shadcn 基础卡片容器，支持头部、标题、操作区、内容区与底部，适配浅灰画布单卡/多卡布局。",
+      "keywords": [
+        "card",
+        "shadcn",
+        "内容区与底部",
+        "基础卡片容器",
+        "多卡布局",
+        "操作区",
+        "支持头部",
+        "标题",
+        "适配浅灰画布单卡"
+      ],
+      "dependencies": [],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/card",
+      "exports": [
+        "Card",
+        "CardAction",
+        "CardContent",
+        "CardDescription",
+        "CardFooter",
+        "CardHeader",
+        "CardTitle"
+      ],
+      "files": [
+        "registry/react/ui/card.tsx"
       ]
     },
     {
