@@ -28,6 +28,7 @@ import {
   KeyRound,
   ToggleLeft,
   RefreshCw,
+  FileText,
 } from 'lucide-react'
 
 export const categories = ['后台通用', '工作台与导航', '展示与主题', 'Hooks']
@@ -218,6 +219,12 @@ export const catalog = [
     label: '主题配置',
     icon: Palette,
     description: '在独立布局中调整配色、导航、页签和切页动画，查看或复制当前配置。',
+  },
+  {
+    name: 'RichTextEditor',
+    label: '富文本编辑器',
+    icon: FileText,
+    description: '基于 Tiptap v3 与 shadcn/ui Zinc 的富文本编辑器，支持常用排版与 HTML 输出。',
   },
 ].map((entry, index) => ({
   ...entry,

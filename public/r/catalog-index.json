@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-22T09:06:41.910Z",
-  "commit_sha": "68784be817cebea07df4ae7fafa17d06ec784a29",
+  "generated_at": "2026-12-22T09:13:14.888Z",
+  "commit_sha": "da291250157ed39f039cff2e0800018aeed71a03",
   "registry": "QuiAI/quiai-registry",
-  "total": 56,
+  "total": 57,
   "items": [
     {
       "name": "admin-layout",
@@ -286,6 +286,46 @@
       ],
       "files": [
         "registry/react/blocks/page-tabs.tsx"
+      ]
+    },
+    {
+      "name": "rich-text-editor",
+      "type": "registry:block",
+      "title": "Rich Text Editor",
+      "description": "基于 Tiptap v3 与 shadcn/ui Zinc 工具栏的富文本编辑器，支持标题、列表、引用、代码块、撤销重做与只读模式。",
+      "keywords": [
+        "editor",
+        "rich",
+        "shadcn",
+        "text",
+        "tiptap",
+        "ui",
+        "v3",
+        "zinc",
+        "代码块",
+        "列表",
+        "基于",
+        "工具栏的富文本编辑器",
+        "引用",
+        "撤销重做与只读模式",
+        "支持标题"
+      ],
+      "dependencies": [
+        "@tiptap/core",
+        "@tiptap/pm",
+        "@tiptap/react",
+        "@tiptap/starter-kit",
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "@quiai/button"
+      ],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/rich-text-editor",
+      "exports": [
+        "RichTextEditor"
+      ],
+      "files": [
+        "registry/react/blocks/rich-text-editor.tsx"
       ]
     },
     {

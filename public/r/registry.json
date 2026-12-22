@@ -1259,6 +1259,29 @@
       "type": "registry:block"
     },
     {
+      "name": "rich-text-editor",
+      "title": "Rich Text Editor",
+      "description": "基于 Tiptap v3 与 shadcn/ui Zinc 工具栏的富文本编辑器，支持标题、列表、引用、代码块、撤销重做与只读模式。",
+      "dependencies": [
+        "@tiptap/core",
+        "@tiptap/pm",
+        "@tiptap/react",
+        "@tiptap/starter-kit",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@quiai/button"
+      ],
+      "files": [
+        {
+          "path": "registry/react/blocks/rich-text-editor.tsx",
+          "type": "registry:block",
+          "target": "src/components/blocks/rich-text-editor.tsx"
+        }
+      ],
+      "type": "registry:block"
+    },
+    {
       "name": "file-upload",
       "title": "Standard Admin FileUpload",
       "description": "react-dropzone 后台标准拖拽上传区块（内置大小校验、错误提示与 data-testid）。",

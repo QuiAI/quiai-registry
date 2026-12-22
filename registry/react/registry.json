@@ -1078,6 +1078,27 @@
         "@quiai/spinner",
         "@quiai/button"
       ]
+    },
+    {
+      "name": "rich-text-editor",
+      "type": "registry:block",
+      "title": "Rich Text Editor",
+      "description": "基于 Tiptap v3 与 shadcn/ui Zinc 工具栏的富文本编辑器，支持标题、列表、引用、代码块、撤销重做与只读模式。",
+      "dependencies": [
+        "@tiptap/core",
+        "@tiptap/pm",
+        "@tiptap/react",
+        "@tiptap/starter-kit",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "blocks/rich-text-editor.tsx",
+          "type": "registry:block",
+          "target": "src/components/blocks/rich-text-editor.tsx"
+        }
+      ],
+      "registryDependencies": ["@quiai/button"]
     }
   ]
 }

@@ -1,10 +1,10 @@
 # QuiAI Registry (`@quiai`)
 
-> Machine-readable component, block, hook, and style catalog (56 items, commit: 68784be817cebea07df4ae7fafa17d06ec784a29).
+> Machine-readable component, block, hook, and style catalog (57 items, commit: da291250157ed39f039cff2e0800018aeed71a03).
 > Install via `pnpm dlx shadcn@latest add @quiai/<name>`
 > Base UI convention: use `render` prop (with `nativeButton={false}` for non-button triggers) and `data-open:` / `data-pressed:` states.
 
-## registry:block (12)
+## registry:block (13)
 
 - `admin-layout`: AdminLayout — 后台布局。组合顶栏、侧栏、页签和内容区，支持折叠与移动端导航。 [deps: @base-ui/react, lucide-react] [exports: AdminLayout]
 - `column-settings`: ColumnSettings — 列设置。勾选可见列，拖动手柄调整列的展示顺序。 [deps: @base-ui/react, @dnd-kit/core, @dnd-kit/sortable, @dnd-kit/utilities, lucide-react] [exports: ColumnSettings]
@@ -15,6 +15,7 @@
 - `form-dialog`: FormDialog — 表单弹窗。在同一个弹窗中处理新增、编辑、表单校验与异步提交。 [deps: @base-ui/react, lucide-react] [exports: FormDialog, Loading]
 - `navigation-menu`: NavigationMenu — 导航菜单。展示多级导航，切换内嵌、折叠和混合模式。 [deps: @base-ui/react, lucide-react] [exports: NavigationMenu]
 - `page-tabs`: PageTabs — 多页签。同时打开多个页面，右键刷新或批量关闭页签。 [deps: @base-ui/react, lucide-react] [exports: PageTabs]
+- `rich-text-editor`: Rich Text Editor — 基于 Tiptap v3 与 shadcn/ui Zinc 工具栏的富文本编辑器，支持标题、列表、引用、代码块、撤销重做与只读模式。 [deps: @tiptap/core, @tiptap/pm, @tiptap/react, @tiptap/starter-kit, lucide-react] [exports: RichTextEditor]
 - `settings-drawer`: SettingsDrawer — 设置抽屉。调整主题和布局，预览、复制或重置配置。 [deps: @base-ui/react, lucide-react] [exports: SettingsDrawer, defaultDisplaySettings]
 - `table-toolbar`: TableToolbar — 表格工具栏。组合搜索、新增、批量操作、刷新和导出。 [deps: lucide-react] [exports: Loading, TableToolbar]
 - `theme-config`: ThemeConfig — Soybean Admin 主题配置。支持独立主题抽屉、六种布局、三种主题模式、主题预设、水印、页签、动画和配置持久化。 [deps: @base-ui/react, colord, defu, lucide-react, sonner, tw-animate-css, usehooks-ts, zustand] [exports: AdminLayout, Appearance, Brand, Breadcrumbs, Choice, ExceptionBase, GeneralSettings, HeaderTools, LayoutCards, LayoutSettings, Loading, PageTabs, PresetSettings, Section, SideMenu, Size, ThemeColorPicker, ThemeConfig, ThemeLayout, Toggle, TopMenu, UserAvatar, Watermark, addColorAlpha, colorNameMap, colorNames, colorPalettes, colord, getAntDColorPalette, getAntDPaletteColorByIndex, getColorName, getColorPalette, getDeltaE, getHex, getHsl, getHsv, getPaletteColorByNumber, getRecommendedColorPalette, getRecommendedColorPaletteFamily, getRecommendedPaletteColorByNumber, getRgb, hsl2hsv, hsv2hsl, hsv2rgb, isValidColor, isWhiteColor, maskIcon, menuLeaves, menuPath, mixColor, modes, presetSettings, presets, recommend, rgb2hsv, schemes, swatches, switchScheme, themeColors, themeSettings, timeFormats, toHSV, toHexString, toHslString, toRgbString, transformColorWithOpacity, transformHslToHex, useApplyTheme, useBasicLayout, useDarkMode, useLabels, useThemeConfig]
