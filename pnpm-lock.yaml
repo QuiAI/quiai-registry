@@ -100,7 +100,7 @@ importers:
         specifier: ^14.3.8
         version: 14.4.1(react@19.3.1)
       shadcn:
-        specifier: latest
+        specifier: ^4.24.1
         version: 4.24.1
       tailwindcss:
         specifier: ^4.3.5
