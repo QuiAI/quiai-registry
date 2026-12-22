@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-composer",
+  "title": "Chat Composer",
+  "description": "OA 消息输入栏组件，组合输入框与表情、图片、文件及发送按钮。",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@quiai/button",
+    "@quiai/input"
+  ],
+  "files": [
+    {
+      "path": "registry/react/blocks/oa/chat-composer.tsx",
+      "content": "'use client'\n\nimport * as React from 'react'\nimport { Image, Paperclip, Send, Smile } from 'lucide-react'\n\nimport { Button } from '@/components/ui/button'\nimport { Input } from '@/components/ui/input'\nimport { cn } from '@/lib/utils'\n\nexport interface ChatComposerProps {\n  placeholder?: string\n  onSend?: (text: string) => void\n  onEmoji?: () => void\n  onImage?: () => void\n  onFile?: () => void\n  disabled?: boolean\n  className?: string\n}\n\nexport function ChatComposer({\n  placeholder = '输入消息',\n  onSend,\n  onEmoji,\n  onImage,\n  onFile,\n  disabled = false,\n  className,\n}: ChatComposerProps): React.JSX.Element {\n  const [draft, setDraft] = React.useState('')\n\n  function submit(event: React.FormEvent) {\n    event.preventDefault()\n    const text = draft.trim()\n    if (!text || disabled) return\n    onSend?.(text)\n    setDraft('')\n  }\n\n  return (\n    <form\n      data-slot=\"chat-composer\"\n      onSubmit={submit}\n      className={cn(\n        'flex shrink-0 items-center gap-2 rounded-xl border border-border bg-background px-3 py-2.5 text-foreground',\n        className,\n      )}\n    >\n      <Input\n        value={draft}\n        onChange={(event) => setDraft(event.target.value)}\n        placeholder={placeholder}\n        disabled={disabled}\n        className=\"h-9 flex-1 text-sm\"\n      />\n      <Button\n        type=\"button\"\n        variant=\"ghost\"\n        size=\"icon\"\n        aria-label=\"表情\"\n        className=\"size-8\"\n        onClick={onEmoji}\n      >\n        <Smile />\n      </Button>\n      <Button\n        type=\"button\"\n        variant=\"ghost\"\n        size=\"icon\"\n        aria-label=\"发送图片\"\n        className=\"size-8\"\n        onClick={onImage}\n      >\n        <Image />\n      </Button>\n      <Button\n        type=\"button\"\n        variant=\"ghost\"\n        size=\"icon\"\n        aria-label=\"发送文件\"\n        className=\"size-8\"\n        onClick={onFile}\n      >\n        <Paperclip />\n      </Button>\n      <Button\n        type=\"submit\"\n        size=\"icon\"\n        aria-label=\"发送\"\n        disabled={disabled || !draft.trim()}\n        className=\"size-8\"\n      >\n        <Send />\n      </Button>\n    </form>\n  )\n}\n",
+      "type": "registry:block",
+      "target": "src/components/blocks/oa/chat-composer.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

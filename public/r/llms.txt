@@ -1,20 +1,23 @@
 # QuiAI Registry (`@quiai`)
 
-> Machine-readable component, block, hook, and style catalog (58 items).
+> Machine-readable component, block, hook, and style catalog (61 items).
 > Install via `pnpm dlx shadcn@latest add @quiai/<name>`
 > Base UI convention: use `render` prop (with `nativeButton={false}` for non-button triggers) and `data-open:` / `data-pressed:` states.
 
-## registry:block (14)
+## registry:block (17)
 
 - `admin-layout`: AdminLayout — 后台布局。组合顶栏、侧栏、页签和内容区，支持折叠与移动端导航。 [deps: @base-ui/react, lucide-react] [exports: AdminLayout]
+- `chat-composer`: Chat Composer — OA 消息输入栏组件，组合输入框与表情、图片、文件及发送按钮。 [deps: lucide-react] [exports: ChatComposer]
+- `chat-header`: Chat Header — OA 会话顶栏组件，展示头像、名称、群人数、公告副标题及通话/搜索/设置操作。 [deps: lucide-react] [exports: ChatHeader]
 - `column-settings`: ColumnSettings — 列设置。勾选可见列，拖动手柄调整列的展示顺序。 [deps: @base-ui/react, @dnd-kit/core, @dnd-kit/sortable, @dnd-kit/utilities, lucide-react] [exports: ColumnSettings]
 - `command-palette`: CommandPalette — 命令面板。搜索组件，使用方向键选择，按 Enter 打开。 [deps: @base-ui/react, lucide-react] [exports: CommandPalette]
+- `conversation-list`: Conversation List — OA 会话列表组件，支持搜索过滤、置顶联系人网格（展开/收起）、未读角标与会话选中态。 [deps: lucide-react] [exports: ConversationList]
 - `data-table`: DataTable — 数据表格。支持分页、行选择和自定义操作列，内置加载、空数据与错误重试状态。 [deps: @base-ui/react, @tanstack/react-table, lucide-react] [exports: DataTable, Loading, dataTableFeatures]
 - `exception-page`: ExceptionPage — 异常页面。展示 403、404、500 页面及对应的恢复操作。 [deps: lucide-react] [exports: ExceptionPage]
 - `file-upload`: Standard Admin FileUpload — react-dropzone 后台标准拖拽上传区块（内置大小校验、错误提示与 data-testid）。 [deps: lucide-react, react-dropzone] [exports: FileUpload]
 - `form-dialog`: FormDialog — 表单弹窗。在同一个弹窗中处理新增、编辑、表单校验与异步提交。 [deps: @base-ui/react, lucide-react] [exports: FormDialog, Loading]
+- `message-card`: Message Card — OA 消息卡片组件，支持文本气泡、文件卡片、个人名片、会话记录卡片、系统通知、分割线与悬停快捷操作栏。 [deps: lucide-react] [exports: MessageCard]
 - `navigation-menu`: NavigationMenu — 导航菜单。展示多级导航，切换内嵌、折叠和混合模式。 [deps: @base-ui/react, lucide-react] [exports: NavigationMenu]
-- `oa-chat`: OA Chat — 企业协同 OA 即时通讯工作台区块，内置置顶会话网格、未读角标、文件卡片、个人名片、会话记录卡片与悬停快捷操作栏。 [deps: lucide-react] [exports: OaChat]
 - `page-tabs`: PageTabs — 多页签。同时打开多个页面，右键刷新或批量关闭页签。 [deps: @base-ui/react, lucide-react] [exports: PageTabs]
 - `rich-text-editor`: Rich Text Editor — 基于 Tiptap v3 与 shadcn/ui Zinc 工具栏的富文本编辑器，支持标题、列表、引用、代码块、撤销重做与只读模式。 [deps: @tiptap/core, @tiptap/pm, @tiptap/react, @tiptap/starter-kit, lucide-react] [exports: RichTextEditor]
 - `settings-drawer`: SettingsDrawer — 设置抽屉。调整主题和布局，预览、复制或重置配置。 [deps: @base-ui/react, lucide-react] [exports: SettingsDrawer, defaultDisplaySettings]
