@@ -2,7 +2,7 @@
 
 import * as React from 'react'
 import { Pin, RotateCw, X } from 'lucide-react'
-import { ContextMenu } from 'radix-ui'
+import { ContextMenu } from '@base-ui/react/context-menu'
 import { cn } from '@/lib/utils'
 
 export interface PageTab {
@@ -62,60 +62,69 @@ export function PageTabs({
             'cursor-pointer rounded px-3 py-1.5 outline-none focus:bg-accent data-[disabled]:opacity-40'
           return (
             <ContextMenu.Root key={tab.id}>
-              <ContextMenu.Trigger asChild>
-                <div
-                  className={cn(
-                    'flex shrink-0 items-center gap-1 border-r px-2 text-muted-foreground hover:bg-background',
-                    current && 'bg-background text-primary shadow-[inset_0_2px_var(--primary)]',
-                  )}
-                >
-                  <button
-                    ref={current ? activeButton : undefined}
-                    type="button"
-                    aria-current={current ? 'page' : undefined}
-                    onClick={() => onSelect(tab.id)}
-                    className="flex h-10 items-center gap-1.5 px-1 [&_svg]:size-3.5"
+              <ContextMenu.Trigger
+                render={
+                  <div
+                    className={cn(
+                      'flex shrink-0 items-center gap-1 border-r px-2 text-muted-foreground hover:bg-background',
+                      current && 'bg-background text-primary shadow-[inset_0_2px_var(--primary)]',
+                    )}
                   >
-                    {tab.icon}
-                    {tab.label}
-                  </button>
-                  {tab.pinned ? (
-                    <Pin className="size-3" />
-                  ) : (
                     <button
+                      ref={current ? activeButton : undefined}
                       type="button"
-                      aria-label={`关闭${tab.label}`}
-                      onClick={() => close((i) => i === index)}
-                      className="rounded p-0.5 hover:bg-muted"
+                      aria-current={current ? 'page' : undefined}
+                      onClick={() => onSelect(tab.id)}
+                      className="flex h-10 items-center gap-1.5 px-1 [&_svg]:size-3.5"
                     >
-                      <X className="size-3.5" />
+                      {tab.icon}
+                      {tab.label}
                     </button>
-                  )}
-                </div>
-              </ContextMenu.Trigger>
+                    {tab.pinned ? (
+                      <Pin className="size-3" />
+                    ) : (
+                      <button
+                        type="button"
+                        aria-label={`关闭${tab.label}`}
+                        onClick={() => close((i) => i === index)}
+                        className="rounded p-0.5 hover:bg-muted"
+                      >
+                        <X className="size-3.5" />
+                      </button>
+                    )}
+                  </div>
+                }
+              />
               <ContextMenu.Portal>
-                <ContextMenu.Content className="z-50 min-w-36 rounded-md border bg-popover p-1 text-sm text-popover-foreground shadow-lg">
-                  {onFullscreen && (
-                    <ContextMenu.Item className={menuClass} onSelect={() => onFullscreen(tab.id)}>
-                      内容全屏
-                    </ContextMenu.Item>
-                  )}
-                  {onRefresh && (
-                    <ContextMenu.Item className={menuClass} onSelect={() => onRefresh(tab.id)}>
-                      刷新页面
-                    </ContextMenu.Item>
-                  )}
-                  {actions.map((action) => (
-                    <ContextMenu.Item
-                      key={action.label}
-                      className={menuClass}
-                      disabled={!tabs.some((item, i) => !item.pinned && action.match(i))}
-                      onSelect={() => close(action.match)}
-                    >
-                      {action.label}
-                    </ContextMenu.Item>
-                  ))}
-                </ContextMenu.Content>
+                <ContextMenu.Positioner
+                  className="isolate z-50 outline-none"
+                  side="right"
+                  align="start"
+                  alignOffset={4}
+                >
+                  <ContextMenu.Popup className="z-50 min-w-36 rounded-md border bg-popover p-1 text-sm text-popover-foreground shadow-lg">
+                    {onFullscreen && (
+                      <ContextMenu.Item className={menuClass} onClick={() => onFullscreen(tab.id)}>
+                        内容全屏
+                      </ContextMenu.Item>
+                    )}
+                    {onRefresh && (
+                      <ContextMenu.Item className={menuClass} onClick={() => onRefresh(tab.id)}>
+                        刷新页面
+                      </ContextMenu.Item>
+                    )}
+                    {actions.map((action) => (
+                      <ContextMenu.Item
+                        key={action.label}
+                        className={menuClass}
+                        disabled={!tabs.some((item, i) => !item.pinned && action.match(i))}
+                        onClick={() => close(action.match)}
+                      >
+                        {action.label}
+                      </ContextMenu.Item>
+                    ))}
+                  </ContextMenu.Popup>
+                </ContextMenu.Positioner>
               </ContextMenu.Portal>
             </ContextMenu.Root>
           )

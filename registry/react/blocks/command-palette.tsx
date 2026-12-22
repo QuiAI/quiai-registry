@@ -2,7 +2,7 @@
 
 import * as React from 'react'
 import { CornerDownLeft, Search } from 'lucide-react'
-import { Dialog } from 'radix-ui'
+import { Dialog } from '@base-ui/react/dialog'
 
 export interface CommandItem {
   id: string
@@ -109,8 +109,8 @@ export function CommandPalette({
   return (
     <Dialog.Root open={visible} onOpenChange={show}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/35 backdrop-blur-[2px]" />
-        <Dialog.Content
+        <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/35 backdrop-blur-[2px]" />
+        <Dialog.Popup
           aria-describedby={undefined}
           className="fixed top-[12vh] left-1/2 z-50 w-[min(560px,94vw)] -translate-x-1/2 overflow-hidden rounded-xl border bg-popover text-popover-foreground shadow-xl"
         >
@@ -175,7 +175,7 @@ export function CommandPalette({
           <div className="flex items-center justify-end gap-2 border-t px-4 py-2.5 text-xs text-muted-foreground">
             ↑ ↓ 切换 <CornerDownLeft className="ml-2 size-3" /> 确认
           </div>
-        </Dialog.Content>
+        </Dialog.Popup>
       </Dialog.Portal>
     </Dialog.Root>
   )

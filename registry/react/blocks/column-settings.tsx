@@ -18,7 +18,7 @@ import {
 } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import { Columns3, GripVertical } from 'lucide-react'
-import { Popover } from 'radix-ui'
+import { Popover } from '@base-ui/react/popover'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
@@ -100,67 +100,73 @@ export function ColumnSettings<T extends ColumnSetting>({
   const ids = columns.map((column) => column.id)
   return (
     <Popover.Root>
-      <Popover.Trigger asChild>
-        <Button type="button" variant="outline" data-testid={testId}>
-          <Columns3 />
-          列设置
-        </Button>
-      </Popover.Trigger>
+      <Popover.Trigger
+        render={
+          <Button type="button" variant="outline" data-testid={testId}>
+            <Columns3 />
+            列设置
+          </Button>
+        }
+      />
       <Popover.Portal>
-        <Popover.Content
+        <Popover.Positioner
+          className="isolate z-50 outline-none"
           align="end"
           sideOffset={6}
           collisionPadding={8}
-          aria-label="列设置"
-          className="z-50 max-h-[var(--radix-popover-content-available-height)] w-52 overflow-auto rounded-lg border bg-popover p-1 text-popover-foreground shadow-lg"
         >
-          <div className="flex items-center justify-between border-b px-2 py-1.5 text-sm font-medium">
-            显示列
-            {onReset && (
-              <Button
-                type="button"
-                size="sm"
-                variant="link"
-                className="h-6 px-1 text-xs"
-                onClick={onReset}
-              >
-                重置
-              </Button>
-            )}
-          </div>
-          <DndContext
-            sensors={sensors}
-            collisionDetection={closestCenter}
-            accessibility={{
-              screenReaderInstructions: {
-                draggable: '按空格开始排序，上下方向键移动，空格确认，Esc 取消。',
-              },
-            }}
-            onDragEnd={({ active, over }) => {
-              if (!over || active.id === over.id) return
-              const from = ids.indexOf(String(active.id))
-              const to = ids.indexOf(String(over.id))
-              if (from >= 0 && to >= 0) onChange(arrayMove(columns, from, to))
-            }}
+          <Popover.Popup
+            aria-label="列设置"
+            className="z-50 max-h-[var(--available-height)] w-52 overflow-auto rounded-lg border bg-popover p-1 text-popover-foreground shadow-lg"
           >
-            <SortableContext items={ids} strategy={verticalListSortingStrategy}>
-              {columns.map((column) => (
-                <SortableColumn
-                  key={column.id}
-                  column={column}
-                  disabled={column.visible && visibleCount === 1}
-                  toggle={() =>
-                    onChange(
-                      columns.map((item) =>
-                        item.id === column.id ? { ...item, visible: !item.visible } : item,
-                      ),
-                    )
-                  }
-                />
-              ))}
-            </SortableContext>
-          </DndContext>
-        </Popover.Content>
+            <div className="flex items-center justify-between border-b px-2 py-1.5 text-sm font-medium">
+              显示列
+              {onReset && (
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="link"
+                  className="h-6 px-1 text-xs"
+                  onClick={onReset}
+                >
+                  重置
+                </Button>
+              )}
+            </div>
+            <DndContext
+              sensors={sensors}
+              collisionDetection={closestCenter}
+              accessibility={{
+                screenReaderInstructions: {
+                  draggable: '按空格开始排序，上下方向键移动，空格确认，Esc 取消。',
+                },
+              }}
+              onDragEnd={({ active, over }) => {
+                if (!over || active.id === over.id) return
+                const from = ids.indexOf(String(active.id))
+                const to = ids.indexOf(String(over.id))
+                if (from >= 0 && to >= 0) onChange(arrayMove(columns, from, to))
+              }}
+            >
+              <SortableContext items={ids} strategy={verticalListSortingStrategy}>
+                {columns.map((column) => (
+                  <SortableColumn
+                    key={column.id}
+                    column={column}
+                    disabled={column.visible && visibleCount === 1}
+                    toggle={() =>
+                      onChange(
+                        columns.map((item) =>
+                          item.id === column.id ? { ...item, visible: !item.visible } : item,
+                        ),
+                      )
+                    }
+                  />
+                ))}
+              </SortableContext>
+            </DndContext>
+          </Popover.Popup>
+        </Popover.Positioner>
       </Popover.Portal>
     </Popover.Root>
   )

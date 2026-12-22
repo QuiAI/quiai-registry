@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import { Dialog } from 'radix-ui'
+import { Dialog } from '@base-ui/react/dialog'
 import { X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Loading } from '@/components/loading'
@@ -47,12 +47,15 @@ export function FormDialog({
         if (!pending) changeOpen(next)
       }}
     >
-      {trigger && <Dialog.Trigger asChild>{trigger}</Dialog.Trigger>}
+      {trigger && <Dialog.Trigger render={trigger} />}
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/45" />
-        <Dialog.Content
+        <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/45" />
+        <Dialog.Popup
           data-testid={testId}
-          onOpenAutoFocus={() => setError('')}
+          initialFocus={() => {
+            setError('')
+            return true
+          }}
           className={cn(
             'fixed top-1/2 left-1/2 z-50 max-h-[90dvh] w-[calc(100%-2rem)] max-w-md -translate-1/2 overflow-auto rounded-xl border bg-background p-6 text-foreground shadow-xl',
             className,
@@ -92,30 +95,34 @@ export function FormDialog({
               </p>
             )}
             <div className="flex justify-end gap-2">
-              <Dialog.Close asChild>
-                <Button type="button" variant="outline" disabled={pending}>
-                  取消
-                </Button>
-              </Dialog.Close>
+              <Dialog.Close
+                render={
+                  <Button type="button" variant="outline" disabled={pending}>
+                    取消
+                  </Button>
+                }
+              />
               <Button type="submit" disabled={pending}>
                 {pending && <Loading iconOnly />}
                 {submitLabel}
               </Button>
             </div>
           </form>
-          <Dialog.Close asChild>
-            <Button
-              type="button"
-              aria-label="关闭"
-              disabled={pending}
-              size="icon"
-              variant="ghost"
-              className="absolute top-4 right-4 size-8 text-muted-foreground"
-            >
-              <X />
-            </Button>
-          </Dialog.Close>
-        </Dialog.Content>
+          <Dialog.Close
+            render={
+              <Button
+                type="button"
+                aria-label="关闭"
+                disabled={pending}
+                size="icon"
+                variant="ghost"
+                className="absolute top-4 right-4 size-8 text-muted-foreground"
+              >
+                <X />
+              </Button>
+            }
+          />
+        </Dialog.Popup>
       </Dialog.Portal>
     </Dialog.Root>
   )

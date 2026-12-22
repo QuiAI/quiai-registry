@@ -12,7 +12,10 @@ import {
   Sun,
   X,
 } from 'lucide-react'
-import { Dialog, RadioGroup, Switch } from 'radix-ui'
+import { Dialog } from '@base-ui/react/dialog'
+import { RadioGroup } from '@base-ui/react/radio-group'
+import { Radio } from '@base-ui/react/radio'
+import { Switch } from '@base-ui/react/switch'
 
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -96,17 +99,19 @@ export function SettingsDrawer({
         onOpenChange?.(next)
       }}
     >
-      <Dialog.Trigger asChild>
-        {trigger ?? (
-          <Button type="button" variant="outline" size="sm">
-            <Settings2 />
-            界面设置
-          </Button>
-        )}
-      </Dialog.Trigger>
+      <Dialog.Trigger
+        render={
+          trigger ?? (
+            <Button type="button" variant="outline" size="sm">
+              <Settings2 />
+              界面设置
+            </Button>
+          )
+        }
+      />
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/35" />
-        <Dialog.Content
+        <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/35" />
+        <Dialog.Popup
           data-testid="settings-drawer"
           className={cn(
             'fixed inset-y-0 right-0 z-50 flex w-full max-w-sm flex-col border-l bg-background text-foreground shadow-xl outline-none',
@@ -120,33 +125,35 @@ export function SettingsDrawer({
                 更改即时生效，可复制当前配置。
               </Dialog.Description>
             </div>
-            <Dialog.Close asChild>
-              <Button type="button" variant="ghost" size="icon" aria-label="关闭设置">
-                <X />
-              </Button>
-            </Dialog.Close>
+            <Dialog.Close
+              render={
+                <Button type="button" variant="ghost" size="icon" aria-label="关闭设置">
+                  <X />
+                </Button>
+              }
+            />
           </header>
           <div className="min-h-0 flex-1 space-y-6 overflow-y-auto p-5 text-sm">
             {groups.map(({ field, title, items }) => (
               <fieldset key={field}>
                 <legend className="mb-2 font-medium">{title}</legend>
-                <RadioGroup.Root
+                <RadioGroup
                   aria-label={title}
                   value={value[field]}
                   onValueChange={(next) => onValueChange({ ...value, [field]: next })}
                   className="flex gap-2"
                 >
                   {items.map(({ value: option, label, icon: Icon }) => (
-                    <RadioGroup.Item
+                    <Radio.Root
                       key={option}
                       value={option}
-                      className="flex flex-1 flex-col items-center gap-2 rounded-md border p-3 text-xs hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring data-[state=checked]:border-primary data-[state=checked]:bg-muted"
+                      className="flex flex-1 flex-col items-center gap-2 rounded-md border p-3 text-xs hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring data-checked:border-primary data-checked:bg-muted"
                     >
                       <Icon aria-hidden className="size-5" />
                       {label}
-                    </RadioGroup.Item>
+                    </Radio.Root>
                   ))}
-                </RadioGroup.Root>
+                </RadioGroup>
               </fieldset>
             ))}
             <div className="space-y-4 border-t pt-5">
@@ -157,9 +164,9 @@ export function SettingsDrawer({
                     id={id + field}
                     checked={value[field]}
                     onCheckedChange={(checked) => onValueChange({ ...value, [field]: checked })}
-                    className="flex h-5 w-9 items-center rounded-full bg-muted-foreground/35 px-0.5 focus-visible:ring-2 focus-visible:ring-ring data-[state=checked]:bg-primary"
+                    className="flex h-5 w-9 items-center rounded-full bg-muted-foreground/35 px-0.5 focus-visible:ring-2 focus-visible:ring-ring data-checked:bg-primary"
                   >
-                    <Switch.Thumb className="size-4 rounded-full bg-background shadow-sm motion-safe:transition-transform data-[state=checked]:translate-x-4" />
+                    <Switch.Thumb className="size-4 rounded-full bg-background shadow-sm motion-safe:transition-transform data-checked:translate-x-4" />
                   </Switch.Root>
                 </div>
               ))}
@@ -186,7 +193,7 @@ export function SettingsDrawer({
               复制配置
             </Button>
           </footer>
-        </Dialog.Content>
+        </Dialog.Popup>
       </Dialog.Portal>
     </Dialog.Root>
   )

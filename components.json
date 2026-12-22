@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema.json",
-  "style": "new-york",
+  "style": "base-vega",
   "rsc": false,
   "tsx": true,
   "tailwind": {
@@ -16,5 +16,9 @@
     "ui": "@/components/ui",
     "lib": "@/lib",
     "hooks": "@/hooks"
+  },
+  "registries": {
+    "@quiai": "https://raw.githubusercontent.com/QuiAI/quiai-registry/main/public/r/{name}.json",
+    "@quiteer": "https://raw.githubusercontent.com/QuiAI/quiai-registry/main/public/r/{name}.json"
   }
 }

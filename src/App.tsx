@@ -18,7 +18,7 @@ import {
   User,
   Settings2,
 } from 'lucide-react'
-import { Tabs } from 'radix-ui'
+import { Tabs } from '@base-ui/react/tabs'
 import { Toaster, toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Loading } from '@/components/loading'
@@ -212,14 +212,14 @@ function ExamplePanel({
               { key: 'preview', text: '预览', Icon: Eye },
               { key: 'source', text: '源码', Icon: Code2 },
             ].map(({ key, text, Icon }) => (
-              <Tabs.Trigger
+              <Tabs.Tab
                 key={key}
                 value={key}
-                className="-mb-px flex h-12 items-center gap-2 border-b-2 border-transparent px-1 text-[13px] font-medium text-muted-foreground data-[state=active]:border-primary data-[state=active]:text-primary"
+                className="-mb-px flex h-12 items-center gap-2 border-b-2 border-transparent px-1 text-[13px] font-medium text-muted-foreground data-active:border-primary data-active:text-primary"
               >
                 <Icon className="size-4" />
                 {text}
-              </Tabs.Trigger>
+              </Tabs.Tab>
             ))}
           </Tabs.List>
           <div className="flex gap-0.5 text-muted-foreground">
@@ -251,17 +251,17 @@ function ExamplePanel({
             </Button>
           </div>
         </div>
-        <Tabs.Content
-          forceMount
+        <Tabs.Panel
+          keepMounted
           value="preview"
           data-testid={'demo-' + slug}
-          className="p-3 outline-none data-[state=inactive]:hidden sm:p-5"
+          className="p-3 outline-none data-hidden:hidden sm:p-5"
         >
           <React.Suspense key={version} fallback={<Loading className="p-14" />}>
             {demo()}
           </React.Suspense>
-        </Tabs.Content>
-        <Tabs.Content value="source" className="min-w-0">
+        </Tabs.Panel>
+        <Tabs.Panel value="source" className="min-w-0">
           {slug === 'theme-config' && (
             <Select
               value={file}
@@ -297,7 +297,7 @@ function ExamplePanel({
           ) : (
             <Loading className="bg-muted/45 p-14" />
           )}
-        </Tabs.Content>
+        </Tabs.Panel>
       </Tabs.Root>
       <h2 className="mt-7 mb-3 text-base font-semibold">安装</h2>
       <div className="flex items-center gap-3 rounded-lg border bg-muted/60 px-3 py-2 text-muted-foreground">

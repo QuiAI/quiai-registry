@@ -4,6 +4,40 @@
   "homepage": "https://github.com/QuiAI/quiai-registry",
   "items": [
     {
+      "name": "button",
+      "title": "Button",
+      "description": "基于 shadcn Base UI 的按钮，提供项目统一的视觉样式和 render 组合接口。",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/button.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/button.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "select",
+      "title": "Select",
+      "description": "基于 shadcn Base UI 的下拉选择器，支持键盘操作、表单及项目主题。",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/select.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/select.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
       "name": "loading",
       "title": "Loading",
       "description": "统一的内容区加载状态和按钮加载图标。",
@@ -26,7 +60,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "button"
+        "@quiai/button"
       ],
       "files": [
         {
@@ -46,11 +80,11 @@
       "description": "数据表格。支持分页、行选择和自定义操作列，内置加载、空数据与错误重试状态。",
       "dependencies": [
         "lucide-react",
-        "radix-ui",
+        "@base-ui/react",
         "@tanstack/react-table"
       ],
       "registryDependencies": [
-        "button"
+        "@quiai/button"
       ],
       "files": [
         {
@@ -72,7 +106,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "button"
+        "@quiai/button"
       ],
       "files": [
         {
@@ -95,10 +129,10 @@
         "@dnd-kit/sortable",
         "@dnd-kit/utilities",
         "lucide-react",
-        "radix-ui"
+        "@base-ui/react"
       ],
       "registryDependencies": [
-        "button"
+        "@quiai/button"
       ],
       "files": [
         {
@@ -113,11 +147,11 @@
       "title": "FormDialog",
       "description": "表单弹窗。在同一个弹窗中处理新增、编辑、表单校验与异步提交。",
       "dependencies": [
-        "radix-ui",
+        "@base-ui/react",
         "lucide-react"
       ],
       "registryDependencies": [
-        "button"
+        "@quiai/button"
       ],
       "files": [
         {
@@ -136,11 +170,11 @@
       "title": "ConfirmAction",
       "description": "操作确认。为删除等操作提供二次确认与提交反馈。",
       "dependencies": [
-        "radix-ui",
+        "@base-ui/react",
         "lucide-react"
       ],
       "registryDependencies": [
-        "button"
+        "@quiai/button"
       ],
       "files": [
         {
@@ -162,7 +196,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "button"
+        "@quiai/button"
       ],
       "files": [
         {
@@ -182,10 +216,10 @@
       "description": "图标选择器。按名称搜索图标，预览并选择需要的图标。",
       "dependencies": [
         "lucide-react",
-        "radix-ui"
+        "@base-ui/react"
       ],
       "registryDependencies": [
-        "button"
+        "@quiai/button"
       ],
       "files": [
         {
@@ -200,10 +234,10 @@
       "title": "IconButton",
       "description": "图标按钮。带悬浮提示与无障碍标签的紧凑操作按钮。",
       "dependencies": [
-        "radix-ui"
+        "@base-ui/react"
       ],
       "registryDependencies": [
-        "button"
+        "@quiai/button"
       ],
       "files": [
         {
@@ -231,7 +265,7 @@
       "description": "多页签。同时打开多个页面，右键刷新或批量关闭页签。",
       "dependencies": [
         "lucide-react",
-        "radix-ui"
+        "@base-ui/react"
       ],
       "files": [
         {
@@ -247,7 +281,7 @@
       "description": "命令面板。搜索组件，使用方向键选择，按 Enter 打开。",
       "dependencies": [
         "lucide-react",
-        "radix-ui"
+        "@base-ui/react"
       ],
       "files": [
         {
@@ -262,7 +296,7 @@
       "title": "AdminLayout",
       "description": "后台布局。组合顶栏、侧栏、页签和内容区，支持折叠与移动端导航。",
       "dependencies": [
-        "radix-ui",
+        "@base-ui/react",
         "lucide-react"
       ],
       "files": [
@@ -279,7 +313,7 @@
       "description": "导航菜单。展示多级导航，切换内嵌、折叠和混合模式。",
       "dependencies": [
         "lucide-react",
-        "radix-ui"
+        "@base-ui/react"
       ],
       "files": [
         {
@@ -295,7 +329,7 @@
       "description": "面包屑。沿路径返回上级，或通过下拉菜单切换同级页面。",
       "dependencies": [
         "lucide-react",
-        "radix-ui"
+        "@base-ui/react"
       ],
       "files": [
         {
@@ -311,10 +345,10 @@
       "description": "消息中心。分类查看未读消息，支持标记已读与清空。",
       "dependencies": [
         "lucide-react",
-        "radix-ui"
+        "@base-ui/react"
       ],
       "registryDependencies": [
-        "button"
+        "@quiai/button"
       ],
       "files": [
         {
@@ -330,10 +364,10 @@
       "description": "用户菜单。在头像菜单中展示身份信息与账号操作。",
       "dependencies": [
         "lucide-react",
-        "radix-ui"
+        "@base-ui/react"
       ],
       "registryDependencies": [
-        "button"
+        "@quiai/button"
       ],
       "files": [
         {
@@ -351,7 +385,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "button"
+        "@quiai/button"
       ],
       "files": [
         {
@@ -369,7 +403,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "button"
+        "@quiai/button"
       ],
       "files": [
         {
@@ -400,10 +434,10 @@
       "description": "设置抽屉。调整主题和布局，预览、复制或重置配置。",
       "dependencies": [
         "lucide-react",
-        "radix-ui"
+        "@base-ui/react"
       ],
       "registryDependencies": [
-        "button"
+        "@quiai/button"
       ],
       "files": [
         {
@@ -448,7 +482,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "button"
+        "@quiai/button"
       ],
       "files": [
         {
@@ -597,15 +631,14 @@
       "title": "ThemeConfig",
       "description": "Soybean Admin 主题配置。支持独立主题抽屉、六种布局、三种主题模式、主题预设、水印、页签、动画和配置持久化。",
       "dependencies": [
-        "radix-ui",
+        "@base-ui/react",
         "lucide-react",
         "zustand",
         "usehooks-ts",
         "sonner",
         "tw-animate-css",
         "colord",
-        "defu",
-        "@base-ui/react"
+        "defu"
       ],
       "files": [
         {

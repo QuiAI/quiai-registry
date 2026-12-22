@@ -2,7 +2,7 @@
 
 import * as React from 'react'
 import { Check, ChevronLeft, ChevronRight, Minus } from 'lucide-react'
-import { Checkbox } from 'radix-ui'
+import { Checkbox } from '@base-ui/react/checkbox'
 import {
   type ColumnDef,
   type RowData,
@@ -58,9 +58,10 @@ function SelectBox({
   return (
     <Checkbox.Root
       aria-label={label}
-      checked={checked}
+      checked={checked === true}
+      indeterminate={checked === 'indeterminate'}
       onCheckedChange={toggle}
-      className="inline-flex size-4 items-center justify-center rounded-[4px] border border-muted-foreground/45 bg-background align-middle shadow-xs outline-none focus-visible:ring-2 focus-visible:ring-ring data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
+      className="inline-flex size-4 items-center justify-center rounded-[4px] border border-muted-foreground/45 bg-background align-middle shadow-xs outline-none focus-visible:ring-2 focus-visible:ring-ring data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground data-indeterminate:border-primary data-indeterminate:bg-primary data-indeterminate:text-primary-foreground"
     >
       <Checkbox.Indicator>
         {checked === 'indeterminate' ? <Minus className="size-3" /> : <Check className="size-3" />}

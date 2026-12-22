@@ -2,7 +2,7 @@
 
 import * as React from 'react'
 import { Check, ChevronDown, ChevronRight } from 'lucide-react'
-import { DropdownMenu } from 'radix-ui'
+import { Menu } from '@base-ui/react/menu'
 
 export interface BreadcrumbEntry {
   id: string
@@ -27,33 +27,32 @@ export function BreadcrumbMenu({
           <React.Fragment key={id}>
             {index > 0 && <ChevronRight className="size-3.5 shrink-0 text-muted-foreground/60" />}
             {alternatives?.length ? (
-              <DropdownMenu.Root>
-                <DropdownMenu.Trigger
-                  className={buttonClass}
-                  aria-current={current ? 'page' : undefined}
-                >
+              <Menu.Root>
+                <Menu.Trigger className={buttonClass} aria-current={current ? 'page' : undefined}>
                   <span className="truncate">{label}</span>
                   <ChevronDown className="size-3.5 shrink-0" />
-                </DropdownMenu.Trigger>
-                <DropdownMenu.Portal>
-                  <DropdownMenu.Content
+                </Menu.Trigger>
+                <Menu.Portal>
+                  <Menu.Positioner
+                    className="isolate z-50 outline-none"
                     sideOffset={6}
                     align="start"
-                    className="z-50 max-h-[min(22rem,var(--radix-dropdown-menu-content-available-height))] min-w-40 overflow-y-auto rounded-lg border bg-popover p-1 text-sm text-popover-foreground shadow-md"
                   >
-                    {alternatives.map((option) => (
-                      <DropdownMenu.Item
-                        key={option.id}
-                        onSelect={() => onSelect(option.id)}
-                        className="flex cursor-pointer items-center justify-between gap-3 rounded px-2 py-1.5 outline-none focus:bg-accent"
-                      >
-                        {option.label}
-                        {option.id === id && <Check className="size-4" />}
-                      </DropdownMenu.Item>
-                    ))}
-                  </DropdownMenu.Content>
-                </DropdownMenu.Portal>
-              </DropdownMenu.Root>
+                    <Menu.Popup className="z-50 max-h-[min(22rem,var(--available-height))] min-w-40 overflow-y-auto rounded-lg border bg-popover p-1 text-sm text-popover-foreground shadow-md">
+                      {alternatives.map((option) => (
+                        <Menu.Item
+                          key={option.id}
+                          onClick={() => onSelect(option.id)}
+                          className="flex cursor-pointer items-center justify-between gap-3 rounded px-2 py-1.5 outline-none focus:bg-accent"
+                        >
+                          {option.label}
+                          {option.id === id && <Check className="size-4" />}
+                        </Menu.Item>
+                      ))}
+                    </Menu.Popup>
+                  </Menu.Positioner>
+                </Menu.Portal>
+              </Menu.Root>
             ) : current ? (
               <span aria-current="page" className="truncate px-1.5">
                 {label}

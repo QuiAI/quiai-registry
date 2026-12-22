@@ -53,12 +53,16 @@ export function ExceptionPage({
       <p className="max-w-sm text-sm text-muted-foreground">{description ?? entry.description}</p>
       <div className="mt-3 flex flex-wrap justify-center gap-2">
         {actions ?? (
-          <Button size="sm" asChild>
-            <a href={homeHref}>
-              <ArrowLeft />
-              回到首页
-            </a>
-          </Button>
+          <Button
+            size="sm"
+            nativeButton={false}
+            render={
+              <a href={homeHref}>
+                <ArrowLeft />
+                回到首页
+              </a>
+            }
+          />
         )}
       </div>
     </section>

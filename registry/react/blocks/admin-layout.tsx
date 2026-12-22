@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import { Dialog } from 'radix-ui'
+import { Dialog } from '@base-ui/react/dialog'
 import { X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -45,8 +45,8 @@ export function AdminLayout({
       </aside>
       <Dialog.Root open={mobileOpen} onOpenChange={onMobileOpenChange}>
         <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 z-40 bg-black/40" />
-          <Dialog.Content
+          <Dialog.Backdrop className="fixed inset-0 z-40 bg-black/40" />
+          <Dialog.Popup
             className="fixed inset-y-0 left-0 z-50 w-72 max-w-[90vw] overflow-y-auto bg-background shadow-xl"
             aria-describedby={undefined}
           >
@@ -58,7 +58,7 @@ export function AdminLayout({
               <X className="size-4" />
             </Dialog.Close>
             {sidebar}
-          </Dialog.Content>
+          </Dialog.Popup>
         </Dialog.Portal>
       </Dialog.Root>
       <div className="flex min-w-0 flex-1 flex-col">

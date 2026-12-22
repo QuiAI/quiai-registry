@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import { AlertDialog } from 'radix-ui'
+import { AlertDialog } from '@base-ui/react/alert-dialog'
 import { Button } from '@/components/ui/button'
 import { Loading } from '@/components/loading'
 
@@ -57,12 +57,15 @@ export function ConfirmAction({
         if (!pending) changeOpen(next)
       }}
     >
-      {trigger && <AlertDialog.Trigger asChild>{trigger}</AlertDialog.Trigger>}
+      {trigger && <AlertDialog.Trigger render={trigger} />}
       <AlertDialog.Portal>
-        <AlertDialog.Overlay className="fixed inset-0 z-50 bg-black/45" />
-        <AlertDialog.Content
+        <AlertDialog.Backdrop className="fixed inset-0 z-50 bg-black/45" />
+        <AlertDialog.Popup
           data-testid={testId}
-          onOpenAutoFocus={() => setError('')}
+          initialFocus={() => {
+            setError('')
+            return true
+          }}
           className="fixed top-1/2 left-1/2 z-50 max-h-[90dvh] w-[calc(100%-2rem)] max-w-sm -translate-1/2 overflow-auto rounded-xl border bg-background p-6 text-foreground shadow-xl"
         >
           <AlertDialog.Title className="text-base font-semibold">{title}</AlertDialog.Title>
@@ -75,11 +78,13 @@ export function ConfirmAction({
             </p>
           )}
           <div className="mt-6 flex justify-end gap-2">
-            <AlertDialog.Cancel asChild>
-              <Button type="button" variant="outline" disabled={pending}>
-                取消
-              </Button>
-            </AlertDialog.Cancel>
+            <AlertDialog.Close
+              render={
+                <Button type="button" variant="outline" disabled={pending}>
+                  取消
+                </Button>
+              }
+            />
             <Button
               type="button"
               variant={destructive ? 'destructive' : 'default'}
@@ -91,7 +96,7 @@ export function ConfirmAction({
               {confirmLabel}
             </Button>
           </div>
-        </AlertDialog.Content>
+        </AlertDialog.Popup>
       </AlertDialog.Portal>
     </AlertDialog.Root>
   )

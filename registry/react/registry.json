@@ -2,6 +2,34 @@
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "items": [
     {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "基于 shadcn Base UI 的按钮，提供项目统一的视觉样式和 render 组合接口。",
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "files": [
+        {
+          "path": "ui/button.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "基于 shadcn Base UI 的下拉选择器，支持键盘操作、表单及项目主题。",
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "files": [
+        {
+          "path": "ui/select.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/select.tsx"
+        }
+      ]
+    },
+    {
       "name": "loading",
       "type": "registry:component",
       "title": "Loading",
@@ -20,7 +48,7 @@
       "title": "Action Button",
       "description": "High-density workbench button with loading spinner and optional keyboard shortcut hint.",
       "dependencies": ["lucide-react"],
-      "registryDependencies": ["button"],
+      "registryDependencies": ["@quiai/button"],
       "files": [
         {
           "path": "ui/action-button.tsx",
@@ -37,8 +65,8 @@
       "type": "registry:block",
       "title": "DataTable",
       "description": "数据表格。支持分页、行选择和自定义操作列，内置加载、空数据与错误重试状态。",
-      "dependencies": ["lucide-react", "radix-ui", "@tanstack/react-table"],
-      "registryDependencies": ["button"],
+      "dependencies": ["lucide-react", "@base-ui/react", "@tanstack/react-table"],
+      "registryDependencies": ["@quiai/button"],
       "files": [
         {
           "path": "blocks/data-table.tsx",
@@ -56,7 +84,7 @@
       "title": "TableToolbar",
       "description": "表格工具栏。组合搜索、新增、批量操作、刷新和导出。",
       "dependencies": ["lucide-react"],
-      "registryDependencies": ["button"],
+      "registryDependencies": ["@quiai/button"],
       "files": [
         {
           "path": "blocks/table-toolbar.tsx",
@@ -78,9 +106,9 @@
         "@dnd-kit/sortable",
         "@dnd-kit/utilities",
         "lucide-react",
-        "radix-ui"
+        "@base-ui/react"
       ],
-      "registryDependencies": ["button"],
+      "registryDependencies": ["@quiai/button"],
       "files": [
         {
           "path": "blocks/column-settings.tsx",
@@ -93,8 +121,8 @@
       "type": "registry:block",
       "title": "FormDialog",
       "description": "表单弹窗。在同一个弹窗中处理新增、编辑、表单校验与异步提交。",
-      "dependencies": ["radix-ui", "lucide-react"],
-      "registryDependencies": ["button"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": ["@quiai/button"],
       "files": [
         {
           "path": "blocks/form-dialog.tsx",
@@ -111,8 +139,8 @@
       "type": "registry:ui",
       "title": "ConfirmAction",
       "description": "操作确认。为删除等操作提供二次确认与提交反馈。",
-      "dependencies": ["radix-ui", "lucide-react"],
-      "registryDependencies": ["button"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": ["@quiai/button"],
       "files": [
         {
           "path": "ui/confirm-action.tsx",
@@ -130,7 +158,7 @@
       "title": "LoadingEmptyWrapper",
       "description": "加载与空状态。统一展示加载、空数据和错误重试状态。",
       "dependencies": ["lucide-react"],
-      "registryDependencies": ["button"],
+      "registryDependencies": ["@quiai/button"],
       "files": [
         {
           "path": "ui/loading-empty-wrapper.tsx",
@@ -147,8 +175,8 @@
       "type": "registry:ui",
       "title": "IconPicker",
       "description": "图标选择器。按名称搜索图标，预览并选择需要的图标。",
-      "dependencies": ["lucide-react", "radix-ui"],
-      "registryDependencies": ["button"],
+      "dependencies": ["lucide-react", "@base-ui/react"],
+      "registryDependencies": ["@quiai/button"],
       "files": [
         {
           "path": "ui/icon-picker.tsx",
@@ -161,8 +189,8 @@
       "type": "registry:ui",
       "title": "IconButton",
       "description": "图标按钮。带悬浮提示与无障碍标签的紧凑操作按钮。",
-      "dependencies": ["radix-ui"],
-      "registryDependencies": ["button"],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@quiai/button"],
       "files": [
         {
           "path": "ui/icon-button.tsx",
@@ -187,7 +215,7 @@
       "type": "registry:block",
       "title": "PageTabs",
       "description": "多页签。同时打开多个页面，右键刷新或批量关闭页签。",
-      "dependencies": ["lucide-react", "radix-ui"],
+      "dependencies": ["lucide-react", "@base-ui/react"],
       "files": [
         {
           "path": "blocks/page-tabs.tsx",
@@ -200,7 +228,7 @@
       "type": "registry:block",
       "title": "CommandPalette",
       "description": "命令面板。搜索组件，使用方向键选择，按 Enter 打开。",
-      "dependencies": ["lucide-react", "radix-ui"],
+      "dependencies": ["lucide-react", "@base-ui/react"],
       "files": [
         {
           "path": "blocks/command-palette.tsx",
@@ -213,7 +241,7 @@
       "type": "registry:block",
       "title": "AdminLayout",
       "description": "后台布局。组合顶栏、侧栏、页签和内容区，支持折叠与移动端导航。",
-      "dependencies": ["radix-ui", "lucide-react"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "files": [
         {
           "path": "blocks/admin-layout.tsx",
@@ -226,7 +254,7 @@
       "type": "registry:block",
       "title": "NavigationMenu",
       "description": "导航菜单。展示多级导航，切换内嵌、折叠和混合模式。",
-      "dependencies": ["lucide-react", "radix-ui"],
+      "dependencies": ["lucide-react", "@base-ui/react"],
       "files": [
         {
           "path": "blocks/navigation-menu.tsx",
@@ -239,7 +267,7 @@
       "type": "registry:ui",
       "title": "BreadcrumbMenu",
       "description": "面包屑。沿路径返回上级，或通过下拉菜单切换同级页面。",
-      "dependencies": ["lucide-react", "radix-ui"],
+      "dependencies": ["lucide-react", "@base-ui/react"],
       "files": [
         {
           "path": "ui/breadcrumb-menu.tsx",
@@ -252,8 +280,8 @@
       "type": "registry:ui",
       "title": "NotificationCenter",
       "description": "消息中心。分类查看未读消息，支持标记已读与清空。",
-      "dependencies": ["lucide-react", "radix-ui"],
-      "registryDependencies": ["button"],
+      "dependencies": ["lucide-react", "@base-ui/react"],
+      "registryDependencies": ["@quiai/button"],
       "files": [
         {
           "path": "ui/notification-center.tsx",
@@ -266,8 +294,8 @@
       "type": "registry:ui",
       "title": "UserMenu",
       "description": "用户菜单。在头像菜单中展示身份信息与账号操作。",
-      "dependencies": ["lucide-react", "radix-ui"],
-      "registryDependencies": ["button"],
+      "dependencies": ["lucide-react", "@base-ui/react"],
+      "registryDependencies": ["@quiai/button"],
       "files": [
         {
           "path": "ui/user-menu.tsx",
@@ -281,7 +309,7 @@
       "title": "FullscreenButton",
       "description": "全屏按钮。进入或退出浏览器全屏，同步显示当前状态。",
       "dependencies": ["lucide-react"],
-      "registryDependencies": ["button"],
+      "registryDependencies": ["@quiai/button"],
       "files": [
         {
           "path": "ui/fullscreen-button.tsx",
@@ -295,7 +323,7 @@
       "title": "ThemeSwitcher",
       "description": "主题切换。以点击位置为中心，切换整个页面的明暗主题。",
       "dependencies": ["lucide-react"],
-      "registryDependencies": ["button"],
+      "registryDependencies": ["@quiai/button"],
       "files": [
         {
           "path": "ui/theme-switcher.tsx",
@@ -321,8 +349,8 @@
       "type": "registry:block",
       "title": "SettingsDrawer",
       "description": "设置抽屉。调整主题和布局，预览、复制或重置配置。",
-      "dependencies": ["lucide-react", "radix-ui"],
-      "registryDependencies": ["button"],
+      "dependencies": ["lucide-react", "@base-ui/react"],
+      "registryDependencies": ["@quiai/button"],
       "files": [
         {
           "path": "blocks/settings-drawer.tsx",
@@ -361,7 +389,7 @@
       "title": "ExceptionPage",
       "description": "异常页面。展示 403、404、500 页面及对应的恢复操作。",
       "dependencies": ["lucide-react"],
-      "registryDependencies": ["button"],
+      "registryDependencies": ["@quiai/button"],
       "files": [
         {
           "path": "blocks/exception-page.tsx",
@@ -502,15 +530,14 @@
       "title": "ThemeConfig",
       "description": "Soybean Admin 主题配置。支持独立主题抽屉、六种布局、三种主题模式、主题预设、水印、页签、动画和配置持久化。",
       "dependencies": [
-        "radix-ui",
+        "@base-ui/react",
         "lucide-react",
         "zustand",
         "usehooks-ts",
         "sonner",
         "tw-animate-css",
         "colord",
-        "defu",
-        "@base-ui/react"
+        "defu"
       ],
       "files": [
         {

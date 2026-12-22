@@ -38,7 +38,7 @@ import {
   Zap,
   type LucideIcon,
 } from 'lucide-react'
-import { Popover } from 'radix-ui'
+import { Popover } from '@base-ui/react/popover'
 
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -136,83 +136,89 @@ export function IconPicker({
 
   return (
     <Popover.Root open={open} onOpenChange={changeOpen}>
-      <Popover.Trigger asChild>
-        <Button
-          type="button"
-          variant="outline"
-          disabled={disabled}
-          data-testid="icon-picker"
-          aria-label={selected ? `选择图标，当前为${selected.label}` : placeholder}
-          className={cn('w-48 max-w-full justify-start text-sm font-normal', className)}
-        >
-          {selected ? (
-            <>
-              <selected.icon aria-hidden />
-              <span className="truncate">{selected.label}</span>
-            </>
-          ) : (
-            <span className="text-muted-foreground">{placeholder}</span>
-          )}
-          <ChevronDown className="ml-auto text-muted-foreground" aria-hidden />
-        </Button>
-      </Popover.Trigger>
+      <Popover.Trigger
+        render={
+          <Button
+            type="button"
+            variant="outline"
+            disabled={disabled}
+            data-testid="icon-picker"
+            aria-label={selected ? `选择图标，当前为${selected.label}` : placeholder}
+            className={cn('w-48 max-w-full justify-start text-sm font-normal', className)}
+          >
+            {selected ? (
+              <>
+                <selected.icon aria-hidden />
+                <span className="truncate">{selected.label}</span>
+              </>
+            ) : (
+              <span className="text-muted-foreground">{placeholder}</span>
+            )}
+            <ChevronDown className="ml-auto text-muted-foreground" aria-hidden />
+          </Button>
+        }
+      />
       <Popover.Portal>
-        <Popover.Content
+        <Popover.Positioner
+          className="isolate z-50 outline-none"
           align="start"
           sideOffset={5}
           collisionPadding={10}
-          aria-label="选择图标"
-          className="z-50 flex max-h-[var(--radix-popover-content-available-height)] w-72 max-w-[calc(100vw-1.25rem)] flex-col overflow-hidden rounded-lg border bg-background text-foreground shadow-md"
         >
-          <label className="flex shrink-0 items-center gap-2 border-b px-3 focus-within:border-ring">
-            <Search aria-hidden className="size-4 text-muted-foreground" />
-            <input
-              type="search"
-              aria-label="搜索图标"
-              placeholder="搜索图标名称"
-              className="h-10 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.nativeEvent.isComposing || !matches[0]) return
-                if (event.key === 'Enter') {
-                  event.preventDefault()
-                  choose(matches[0].value)
-                } else if (event.key === 'ArrowDown') {
-                  event.preventDefault()
-                  gridRef.current?.querySelector('button')?.focus()
-                }
-              }}
-            />
-          </label>
-          {matches.length ? (
-            <div
-              ref={gridRef}
-              className="grid grid-cols-6 gap-1 overflow-y-auto p-2"
-              onKeyDown={navigateGrid}
-            >
-              {matches.map(({ value: key, icon: Icon, label }) => (
-                <Button
-                  type="button"
-                  key={key}
-                  variant="ghost"
-                  size="icon"
-                  title={`${label} · ${key}`}
-                  aria-label={label}
-                  aria-pressed={selected?.value === key}
-                  className="aspect-square h-auto w-full focus-visible:ring-inset aria-pressed:bg-primary aria-pressed:text-primary-foreground"
-                  onClick={() => choose(key)}
-                >
-                  <Icon className="size-4.5" aria-hidden />
-                </Button>
-              ))}
-            </div>
-          ) : (
-            <p role="status" className="py-8 text-center text-sm text-muted-foreground">
-              未找到图标
-            </p>
-          )}
-        </Popover.Content>
+          <Popover.Popup
+            aria-label="选择图标"
+            className="z-50 flex max-h-[var(--available-height)] w-72 max-w-[calc(100vw-1.25rem)] flex-col overflow-hidden rounded-lg border bg-background text-foreground shadow-md"
+          >
+            <label className="flex shrink-0 items-center gap-2 border-b px-3 focus-within:border-ring">
+              <Search aria-hidden className="size-4 text-muted-foreground" />
+              <input
+                type="search"
+                aria-label="搜索图标"
+                placeholder="搜索图标名称"
+                className="h-10 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.nativeEvent.isComposing || !matches[0]) return
+                  if (event.key === 'Enter') {
+                    event.preventDefault()
+                    choose(matches[0].value)
+                  } else if (event.key === 'ArrowDown') {
+                    event.preventDefault()
+                    gridRef.current?.querySelector('button')?.focus()
+                  }
+                }}
+              />
+            </label>
+            {matches.length ? (
+              <div
+                ref={gridRef}
+                className="grid grid-cols-6 gap-1 overflow-y-auto p-2"
+                onKeyDown={navigateGrid}
+              >
+                {matches.map(({ value: key, icon: Icon, label }) => (
+                  <Button
+                    type="button"
+                    key={key}
+                    variant="ghost"
+                    size="icon"
+                    title={`${label} · ${key}`}
+                    aria-label={label}
+                    aria-pressed={selected?.value === key}
+                    className="aspect-square h-auto w-full focus-visible:ring-inset aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+                    onClick={() => choose(key)}
+                  >
+                    <Icon className="size-4.5" aria-hidden />
+                  </Button>
+                ))}
+              </div>
+            ) : (
+              <p role="status" className="py-8 text-center text-sm text-muted-foreground">
+                未找到图标
+              </p>
+            )}
+          </Popover.Popup>
+        </Popover.Positioner>
       </Popover.Portal>
     </Popover.Root>
   )

@@ -1,7 +1,7 @@
 import * as React from 'react'
 import type { ColumnDef, RowSelectionState } from '@tanstack/react-table'
 import { Ellipsis, Pencil, Plus, RotateCcw, Trash2 } from 'lucide-react'
-import { DropdownMenu } from 'radix-ui'
+import { Menu } from '@base-ui/react/menu'
 import { Button } from '@/components/ui/button'
 import {
   Select,
@@ -170,38 +170,38 @@ function MemberActions({
   const item =
     'flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent'
   return (
-    <DropdownMenu.Root modal={false}>
-      <DropdownMenu.Trigger asChild>
-        <Button
-          type="button"
-          size="icon"
-          variant="ghost"
-          className="size-8"
-          aria-label={member.name + '的操作'}
-        >
-          <Ellipsis className="size-5" />
-        </Button>
-      </DropdownMenu.Trigger>
-      <DropdownMenu.Portal>
-        <DropdownMenu.Content
-          align="end"
-          sideOffset={4}
-          className="z-50 min-w-32 rounded-md border bg-popover p-1 text-popover-foreground shadow-lg"
-        >
-          <DropdownMenu.Item className={item} onSelect={edit}>
-            <Pencil className="size-4" />
-            编辑
-          </DropdownMenu.Item>
-          <DropdownMenu.Item
-            className={cn(item, 'text-destructive focus:bg-destructive/10')}
-            onSelect={remove}
+    <Menu.Root modal={false}>
+      <Menu.Trigger
+        render={
+          <Button
+            type="button"
+            size="icon"
+            variant="ghost"
+            className="size-8"
+            aria-label={member.name + '的操作'}
           >
-            <Trash2 className="size-4" />
-            删除
-          </DropdownMenu.Item>
-        </DropdownMenu.Content>
-      </DropdownMenu.Portal>
-    </DropdownMenu.Root>
+            <Ellipsis className="size-5" />
+          </Button>
+        }
+      />
+      <Menu.Portal>
+        <Menu.Positioner className="isolate z-50 outline-none" align="end" sideOffset={4}>
+          <Menu.Popup className="z-50 min-w-32 rounded-md border bg-popover p-1 text-popover-foreground shadow-lg">
+            <Menu.Item className={item} onClick={edit}>
+              <Pencil className="size-4" />
+              编辑
+            </Menu.Item>
+            <Menu.Item
+              className={cn(item, 'text-destructive focus:bg-destructive/10')}
+              onClick={remove}
+            >
+              <Trash2 className="size-4" />
+              删除
+            </Menu.Item>
+          </Menu.Popup>
+        </Menu.Positioner>
+      </Menu.Portal>
+    </Menu.Root>
   )
 }
 

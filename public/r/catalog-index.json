@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-22T06:30:15.442Z",
-  "commit_sha": "8809e4be2d50618325beabd83c8b8691aede02ea",
+  "generated_at": "2026-12-22T06:54:51.564Z",
+  "commit_sha": "9f1ebfbb5fe2d9a08f27033d3b9790b45dbae762",
   "registry": "QuiAI/quiai-registry",
-  "total": 37,
+  "total": 39,
   "items": [
     {
       "name": "admin-layout",
@@ -21,8 +21,8 @@
         "页签和内容区"
       ],
       "dependencies": [
-        "lucide-react",
-        "radix-ui"
+        "@base-ui/react",
+        "lucide-react"
       ],
       "registry_dependencies": [],
       "install_command": "pnpm dlx shadcn@latest add @quiai/admin-layout",
@@ -47,14 +47,14 @@
         "拖动手柄调整列的展示顺序"
       ],
       "dependencies": [
+        "@base-ui/react",
         "@dnd-kit/core",
         "@dnd-kit/sortable",
         "@dnd-kit/utilities",
-        "lucide-react",
-        "radix-ui"
+        "lucide-react"
       ],
       "registry_dependencies": [
-        "button"
+        "@quiai/button"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/column-settings",
       "exports": [
@@ -80,8 +80,8 @@
         "搜索组件"
       ],
       "dependencies": [
-        "lucide-react",
-        "radix-ui"
+        "@base-ui/react",
+        "lucide-react"
       ],
       "registry_dependencies": [],
       "install_command": "pnpm dlx shadcn@latest add @quiai/command-palette",
@@ -108,12 +108,12 @@
         "行选择和自定义操作列"
       ],
       "dependencies": [
+        "@base-ui/react",
         "@tanstack/react-table",
-        "lucide-react",
-        "radix-ui"
+        "lucide-react"
       ],
       "registry_dependencies": [
-        "button"
+        "@quiai/button"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/data-table",
       "exports": [
@@ -146,7 +146,7 @@
         "lucide-react"
       ],
       "registry_dependencies": [
-        "button"
+        "@quiai/button"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/exception-page",
       "exports": [
@@ -203,11 +203,11 @@
         "表单校验与异步提交"
       ],
       "dependencies": [
-        "lucide-react",
-        "radix-ui"
+        "@base-ui/react",
+        "lucide-react"
       ],
       "registry_dependencies": [
-        "button"
+        "@quiai/button"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/form-dialog",
       "exports": [
@@ -234,8 +234,8 @@
         "折叠和混合模式"
       ],
       "dependencies": [
-        "lucide-react",
-        "radix-ui"
+        "@base-ui/react",
+        "lucide-react"
       ],
       "registry_dependencies": [],
       "install_command": "pnpm dlx shadcn@latest add @quiai/navigation-menu",
@@ -260,8 +260,8 @@
         "多页签"
       ],
       "dependencies": [
-        "lucide-react",
-        "radix-ui"
+        "@base-ui/react",
+        "lucide-react"
       ],
       "registry_dependencies": [],
       "install_command": "pnpm dlx shadcn@latest add @quiai/page-tabs",
@@ -287,11 +287,11 @@
         "预览"
       ],
       "dependencies": [
-        "lucide-react",
-        "radix-ui"
+        "@base-ui/react",
+        "lucide-react"
       ],
       "registry_dependencies": [
-        "button"
+        "@quiai/button"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/settings-drawer",
       "exports": [
@@ -321,7 +321,7 @@
         "lucide-react"
       ],
       "registry_dependencies": [
-        "button"
+        "@quiai/button"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/table-toolbar",
       "exports": [
@@ -358,7 +358,6 @@
         "colord",
         "defu",
         "lucide-react",
-        "radix-ui",
         "sonner",
         "tw-animate-css",
         "usehooks-ts",
@@ -733,7 +732,7 @@
         "lucide-react"
       ],
       "registry_dependencies": [
-        "button"
+        "@quiai/button"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/action-button",
       "exports": [
@@ -785,8 +784,8 @@
         "面包屑"
       ],
       "dependencies": [
-        "lucide-react",
-        "radix-ui"
+        "@base-ui/react",
+        "lucide-react"
       ],
       "registry_dependencies": [],
       "install_command": "pnpm dlx shadcn@latest add @quiai/breadcrumb-menu",
@@ -795,6 +794,36 @@
       ],
       "files": [
         "registry/react/ui/breadcrumb-menu.tsx"
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "基于 shadcn Base UI 的按钮，提供项目统一的视觉样式和 render 组合接口。",
+      "keywords": [
+        "base",
+        "button",
+        "render",
+        "shadcn",
+        "ui",
+        "基于",
+        "提供项目统一的视觉样式和",
+        "的按钮",
+        "组合接口"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/button",
+      "exports": [
+        "Button",
+        "buttonVariants"
+      ],
+      "files": [
+        "registry/react/ui/button.tsx"
       ]
     },
     {
@@ -858,11 +887,11 @@
         "操作确认"
       ],
       "dependencies": [
-        "lucide-react",
-        "radix-ui"
+        "@base-ui/react",
+        "lucide-react"
       ],
       "registry_dependencies": [
-        "button"
+        "@quiai/button"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/confirm-action",
       "exports": [
@@ -914,7 +943,7 @@
         "lucide-react"
       ],
       "registry_dependencies": [
-        "button"
+        "@quiai/button"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/fullscreen-button",
       "exports": [
@@ -937,10 +966,10 @@
         "带悬浮提示与无障碍标签的紧凑操作按钮"
       ],
       "dependencies": [
-        "radix-ui"
+        "@base-ui/react"
       ],
       "registry_dependencies": [
-        "button"
+        "@quiai/button"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/icon-button",
       "exports": [
@@ -964,11 +993,11 @@
         "预览并选择需要的图标"
       ],
       "dependencies": [
-        "lucide-react",
-        "radix-ui"
+        "@base-ui/react",
+        "lucide-react"
       ],
       "registry_dependencies": [
-        "button"
+        "@quiai/button"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/icon-picker",
       "exports": [
@@ -997,7 +1026,7 @@
         "lucide-react"
       ],
       "registry_dependencies": [
-        "button"
+        "@quiai/button"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/loading-empty-wrapper",
       "exports": [
@@ -1023,11 +1052,11 @@
         "消息中心"
       ],
       "dependencies": [
-        "lucide-react",
-        "radix-ui"
+        "@base-ui/react",
+        "lucide-react"
       ],
       "registry_dependencies": [
-        "button"
+        "@quiai/button"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/notification-center",
       "exports": [
@@ -1035,6 +1064,43 @@
       ],
       "files": [
         "registry/react/ui/notification-center.tsx"
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "基于 shadcn Base UI 的下拉选择器，支持键盘操作、表单及项目主题。",
+      "keywords": [
+        "base",
+        "select",
+        "shadcn",
+        "ui",
+        "基于",
+        "支持键盘操作",
+        "的下拉选择器",
+        "表单及项目主题"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/select",
+      "exports": [
+        "Select",
+        "SelectContent",
+        "SelectGroup",
+        "SelectItem",
+        "SelectLabel",
+        "SelectScrollDownButton",
+        "SelectScrollUpButton",
+        "SelectSeparator",
+        "SelectTrigger",
+        "SelectValue"
+      ],
+      "files": [
+        "registry/react/ui/select.tsx"
       ]
     },
     {
@@ -1100,7 +1166,7 @@
         "lucide-react"
       ],
       "registry_dependencies": [
-        "button"
+        "@quiai/button"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/theme-switcher",
       "exports": [
@@ -1123,11 +1189,11 @@
         "用户菜单"
       ],
       "dependencies": [
-        "lucide-react",
-        "radix-ui"
+        "@base-ui/react",
+        "lucide-react"
       ],
       "registry_dependencies": [
-        "button"
+        "@quiai/button"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/user-menu",
       "exports": [

@@ -2,7 +2,7 @@
 
 import * as React from 'react'
 import { ChevronDown, ChevronRight } from 'lucide-react'
-import { DropdownMenu } from 'radix-ui'
+import { Menu } from '@base-ui/react/menu'
 import { cn } from '@/lib/utils'
 
 export interface NavigationItem {
@@ -70,21 +70,23 @@ export function NavigationMenu({
     )
     if (popup)
       return (
-        <DropdownMenu.Root key={item.id}>
-          <DropdownMenu.Trigger className={row} title={item.label}>
+        <Menu.Root key={item.id}>
+          <Menu.Trigger className={row} title={item.label}>
             {content}
-          </DropdownMenu.Trigger>
-          <DropdownMenu.Portal>
-            <DropdownMenu.Content
+          </Menu.Trigger>
+          <Menu.Portal>
+            <Menu.Positioner
+              className="isolate z-50 outline-none"
               side="right"
               align="start"
               sideOffset={8}
-              className="z-50 max-h-[75vh] min-w-48 overflow-y-auto rounded-lg border bg-popover p-1 text-popover-foreground shadow-lg"
             >
-              {item.children!.map((child) => renderItem(child, depth + 1))}
-            </DropdownMenu.Content>
-          </DropdownMenu.Portal>
-        </DropdownMenu.Root>
+              <Menu.Popup className="z-50 max-h-[75vh] min-w-48 overflow-y-auto rounded-lg border bg-popover p-1 text-popover-foreground shadow-lg">
+                {item.children!.map((child) => renderItem(child, depth + 1))}
+              </Menu.Popup>
+            </Menu.Positioner>
+          </Menu.Portal>
+        </Menu.Root>
       )
     if (group)
       return (
@@ -106,13 +108,13 @@ export function NavigationMenu({
       )
     if (depth && (mode === 'mixed' || collapsed))
       return (
-        <DropdownMenu.Item
+        <Menu.Item
           key={item.id}
           className={cn(row, 'cursor-pointer outline-none focus:bg-accent')}
-          onSelect={() => onSelect(item.id)}
+          onClick={() => onSelect(item.id)}
         >
           {content}
-        </DropdownMenu.Item>
+        </Menu.Item>
       )
     return (
       <button
