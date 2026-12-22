@@ -6,7 +6,7 @@ const tones = {
   neutral: 'bg-muted text-muted-foreground',
   success: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
   warning: 'bg-amber-500/15 text-amber-800 dark:text-amber-400',
-  danger: 'bg-destructive/10 text-red-700 dark:text-red-400',
+  danger: 'bg-destructive/10 text-destructive',
   info: 'bg-blue-500/10 text-blue-700 dark:text-blue-400',
 }
 

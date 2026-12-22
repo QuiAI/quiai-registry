@@ -57,7 +57,7 @@ export function NotificationCenter({
             {unread > 0 && (
               <span
                 aria-hidden
-                className="absolute -top-0.5 -right-1 min-w-4 rounded-full bg-destructive px-1 text-center text-[10px] leading-4 font-semibold text-white tabular-nums ring-2 ring-background"
+                className="absolute -top-0.5 -right-1 min-w-4 rounded-full bg-destructive px-1 text-center text-[10px] leading-4 font-semibold text-destructive-foreground tabular-nums ring-2 ring-background"
               >
                 {unread > 99 ? '99+' : unread}
               </span>

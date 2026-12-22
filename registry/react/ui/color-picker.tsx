@@ -69,7 +69,7 @@ export function ColorPicker({
     <fieldset
       data-testid="color-picker"
       disabled={disabled}
-      className={cn('@container min-w-0 space-y-3 disabled:opacity-50', className)}
+      className={cn('@container flex min-w-0 flex-col gap-3 disabled:opacity-50', className)}
     >
       <legend className="mb-3 text-sm font-medium">{label}</legend>
       {colors.length > 0 && (

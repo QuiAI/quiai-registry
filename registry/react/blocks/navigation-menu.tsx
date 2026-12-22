@@ -102,7 +102,7 @@ export function NavigationMenu({
             {content}
           </button>
           {expanded && (
-            <div className={cn('space-y-0.5', item.icon && 'ml-5 border-l pl-2')}>
+            <div className={cn('flex flex-col gap-0.5', item.icon && 'ml-5 border-l pl-2')}>
               {item.children!.map((child) => renderItem(child, depth + 1))}
             </div>
           )}
@@ -132,7 +132,7 @@ export function NavigationMenu({
     )
   }
   return (
-    <nav aria-label="导航菜单" className={cn('space-y-0.5', className)}>
+    <nav aria-label="导航菜单" className={cn('flex flex-col gap-0.5', className)}>
       {items.map((item) => renderItem(item))}
     </nav>
   )

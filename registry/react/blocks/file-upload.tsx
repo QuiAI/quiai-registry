@@ -28,7 +28,7 @@ export function FileUpload({
   })
 
   return (
-    <div className={cn('space-y-2', className)}>
+    <div className={cn('flex flex-col gap-2', className)}>
       <div
         {...getRootProps()}
         data-testid={testId}

@@ -52,7 +52,7 @@ function ChartTooltipContent({
 }: ChartTooltipContentProps) {
   if (!hovered || !payload?.length) return null
   return (
-    <div className="min-w-36 space-y-2 rounded-md border bg-background p-3 text-foreground shadow-md">
+    <div className="flex min-w-36 flex-col gap-2 rounded-md border bg-background p-3 text-foreground shadow-md">
       <div className="font-medium">{tickLabel}</div>
       {payload.map((entry) => (
         <div key={String(entry.dataKey)} className="flex items-center gap-2">
@@ -93,7 +93,7 @@ export function Chart<T extends object>({
     <figure
       data-testid="chart"
       aria-label={label}
-      className={cn('min-w-0 space-y-3 text-xs', className)}
+      className={cn('flex min-w-0 flex-col gap-3 text-xs', className)}
     >
       <div className="flex flex-wrap gap-x-4 gap-y-1">
         {series.map((item) => {

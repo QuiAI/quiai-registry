@@ -52,7 +52,7 @@ export function StatisticCard({
                   ? 'bg-muted'
                   : positive
                     ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
-                    : 'bg-rose-500/10 text-rose-700 dark:text-rose-400',
+                    : 'bg-destructive/10 text-destructive',
               )}
             >
               <Trend aria-hidden className="size-3.5" />

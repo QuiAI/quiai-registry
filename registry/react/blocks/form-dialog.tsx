@@ -76,7 +76,7 @@ export function FormDialog({
           {description ?? '填写表单后提交'}
         </DialogDescription>
         <form
-          className="mt-5 space-y-5"
+          className="mt-5 flex flex-col gap-5"
           aria-busy={pending}
           onSubmit={async (event) => {
             event.preventDefault()

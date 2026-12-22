@@ -139,7 +139,7 @@ export function SettingsDrawer({
             }
           />
         </header>
-        <div className="min-h-0 flex-1 space-y-6 overflow-y-auto p-5 text-sm">
+        <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-5 text-sm">
           {groups.map(({ field, title, items }) => (
             <fieldset key={field}>
               <legend className="mb-2 font-medium">{title}</legend>
@@ -162,7 +162,7 @@ export function SettingsDrawer({
               </RadioGroup>
             </fieldset>
           ))}
-          <div className="space-y-4 border-t pt-5">
+          <div className="flex flex-col gap-4 border-t pt-5">
             {switches.map(({ field, label }) => (
               <div key={field} className="flex items-center justify-between">
                 <label htmlFor={id + field}>{label}</label>
