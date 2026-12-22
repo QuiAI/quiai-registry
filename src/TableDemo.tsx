@@ -1,11 +1,17 @@
-import { useMemo, useState } from 'react'
+import * as React from 'react'
 import type { ColumnDef, RowSelectionState } from '@tanstack/react-table'
 import { Ellipsis, Pencil, Plus, RotateCcw, Trash2 } from 'lucide-react'
 import { DropdownMenu } from 'radix-ui'
 import { Button } from '@/components/ui/button'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 import { cn } from '@/lib/utils'
-import { DataTable } from '@registry/react/blocks/data-table'
+import { dataTableFeatures, DataTable } from '@registry/react/blocks/data-table'
 import { TableToolbar } from '@registry/react/blocks/table-toolbar'
 import { ColumnSettings } from '@registry/react/blocks/column-settings'
 import { FormDialog } from '@registry/react/blocks/form-dialog'
@@ -89,7 +95,7 @@ const defaults = [
   { id: 'joined', label: '加入日期', visible: true },
 ]
 
-const memberColumns: Record<string, ColumnDef<Member>> = {
+const memberColumns: Record<string, ColumnDef<typeof dataTableFeatures, Member>> = {
   name: {
     accessorKey: 'name',
     header: '成员',
@@ -123,7 +129,9 @@ const memberColumns: Record<string, ColumnDef<Member>> = {
     accessorKey: 'joined',
     header: '加入日期',
     cell: ({ row }) => (
-      <time className="whitespace-nowrap text-muted-foreground tabular-nums">{row.original.joined}</time>
+      <time className="whitespace-nowrap text-muted-foreground tabular-nums">
+        {row.original.joined}
+      </time>
     ),
   },
 }
@@ -150,7 +158,15 @@ function exportCsv(members: Member[]) {
 const fieldStyle =
   'mt-1.5 h-9 w-full rounded-md border bg-background px-3 shadow-xs outline-none focus:ring-2 focus:ring-ring/50'
 
-function MemberActions({ member, edit, remove }: { member: Member; edit: () => void; remove: () => void }) {
+function MemberActions({
+  member,
+  edit,
+  remove,
+}: {
+  member: Member
+  edit: () => void
+  remove: () => void
+}) {
   const item =
     'flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent'
   return (
@@ -189,9 +205,33 @@ function MemberActions({ member, edit, remove }: { member: Member; edit: () => v
   )
 }
 
+function renderMemberActions(member: Member, edit: () => void, remove: () => void) {
+  return <MemberActions member={member} edit={edit} remove={remove} />
+}
+
 function readMembers(key: string, initial: Member[]): Member[] {
   const stored = sessionStorage.getItem(key)
   return stored ? JSON.parse(stored) : initial
+}
+
+function readField(form: FormData, key: string) {
+  const value = form.get(key)
+  return typeof value === 'string' ? value : ''
+}
+
+function isStatus(value: string): value is Member['status'] {
+  return value in statuses
+}
+
+function setRowSelected(
+  current: RowSelectionState,
+  id: string,
+  selected: boolean,
+): RowSelectionState {
+  if (selected) return { ...current, [id]: true }
+  const next = { ...current }
+  delete next[id]
+  return next
 }
 
 export function TableDemo({ id }: { id: number }) {
@@ -200,20 +240,20 @@ export function TableDemo({ id }: { id: number }) {
 
 function MemberDemo({ id }: { id: number }) {
   const storageKey = 'quiai:table-demo:' + id
-  const initial = useMemo(() => (id === 1 ? seed : seed.slice(0, id === 5 ? 1 : 3)), [id])
-  const [members, setMembers] = useState(() =>
+  const initial = React.useMemo(() => (id === 1 ? seed : seed.slice(0, id === 5 ? 1 : 3)), [id])
+  const [members, setMembers] = React.useState(() =>
     id === 1 || id === 2 ? readMembers(storageKey, initial) : initial,
   )
-  const [search, setSearch] = useState('')
-  const [selection, setSelection] = useState<RowSelectionState>({})
-  const [page, setPage] = useState(1)
-  const [settings, setSettings] = useState(defaults)
-  const [refreshing, setRefreshing] = useState(false)
-  const [editor, setEditor] = useState<Member | 'new' | null>(null)
-  const [deleting, setDeleting] = useState<Member[]>([])
+  const [search, setSearch] = React.useState('')
+  const [selection, setSelection] = React.useState<RowSelectionState>({})
+  const [page, setPage] = React.useState(1)
+  const [settings, setSettings] = React.useState(defaults)
+  const [refreshing, setRefreshing] = React.useState(false)
+  const [editor, setEditor] = React.useState<Member | 'new' | null>(null)
+  const [deleting, setDeleting] = React.useState<Member[]>([])
   const editing = editor === 'new' ? null : editor
   const selected = members.filter((member) => selection[member.id])
-  const matches = useMemo(() => {
+  const matches = React.useMemo(() => {
     const query = search.trim().toLowerCase()
     return members.filter(({ name, email, role, status }) =>
       [name, email, role, status].some((value) => value.toLowerCase().includes(query)),
@@ -228,45 +268,59 @@ function MemberDemo({ id }: { id: number }) {
   }
 
   function saveMember(form: FormData) {
-    const name = String(form.get('name')).trim()
-    const email = String(form.get('email')).trim().toLowerCase()
+    const name = readField(form, 'name').trim()
+    const email = readField(form, 'email').trim().toLowerCase()
     if (!name) throw new Error('请输入成员姓名')
     if (members.some((member) => member.id !== editing?.id && member.email === email)) {
       throw new Error('该邮箱已被其他成员使用')
     }
+    const statusValue = readField(form, 'status')
+    const status: Member['status'] = isStatus(statusValue) ? statusValue : '正常'
     const member: Member = {
       id: editing?.id ?? String(Date.now()),
       name,
       email,
-      role: String(form.get('role')),
-      status: form.get('status') as Member['status'],
+      role: readField(form, 'role'),
+      status,
       joined: editing?.joined ?? new Date().toLocaleDateString('sv-SE'),
       color: editing?.color ?? members.length % avatars.length,
     }
-    save(editing ? members.map((item) => (item.id === editing.id ? member : item)) : [member, ...members])
+    save(
+      editing
+        ? members.map((item) => (item.id === editing.id ? member : item))
+        : [member, ...members],
+    )
     setSearch('')
   }
 
-  const columns = useMemo(() => {
-    const visible = settings.filter((column) => column.visible).map((column) => memberColumns[column.id]!)
+  const columns = React.useMemo(() => {
+    const visible = settings
+      .filter((column) => column.visible)
+      .map((column) => memberColumns[column.id])
+      .filter(
+        (column): column is ColumnDef<typeof dataTableFeatures, Member> => column !== undefined,
+      )
     if (id === 1) {
       visible.push({
         id: 'actions',
         header: '操作',
-        cell: ({ row }) => (
-          <MemberActions
-            member={row.original}
-            edit={() => setEditor(row.original)}
-            remove={() => setDeleting([row.original])}
-          />
-        ),
+        cell: ({ row }) =>
+          renderMemberActions(
+            row.original,
+            () => setEditor(row.original),
+            () => setDeleting([row.original]),
+          ),
       })
     }
     return visible
   }, [settings, id])
 
   const columnSettings = (
-    <ColumnSettings columns={settings} onChange={setSettings} onReset={() => setSettings(defaults)} />
+    <ColumnSettings
+      columns={settings}
+      onChange={setSettings}
+      onReset={() => setSettings(defaults)}
+    />
   )
   return (
     <div className="min-w-0 space-y-4">
@@ -328,11 +382,15 @@ function MemberDemo({ id }: { id: number }) {
                   aria-label={'选择' + member.name}
                   className="size-4 shrink-0 accent-primary"
                   checked={!!selection[member.id]}
-                  onChange={(event) => setSelection({ ...selection, [member.id]: event.target.checked })}
+                  onChange={(event) =>
+                    setSelection(setRowSelected(selection, member.id, event.target.checked))
+                  }
                 />
               )}
               <Identity member={member} />
-              <span className="ml-auto hidden text-sm text-muted-foreground sm:block">{member.role}</span>
+              <span className="ml-auto hidden text-sm text-muted-foreground sm:block">
+                {member.role}
+              </span>
               {id === 4 && (
                 <Button
                   size="sm"
@@ -409,7 +467,12 @@ function MemberDemo({ id }: { id: number }) {
         <div className="grid grid-cols-2 gap-3">
           {[
             { name: 'role', label: '角色', value: editing?.role ?? '编辑者', options: roles },
-            { name: 'status', label: '状态', value: editing?.status ?? '正常', options: Object.keys(statuses) },
+            {
+              name: 'status',
+              label: '状态',
+              value: editing?.status ?? '正常',
+              options: Object.keys(statuses),
+            },
           ].map(({ name, label, value, options }) => (
             <div key={name} className="grid min-w-0 gap-1.5">
               <label htmlFor={name}>{label}</label>
@@ -418,8 +481,10 @@ function MemberDemo({ id }: { id: number }) {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  {options.map(option => (
-                    <SelectItem key={option} value={option}>{option}</SelectItem>
+                  {options.map((option) => (
+                    <SelectItem key={option} value={option}>
+                      {option}
+                    </SelectItem>
                   ))}
                 </SelectContent>
               </Select>

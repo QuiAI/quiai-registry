@@ -8,10 +8,7 @@
       "type": "registry:block",
       "title": "Standard Admin FileUpload",
       "description": "react-dropzone 后台标准拖拽上传区块（内置大小校验、错误提示与 data-testid）。",
-      "dependencies": [
-        "react-dropzone",
-        "lucide-react"
-      ],
+      "dependencies": ["react-dropzone", "lucide-react"],
       "files": [
         {
           "path": "registry/react/blocks/file-upload.tsx",
@@ -20,7 +17,5 @@
       ]
     }
   ],
-  "include": [
-    "registry/react/registry.json"
-  ]
+  "include": ["registry/react/registry.json"]
 }

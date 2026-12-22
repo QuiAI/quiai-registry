@@ -1,3 +1,4 @@
+import * as React from 'react'
 import { toast } from 'sonner'
 import { useLabels, useThemeConfig } from './preferences'
 import { presets, presetSettings, timeFormats } from './settings-data'
@@ -6,7 +7,7 @@ import { Section, Toggle, Size, Choice, LayoutCards } from './settings-controls'
 function options(labels: Record<string, string>, values: string[]) {
   return values.map((value) => ({ value, label: labels[value] ?? value }))
 }
-export function LayoutSettings() {
+export function LayoutSettings(): React.JSX.Element {
   const { settings: s, update } = useThemeConfig()
   const { layout, tab, header, sider, footer, page } = s
   const { mode } = layout
@@ -252,9 +253,10 @@ export function GeneralSettings() {
 export function PresetSettings() {
   const t = useLabels().appearance.preset
   const update = useThemeConfig((s) => s.update)
+  const ids = Object.keys(presets).filter((id): id is keyof typeof presets => id in presets)
   return (
     <Section title={t.title}>
-      {(Object.keys(presets) as (keyof typeof presets)[]).map((id) => {
+      {ids.map((id) => {
         const s = presetSettings(id)
         return (
           <article

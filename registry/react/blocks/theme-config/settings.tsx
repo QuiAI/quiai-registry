@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import * as React from 'react'
 import { Dialog, Tabs, Tooltip } from 'radix-ui'
 import { X } from 'lucide-react'
 import { toast } from 'sonner'
@@ -30,11 +30,11 @@ export function ThemeConfig({
   onOpenChange,
   userName,
 }: ThemeConfigProps) {
-  const [tab, setTab] = useState('appearance')
+  const [tab, setTab] = React.useState('appearance')
   const t = useLabels()
   const { settings, reset, locale, drawerOpen, setDrawerOpen } = useThemeConfig()
   useApplyTheme()
-  useEffect(() => {
+  React.useEffect(() => {
     if (defaultOpen && controlled === undefined) setDrawerOpen(true)
   }, [defaultOpen, controlled, setDrawerOpen])
   function change(next: boolean) {

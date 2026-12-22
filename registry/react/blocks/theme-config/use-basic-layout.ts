@@ -1,4 +1,4 @@
-import { useLayoutEffect } from 'react'
+import * as React from 'react'
 import { useMediaQuery } from 'usehooks-ts'
 import { useThemeConfig } from './preferences'
 
@@ -12,7 +12,7 @@ export function useBasicLayout() {
     showHeaderMenu: !isMobile && layout !== 'vertical' && layout !== 'vertical-mix',
     showMenuCollapse: isMobile || layout === 'vertical' || layout === 'top-hybrid-header-first',
   }
-  useLayoutEffect(() => {
+  React.useLayoutEffect(() => {
     if (isMobile) useThemeConfig.setState({ collapsed: true })
   }, [isMobile])
   return { mode, isMobile, headerProps, siderVisible: isMobile || layout !== 'horizontal' }

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import * as React from 'react'
 import { AlertDialog, Dialog, DropdownMenu } from 'radix-ui'
 import { CircleUserRound, LogOut } from 'lucide-react'
 import { useThemeConfig } from './preferences'
@@ -14,10 +14,10 @@ interface UserAvatarProps {
 
 export function UserAvatar({ userName, mobile, onLogin, onLogout, onUserCenter }: UserAvatarProps) {
   const zh = useThemeConfig((state) => state.locale === 'zh')
-  const [confirmOpen, setConfirmOpen] = useState(false)
-  const [profileOpen, setProfileOpen] = useState(false)
-  const trigger = useRef<HTMLButtonElement>(null)
-  const selection = useRef<'profile' | 'logout' | null>(null)
+  const [confirmOpen, setConfirmOpen] = React.useState(false)
+  const [profileOpen, setProfileOpen] = React.useState(false)
+  const trigger = React.useRef<HTMLButtonElement>(null)
+  const selection = React.useRef<'profile' | 'logout' | null>(null)
 
   if (!userName) {
     return onLogin ? (
@@ -90,7 +90,9 @@ export function UserAvatar({ userName, mobile, onLogin, onLogout, onUserCenter }
               if (trigger.current?.getAttribute('data-state') === 'closed') trigger.current.focus()
             }}
           >
-            <Dialog.Title className="text-base font-medium">{zh ? '用户中心' : 'User Center'}</Dialog.Title>
+            <Dialog.Title className="text-base font-medium">
+              {zh ? '用户中心' : 'User Center'}
+            </Dialog.Title>
             <Dialog.Description asChild>
               <div className="my-6 flex items-center gap-3">
                 <img src={avatarUrl} alt="" className="size-12 rounded-full" />
@@ -112,8 +114,7 @@ export function UserAvatar({ userName, mobile, onLogin, onLogout, onUserCenter }
             className="fixed top-1/2 left-1/2 z-[9999] w-[calc(100%-2rem)] max-w-sm -translate-1/2 rounded-lg bg-card p-6 text-card-foreground shadow-xl"
             onCloseAutoFocus={(event) => {
               event.preventDefault()
-              if (trigger.current?.getAttribute('data-state') === 'closed')
-                trigger.current.focus()
+              if (trigger.current?.getAttribute('data-state') === 'closed') trigger.current.focus()
             }}
           >
             <AlertDialog.Title className="text-base font-medium">

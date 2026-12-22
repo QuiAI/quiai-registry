@@ -1,8 +1,8 @@
-import * as React from "react"
+import * as React from 'react'
 
-import { Button } from "@/components/ui/button"
-import { Loading } from "@/components/loading"
-import { cn } from "@/lib/utils"
+import { Button } from '@/components/ui/button'
+import { Loading } from '@/components/loading'
+import { cn } from '@/lib/utils'
 
 export interface ActionButtonProps extends React.ComponentProps<typeof Button> {
   /** Shows a loading spinner and disables interaction while true. */
@@ -23,7 +23,7 @@ export function ActionButton({
     <Button
       disabled={disabled || loading}
       aria-busy={loading || undefined}
-      className={cn("h-8 gap-1.5 px-2.5 text-xs font-medium", className)}
+      className={cn('h-8 gap-1.5 px-2.5 text-xs font-medium', className)}
       {...props}
     >
       {loading && <Loading iconOnly className="size-3.5" />}

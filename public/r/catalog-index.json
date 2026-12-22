@@ -1,0 +1,987 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-22T05:41:43.440Z",
+  "commit_sha": "2dc71a5bf628ff1b9f21ccd67a54228e849b6728",
+  "registry": "QuiAI/quiai-registry",
+  "total": 37,
+  "items": [
+    {
+      "name": "admin-layout",
+      "type": "registry:block",
+      "title": "AdminLayout",
+      "description": "后台布局。组合顶栏、侧栏、页签和内容区，支持折叠与移动端导航。",
+      "keywords": [
+        "admin",
+        "adminlayout",
+        "layout",
+        "侧栏",
+        "后台布局",
+        "支持折叠与移动端导航",
+        "组合顶栏",
+        "页签和内容区"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/admin-layout",
+      "exports": [],
+      "files": [
+        "blocks/admin-layout.tsx"
+      ]
+    },
+    {
+      "name": "column-settings",
+      "type": "registry:block",
+      "title": "ColumnSettings",
+      "description": "列设置。勾选可见列，拖动手柄调整列的展示顺序。",
+      "keywords": [
+        "column",
+        "columnsettings",
+        "settings",
+        "列设置",
+        "勾选可见列",
+        "拖动手柄调整列的展示顺序"
+      ],
+      "dependencies": [
+        "@dnd-kit/core",
+        "@dnd-kit/sortable",
+        "@dnd-kit/utilities",
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registry_dependencies": [
+        "button"
+      ],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/column-settings",
+      "exports": [],
+      "files": [
+        "blocks/column-settings.tsx"
+      ]
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:block",
+      "title": "CommandPalette",
+      "description": "命令面板。搜索组件，使用方向键选择，按 Enter 打开。",
+      "keywords": [
+        "command",
+        "commandpalette",
+        "enter",
+        "palette",
+        "使用方向键选择",
+        "命令面板",
+        "打开",
+        "搜索组件"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/command-palette",
+      "exports": [],
+      "files": [
+        "blocks/command-palette.tsx"
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:block",
+      "title": "DataTable",
+      "description": "数据表格。支持分页、行选择和自定义操作列，内置加载、空数据与错误重试状态。",
+      "keywords": [
+        "data",
+        "datatable",
+        "table",
+        "内置加载",
+        "支持分页",
+        "数据表格",
+        "空数据与错误重试状态",
+        "行选择和自定义操作列"
+      ],
+      "dependencies": [
+        "@tanstack/react-table",
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registry_dependencies": [
+        "button"
+      ],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/data-table",
+      "exports": [],
+      "files": [
+        "blocks/data-table.tsx",
+        "ui/loading.tsx"
+      ]
+    },
+    {
+      "name": "exception-page",
+      "type": "registry:block",
+      "title": "ExceptionPage",
+      "description": "异常页面。展示 403、404、500 页面及对应的恢复操作。",
+      "keywords": [
+        "403",
+        "404",
+        "500",
+        "exception",
+        "exceptionpage",
+        "page",
+        "展示",
+        "异常页面",
+        "页面及对应的恢复操作"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "button"
+      ],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/exception-page",
+      "exports": [],
+      "files": [
+        "blocks/exception-page.tsx"
+      ]
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:block",
+      "title": "Standard Admin FileUpload",
+      "description": "react-dropzone 后台标准拖拽上传区块（内置大小校验、错误提示与 data-testid）。",
+      "keywords": [
+        "admin",
+        "data",
+        "dropzone",
+        "file",
+        "fileupload",
+        "react",
+        "standard",
+        "testid",
+        "upload",
+        "内置大小校验",
+        "后台标准拖拽上传区块",
+        "错误提示与"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "react-dropzone"
+      ],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/file-upload",
+      "exports": [
+        "FileUpload"
+      ],
+      "files": [
+        "registry/react/blocks/file-upload.tsx"
+      ]
+    },
+    {
+      "name": "form-dialog",
+      "type": "registry:block",
+      "title": "FormDialog",
+      "description": "表单弹窗。在同一个弹窗中处理新增、编辑、表单校验与异步提交。",
+      "keywords": [
+        "dialog",
+        "form",
+        "formdialog",
+        "在同一个弹窗中处理新增",
+        "编辑",
+        "表单弹窗",
+        "表单校验与异步提交"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registry_dependencies": [
+        "button"
+      ],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/form-dialog",
+      "exports": [],
+      "files": [
+        "blocks/form-dialog.tsx",
+        "ui/loading.tsx"
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:block",
+      "title": "NavigationMenu",
+      "description": "导航菜单。展示多级导航，切换内嵌、折叠和混合模式。",
+      "keywords": [
+        "menu",
+        "navigation",
+        "navigationmenu",
+        "切换内嵌",
+        "导航菜单",
+        "展示多级导航",
+        "折叠和混合模式"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/navigation-menu",
+      "exports": [],
+      "files": [
+        "blocks/navigation-menu.tsx"
+      ]
+    },
+    {
+      "name": "page-tabs",
+      "type": "registry:block",
+      "title": "PageTabs",
+      "description": "多页签。同时打开多个页面，右键刷新或批量关闭页签。",
+      "keywords": [
+        "page",
+        "pagetabs",
+        "tabs",
+        "右键刷新或批量关闭页签",
+        "同时打开多个页面",
+        "多页签"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/page-tabs",
+      "exports": [],
+      "files": [
+        "blocks/page-tabs.tsx"
+      ]
+    },
+    {
+      "name": "settings-drawer",
+      "type": "registry:block",
+      "title": "SettingsDrawer",
+      "description": "设置抽屉。调整主题和布局，预览、复制或重置配置。",
+      "keywords": [
+        "drawer",
+        "settings",
+        "settingsdrawer",
+        "复制或重置配置",
+        "设置抽屉",
+        "调整主题和布局",
+        "预览"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registry_dependencies": [
+        "button"
+      ],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/settings-drawer",
+      "exports": [],
+      "files": [
+        "blocks/settings-drawer.tsx"
+      ]
+    },
+    {
+      "name": "table-toolbar",
+      "type": "registry:block",
+      "title": "TableToolbar",
+      "description": "表格工具栏。组合搜索、新增、批量操作、刷新和导出。",
+      "keywords": [
+        "table",
+        "tabletoolbar",
+        "toolbar",
+        "刷新和导出",
+        "批量操作",
+        "新增",
+        "组合搜索",
+        "表格工具栏"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "button"
+      ],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/table-toolbar",
+      "exports": [],
+      "files": [
+        "blocks/table-toolbar.tsx",
+        "ui/loading.tsx"
+      ]
+    },
+    {
+      "name": "theme-config",
+      "type": "registry:block",
+      "title": "ThemeConfig",
+      "description": "Soybean Admin 主题配置。支持独立主题抽屉、六种布局、三种主题模式、主题预设、水印、页签、动画和配置持久化。",
+      "keywords": [
+        "admin",
+        "config",
+        "soybean",
+        "theme",
+        "themeconfig",
+        "三种主题模式",
+        "主题配置",
+        "主题预设",
+        "六种布局",
+        "动画和配置持久化",
+        "支持独立主题抽屉",
+        "水印",
+        "页签"
+      ],
+      "dependencies": [
+        "colord",
+        "defu",
+        "lucide-react",
+        "radix-ui",
+        "sonner",
+        "tw-animate-css",
+        "usehooks-ts",
+        "zustand"
+      ],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/theme-config",
+      "exports": [],
+      "files": [
+        "blocks/theme-config/LICENSE.md",
+        "blocks/theme-config/admin-layout.tsx",
+        "blocks/theme-config/components/page-tabs-chrome.svg",
+        "blocks/theme-config/components/page-tabs-close.svg",
+        "blocks/theme-config/components/page-tabs.css",
+        "blocks/theme-config/components/page-tabs.tsx",
+        "blocks/theme-config/header-tools.tsx",
+        "blocks/theme-config/user-avatar.tsx",
+        "blocks/theme-config/exception-base.tsx",
+        "blocks/theme-config/icons/avatar.svg",
+        "blocks/theme-config/icons/no-permission.svg",
+        "blocks/theme-config/icons/not-found.svg",
+        "blocks/theme-config/icons/service-error.svg",
+        "blocks/theme-config/icons/ant-design-close-outlined.svg",
+        "blocks/theme-config/icons/ant-design-column-width-outlined.svg",
+        "blocks/theme-config/icons/ant-design-line-outlined.svg",
+        "blocks/theme-config/icons/ant-design-reload-outlined.svg",
+        "blocks/theme-config/icons/color-swatch-line.svg",
+        "blocks/theme-config/icons/hdr-auto.svg",
+        "blocks/theme-config/icons/logo.svg",
+        "blocks/theme-config/icons/mdi-format-horizontal-align-left.svg",
+        "blocks/theme-config/icons/mdi-format-horizontal-align-right.svg",
+        "blocks/theme-config/icons/mdi-refresh.svg",
+        "blocks/theme-config/icons/nightlight-rounded.svg",
+        "blocks/theme-config/icons/sunny.svg",
+        "blocks/theme-config/index.ts",
+        "blocks/theme-config/mask-icon.tsx",
+        "blocks/theme-config/navigation.tsx",
+        "blocks/theme-config/preferences.ts",
+        "blocks/theme-config/settings-colors.tsx",
+        "blocks/theme-config/settings-controls.tsx",
+        "blocks/theme-config/settings-data.ts",
+        "blocks/theme-config/settings-panels.tsx",
+        "blocks/theme-config/settings.tsx",
+        "blocks/theme-config/settings/color-space.ts",
+        "blocks/theme-config/settings/en-us.json",
+        "blocks/theme-config/settings/palette.ts",
+        "blocks/theme-config/settings/preset/azir.json",
+        "blocks/theme-config/settings/preset/compact.json",
+        "blocks/theme-config/settings/preset/dark.json",
+        "blocks/theme-config/settings/preset/default.json",
+        "blocks/theme-config/settings/recommend.ts",
+        "blocks/theme-config/settings/theme.ts",
+        "blocks/theme-config/settings/zh-cn.json",
+        "blocks/theme-config/theme-color-picker.tsx",
+        "blocks/theme-config/theme-layout.tsx",
+        "blocks/theme-config/theme-transition.ts",
+        "blocks/theme-config/theme.css",
+        "blocks/theme-config/use-basic-layout.ts",
+        "blocks/theme-config/watermark.tsx",
+        "ui/loading.tsx",
+        "blocks/theme-config/settings/color/constant/index.ts",
+        "blocks/theme-config/settings/color/constant/name.ts",
+        "blocks/theme-config/settings/color/constant/palette.ts",
+        "blocks/theme-config/settings/color/index.ts",
+        "blocks/theme-config/settings/color/palette/antd.ts",
+        "blocks/theme-config/settings/color/palette/index.ts",
+        "blocks/theme-config/settings/color/palette/recommend.ts",
+        "blocks/theme-config/settings/color/shared/colord.ts",
+        "blocks/theme-config/settings/color/shared/index.ts",
+        "blocks/theme-config/settings/color/shared/name.ts",
+        "blocks/theme-config/settings/color/types/index.ts"
+      ]
+    },
+    {
+      "name": "loading",
+      "type": "registry:component",
+      "title": "Loading",
+      "description": "统一的内容区加载状态和按钮加载图标。",
+      "keywords": [
+        "loading",
+        "统一的内容区加载状态和按钮加载图标"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/loading",
+      "exports": [],
+      "files": [
+        "ui/loading.tsx"
+      ]
+    },
+    {
+      "name": "use-boolean",
+      "type": "registry:hook",
+      "title": "useBoolean",
+      "description": "布尔状态。使用独立的开、关和切换操作管理布尔值。",
+      "keywords": [
+        "boolean",
+        "use",
+        "useboolean",
+        "使用独立的开",
+        "关和切换操作管理布尔值",
+        "布尔状态"
+      ],
+      "dependencies": [],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/use-boolean",
+      "exports": [],
+      "files": [
+        "hooks/use-boolean.ts"
+      ]
+    },
+    {
+      "name": "use-countdown",
+      "type": "registry:hook",
+      "title": "useCountdown",
+      "description": "倒计时。控制倒计时的启动、暂停和重置。",
+      "keywords": [
+        "countdown",
+        "use",
+        "usecountdown",
+        "倒计时",
+        "控制倒计时的启动",
+        "暂停和重置"
+      ],
+      "dependencies": [],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/use-countdown",
+      "exports": [],
+      "files": [
+        "hooks/use-countdown.ts"
+      ]
+    },
+    {
+      "name": "use-loading",
+      "type": "registry:hook",
+      "title": "useLoading",
+      "description": "异步加载。跟踪异步任务的执行状态，支持并发操作。",
+      "keywords": [
+        "loading",
+        "use",
+        "useloading",
+        "异步加载",
+        "支持并发操作",
+        "跟踪异步任务的执行状态"
+      ],
+      "dependencies": [],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/use-loading",
+      "exports": [],
+      "files": [
+        "hooks/use-loading.ts"
+      ]
+    },
+    {
+      "name": "use-loading-empty",
+      "type": "registry:hook",
+      "title": "useLoadingEmpty",
+      "description": "统一加载、空数据及网络状态。",
+      "keywords": [
+        "empty",
+        "loading",
+        "use",
+        "useloadingempty",
+        "空数据及网络状态",
+        "统一加载"
+      ],
+      "dependencies": [],
+      "registry_dependencies": [
+        "@quiai/use-loading",
+        "@quiai/use-online"
+      ],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/use-loading-empty",
+      "exports": [],
+      "files": [
+        "hooks/use-loading-empty.ts"
+      ]
+    },
+    {
+      "name": "use-online",
+      "type": "registry:hook",
+      "title": "useOnline",
+      "description": "响应式浏览器网络状态。",
+      "keywords": [
+        "online",
+        "use",
+        "useonline",
+        "响应式浏览器网络状态"
+      ],
+      "dependencies": [],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/use-online",
+      "exports": [],
+      "files": [
+        "hooks/use-online.ts"
+      ]
+    },
+    {
+      "name": "use-permission",
+      "type": "registry:hook",
+      "title": "usePermission",
+      "description": "权限判断。依据当前权限控制界面元素的显示和可用状态。",
+      "keywords": [
+        "permission",
+        "use",
+        "usepermission",
+        "依据当前权限控制界面元素的显示和可用状态",
+        "权限判断"
+      ],
+      "dependencies": [],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/use-permission",
+      "exports": [],
+      "files": [
+        "hooks/use-permission.ts"
+      ]
+    },
+    {
+      "name": "use-reload",
+      "type": "registry:hook",
+      "title": "useReload",
+      "description": "可延迟的组件重载状态。",
+      "keywords": [
+        "reload",
+        "use",
+        "usereload",
+        "可延迟的组件重载状态"
+      ],
+      "dependencies": [],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/use-reload",
+      "exports": [],
+      "files": [
+        "hooks/use-reload.ts"
+      ]
+    },
+    {
+      "name": "use-table",
+      "type": "registry:hook",
+      "title": "useTable",
+      "description": "表格请求。管理异步分页请求、参数更新、结果转换与刷新。",
+      "keywords": [
+        "table",
+        "use",
+        "usetable",
+        "参数更新",
+        "管理异步分页请求",
+        "结果转换与刷新",
+        "表格请求"
+      ],
+      "dependencies": [],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/use-table",
+      "exports": [],
+      "files": [
+        "hooks/use-table.ts"
+      ]
+    },
+    {
+      "name": "action-button",
+      "type": "registry:ui",
+      "title": "Action Button",
+      "description": "High-density workbench button with loading spinner and optional keyboard shortcut hint.",
+      "keywords": [
+        "action",
+        "and",
+        "button",
+        "density",
+        "high",
+        "hint",
+        "keyboard",
+        "loading",
+        "optional",
+        "shortcut",
+        "spinner",
+        "with",
+        "workbench"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "button"
+      ],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/action-button",
+      "exports": [],
+      "files": [
+        "ui/action-button.tsx",
+        "ui/loading.tsx"
+      ]
+    },
+    {
+      "name": "app-loading",
+      "type": "registry:ui",
+      "title": "AppLoading",
+      "description": "应用加载。在应用初始化时显示品牌标识和加载进度。",
+      "keywords": [
+        "app",
+        "apploading",
+        "loading",
+        "在应用初始化时显示品牌标识和加载进度",
+        "应用加载"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/app-loading",
+      "exports": [],
+      "files": [
+        "ui/app-loading.tsx",
+        "ui/loading.tsx"
+      ]
+    },
+    {
+      "name": "breadcrumb-menu",
+      "type": "registry:ui",
+      "title": "BreadcrumbMenu",
+      "description": "面包屑。沿路径返回上级，或通过下拉菜单切换同级页面。",
+      "keywords": [
+        "breadcrumb",
+        "breadcrumbmenu",
+        "menu",
+        "或通过下拉菜单切换同级页面",
+        "沿路径返回上级",
+        "面包屑"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/breadcrumb-menu",
+      "exports": [],
+      "files": [
+        "ui/breadcrumb-menu.tsx"
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "图表。响应容器尺寸与主题变化，悬停查看数据详情。",
+      "keywords": [
+        "chart",
+        "响应容器尺寸与主题变化",
+        "图表",
+        "悬停查看数据详情"
+      ],
+      "dependencies": [
+        "recharts"
+      ],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/chart",
+      "exports": [],
+      "files": [
+        "ui/chart.tsx"
+      ]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "ColorPicker",
+      "description": "颜色选择器。从预设色板选色，或输入自定义颜色。",
+      "keywords": [
+        "color",
+        "colorpicker",
+        "picker",
+        "从预设色板选色",
+        "或输入自定义颜色",
+        "颜色选择器"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/color-picker",
+      "exports": [],
+      "files": [
+        "ui/color-picker.tsx"
+      ]
+    },
+    {
+      "name": "confirm-action",
+      "type": "registry:ui",
+      "title": "ConfirmAction",
+      "description": "操作确认。为删除等操作提供二次确认与提交反馈。",
+      "keywords": [
+        "action",
+        "confirm",
+        "confirmaction",
+        "为删除等操作提供二次确认与提交反馈",
+        "操作确认"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registry_dependencies": [
+        "button"
+      ],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/confirm-action",
+      "exports": [],
+      "files": [
+        "ui/confirm-action.tsx",
+        "ui/loading.tsx"
+      ]
+    },
+    {
+      "name": "count-to",
+      "type": "registry:ui",
+      "title": "CountTo",
+      "description": "数字动画。为数值变化添加过渡动画，支持精度与格式设置。",
+      "keywords": [
+        "count",
+        "countto",
+        "to",
+        "为数值变化添加过渡动画",
+        "支持精度与格式设置",
+        "数字动画"
+      ],
+      "dependencies": [],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/count-to",
+      "exports": [],
+      "files": [
+        "ui/count-to.tsx"
+      ]
+    },
+    {
+      "name": "fullscreen-button",
+      "type": "registry:ui",
+      "title": "FullscreenButton",
+      "description": "全屏按钮。进入或退出浏览器全屏，同步显示当前状态。",
+      "keywords": [
+        "button",
+        "fullscreen",
+        "fullscreenbutton",
+        "全屏按钮",
+        "同步显示当前状态",
+        "进入或退出浏览器全屏"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "button"
+      ],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/fullscreen-button",
+      "exports": [],
+      "files": [
+        "ui/fullscreen-button.tsx"
+      ]
+    },
+    {
+      "name": "icon-button",
+      "type": "registry:ui",
+      "title": "IconButton",
+      "description": "图标按钮。带悬浮提示与无障碍标签的紧凑操作按钮。",
+      "keywords": [
+        "button",
+        "icon",
+        "iconbutton",
+        "图标按钮",
+        "带悬浮提示与无障碍标签的紧凑操作按钮"
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registry_dependencies": [
+        "button"
+      ],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/icon-button",
+      "exports": [],
+      "files": [
+        "ui/icon-button.tsx"
+      ]
+    },
+    {
+      "name": "icon-picker",
+      "type": "registry:ui",
+      "title": "IconPicker",
+      "description": "图标选择器。按名称搜索图标，预览并选择需要的图标。",
+      "keywords": [
+        "icon",
+        "iconpicker",
+        "picker",
+        "图标选择器",
+        "按名称搜索图标",
+        "预览并选择需要的图标"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registry_dependencies": [
+        "button"
+      ],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/icon-picker",
+      "exports": [],
+      "files": [
+        "ui/icon-picker.tsx"
+      ]
+    },
+    {
+      "name": "loading-empty-wrapper",
+      "type": "registry:ui",
+      "title": "LoadingEmptyWrapper",
+      "description": "加载与空状态。统一展示加载、空数据和错误重试状态。",
+      "keywords": [
+        "empty",
+        "loading",
+        "loadingemptywrapper",
+        "wrapper",
+        "加载与空状态",
+        "空数据和错误重试状态",
+        "统一展示加载"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "button"
+      ],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/loading-empty-wrapper",
+      "exports": [],
+      "files": [
+        "ui/loading-empty-wrapper.tsx",
+        "ui/loading.tsx"
+      ]
+    },
+    {
+      "name": "notification-center",
+      "type": "registry:ui",
+      "title": "NotificationCenter",
+      "description": "消息中心。分类查看未读消息，支持标记已读与清空。",
+      "keywords": [
+        "center",
+        "notification",
+        "notificationcenter",
+        "分类查看未读消息",
+        "支持标记已读与清空",
+        "消息中心"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registry_dependencies": [
+        "button"
+      ],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/notification-center",
+      "exports": [],
+      "files": [
+        "ui/notification-center.tsx"
+      ]
+    },
+    {
+      "name": "statistic-card",
+      "type": "registry:ui",
+      "title": "StatisticCard",
+      "description": "指标卡片。展示核心数据和变化趋势。",
+      "keywords": [
+        "card",
+        "statistic",
+        "statisticcard",
+        "展示核心数据和变化趋势",
+        "指标卡片"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/statistic-card",
+      "exports": [],
+      "files": [
+        "ui/statistic-card.tsx"
+      ]
+    },
+    {
+      "name": "status-badge",
+      "type": "registry:ui",
+      "title": "StatusBadge",
+      "description": "状态标签。用一致的颜色和文本区分业务状态。",
+      "keywords": [
+        "badge",
+        "status",
+        "statusbadge",
+        "状态标签",
+        "用一致的颜色和文本区分业务状态"
+      ],
+      "dependencies": [],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/status-badge",
+      "exports": [],
+      "files": [
+        "ui/status-badge.tsx"
+      ]
+    },
+    {
+      "name": "theme-switcher",
+      "type": "registry:ui",
+      "title": "ThemeSwitcher",
+      "description": "主题切换。以点击位置为中心，切换整个页面的明暗主题。",
+      "keywords": [
+        "switcher",
+        "theme",
+        "themeswitcher",
+        "主题切换",
+        "以点击位置为中心",
+        "切换整个页面的明暗主题"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "button"
+      ],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/theme-switcher",
+      "exports": [],
+      "files": [
+        "ui/theme-switcher.tsx"
+      ]
+    },
+    {
+      "name": "user-menu",
+      "type": "registry:ui",
+      "title": "UserMenu",
+      "description": "用户菜单。在头像菜单中展示身份信息与账号操作。",
+      "keywords": [
+        "menu",
+        "user",
+        "usermenu",
+        "在头像菜单中展示身份信息与账号操作",
+        "用户菜单"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registry_dependencies": [
+        "button"
+      ],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/user-menu",
+      "exports": [],
+      "files": [
+        "ui/user-menu.tsx"
+      ]
+    }
+  ]
+}

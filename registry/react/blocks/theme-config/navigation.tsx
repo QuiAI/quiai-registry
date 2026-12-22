@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import * as React from 'react'
 import {
   ChevronDown,
   ChevronRight,
@@ -16,7 +16,7 @@ import { useThemeConfig } from './preferences'
 export interface ThemePage {
   id: string
   label: string
-  icon?: ReactNode
+  icon?: React.ReactNode
   children?: readonly ThemePage[]
 }
 
@@ -147,7 +147,7 @@ function MenuItems({
   top?: boolean
   level?: number
 }) {
-  const [expanded, setExpanded] = useState<Record<string, boolean>>({})
+  const [expanded, setExpanded] = React.useState<Record<string, boolean>>({})
   return pages.map((item) => {
     const group = Boolean(item.children?.length)
     const selected = menuPath([item], active).length > 0
@@ -273,7 +273,7 @@ function MixedSidebar(props: NavProps) {
     pinMenu,
     settings: { sider, layout },
   } = useThemeConfig()
-  const [openFor, setOpenFor] = useState<string>()
+  const [openFor, setOpenFor] = React.useState<string>()
   const sideFirst = layout.mode === 'top-hybrid-sidebar-first'
   const headerFirst = layout.mode === 'vertical-hybrid-header-first'
   const current = headerFirst ? props.second : props.root

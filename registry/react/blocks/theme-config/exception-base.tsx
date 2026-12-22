@@ -1,3 +1,4 @@
+import * as React from 'react'
 import { useThemeConfig } from './preferences'
 import noPermission from './icons/no-permission.svg'
 import notFound from './icons/not-found.svg'
@@ -16,11 +17,15 @@ export function ExceptionBase({
 }: {
   type: keyof typeof icons
   onHome: () => void
-}) {
+}): React.JSX.Element {
   const zh = useThemeConfig((state) => state.locale === 'zh')
   return (
     <section className="flex min-h-[min(520px,100dvh)] flex-1 flex-col items-center justify-center gap-6 p-4">
-      <img src={icons[type]} alt={labels[type][zh ? 0 : 1]} className="size-100 max-w-full object-contain" />
+      <img
+        src={icons[type]}
+        alt={labels[type][zh ? 0 : 1]}
+        className="size-100 max-w-full object-contain"
+      />
       <button
         type="button"
         className="rounded-md bg-primary px-4 py-2 text-sm text-primary-foreground"

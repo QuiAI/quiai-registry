@@ -1,7 +1,6 @@
-"use client"
+'use client'
 
-import { useCallback, useEffect, useRef, useState } from "react"
-
+import * as React from 'react'
 export interface TableQuery<Params> {
   /** 页码从 1 开始 */
   page: number
@@ -15,7 +14,7 @@ export interface TableResult<Row> {
 }
 
 type Request<Params, Response> = (
-  query: TableQuery<Params> & { signal: AbortSignal }
+  query: TableQuery<Params> & { signal: AbortSignal },
 ) => Promise<Response>
 
 export type UseTableOptions<Params, Row, Response = TableResult<Row>> = {
@@ -34,15 +33,15 @@ function positiveInteger(value: number) {
 
 /** 查询条件通过 setParams 更新。切换条件或每页条数时自动回到第一页。 */
 export function useTable<Params, Row, Response = TableResult<Row>>(
-  options: UseTableOptions<Params, Row, Response>
+  options: UseTableOptions<Params, Row, Response>,
 ) {
-  const [query, setQuery] = useState(() => ({
+  const [query, setQuery] = React.useState(() => ({
     params: options.initialParams,
     page: positiveInteger(options.initialPage ?? 1),
     pageSize: positiveInteger(options.initialPageSize ?? 10),
     enabled: options.immediate ?? true,
   }))
-  const [result, setResult] = useState<{
+  const [result, setResult] = React.useState<{
     query: typeof query
     data: Row[]
     total: number
@@ -50,13 +49,13 @@ export function useTable<Params, Row, Response = TableResult<Row>>(
   }>()
 
   // 允许调用方内联 request 和 transform，只有查询变化或主动刷新才发请求。
-  const latest = useRef(options)
-  useEffect(() => {
+  const latest = React.useRef(options)
+  React.useEffect(() => {
     latest.current = options
   }, [options])
 
-  useEffect(() => {
-    if (!query.enabled) return
+  React.useEffect(() => {
+    if (!query.enabled) return undefined
     const controller = new AbortController()
     const { signal } = controller
     const { page, pageSize, params } = query
@@ -78,7 +77,7 @@ export function useTable<Params, Row, Response = TableResult<Row>>(
         // 删除末页最后一条记录后，重新请求最近的有效页。
         const lastPage = Math.max(1, Math.ceil(response.total / pageSize))
         if (page > lastPage) {
-          setQuery(current => current === query ? { ...current, page: lastPage } : current)
+          setQuery((current) => (current === query ? { ...current, page: lastPage } : current))
           return
         }
         setResult({ query, data: response.data, total: response.total, error: null })
@@ -93,17 +92,22 @@ export function useTable<Params, Row, Response = TableResult<Row>>(
     return () => controller.abort()
   }, [query])
 
-  const setPage = useCallback((page: number) => {
-    setQuery(current => ({ ...current, page: positiveInteger(page), enabled: true }))
+  const setPage = React.useCallback((page: number) => {
+    setQuery((current) => ({ ...current, page: positiveInteger(page), enabled: true }))
   }, [])
-  const setPageSize = useCallback((pageSize: number) => {
-    setQuery(current => ({ ...current, pageSize: positiveInteger(pageSize), page: 1, enabled: true }))
+  const setPageSize = React.useCallback((pageSize: number) => {
+    setQuery((current) => ({
+      ...current,
+      pageSize: positiveInteger(pageSize),
+      page: 1,
+      enabled: true,
+    }))
   }, [])
-  const setParams = useCallback((params: Params) => {
-    setQuery(current => ({ ...current, params, page: 1, enabled: true }))
+  const setParams = React.useCallback((params: Params) => {
+    setQuery((current) => ({ ...current, params, page: 1, enabled: true }))
   }, [])
-  const refresh = useCallback(() => {
-    setQuery(current => ({ ...current, enabled: true }))
+  const refresh = React.useCallback(() => {
+    setQuery((current) => ({ ...current, enabled: true }))
   }, [])
 
   const current = result?.query === query ? result : undefined
@@ -118,6 +122,9 @@ export function useTable<Params, Row, Response = TableResult<Row>>(
     loading: query.enabled && !current,
     error: current?.error ?? null,
     empty: !!current && !current.error && current.data.length === 0,
-    setParams, setPage, setPageSize, refresh,
+    setParams,
+    setPage,
+    setPageSize,
+    refresh,
   }
 }

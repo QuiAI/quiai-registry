@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, type ReactElement, type ReactNode } from 'react'
+import * as React from 'react'
 import { Dialog } from 'radix-ui'
 import { X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -8,12 +8,12 @@ import { Loading } from '@/components/loading'
 import { cn } from '@/lib/utils'
 
 export interface FormDialogProps {
-  trigger?: ReactElement
+  trigger?: React.ReactElement
   open?: boolean
   onOpenChange?: (open: boolean) => void
-  title: ReactNode
-  description?: ReactNode
-  children: ReactNode
+  title: React.ReactNode
+  description?: React.ReactNode
+  children: React.ReactNode
   submitLabel?: string
   onSubmit: (values: FormData) => void | Promise<void>
   className?: string
@@ -32,13 +32,13 @@ export function FormDialog({
   className,
   testId = 'form-dialog',
 }: FormDialogProps) {
-  const [localOpen, setLocalOpen] = useState(false)
+  const [localOpen, setLocalOpen] = React.useState(false)
   function changeOpen(next: boolean) {
     setLocalOpen(next)
     onOpenChange?.(next)
   }
-  const [pending, setPending] = useState(false)
-  const [error, setError] = useState('')
+  const [pending, setPending] = React.useState(false)
+  const [error, setError] = React.useState('')
 
   return (
     <Dialog.Root
@@ -59,7 +59,9 @@ export function FormDialog({
           )}
         >
           <Dialog.Title className="pr-7 text-base font-semibold">{title}</Dialog.Title>
-          <Dialog.Description className={description ? 'mt-1 text-sm text-muted-foreground' : 'sr-only'}>
+          <Dialog.Description
+            className={description ? 'mt-1 text-sm text-muted-foreground' : 'sr-only'}
+          >
             {description ?? '填写表单后提交'}
           </Dialog.Description>
           <form

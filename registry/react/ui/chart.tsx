@@ -1,9 +1,18 @@
-"use client"
+'use client'
 
-import * as React from "react"
-import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis, type DataKey } from "recharts"
+import * as React from 'react'
+import {
+  Area,
+  AreaChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+  type DataKey,
+} from 'recharts'
 
-import { cn } from "@/lib/utils"
+import { cn } from '@/lib/utils'
 
 export interface ChartSeries<T extends object> {
   key: Extract<DataKey<T, number>, string>
@@ -21,32 +30,73 @@ export interface ChartProps<T extends object> {
   className?: string
 }
 
-const compact = new Intl.NumberFormat("zh-CN", { notation: "compact", maximumFractionDigits: 1 })
+const compact = new Intl.NumberFormat('zh-CN', { notation: 'compact', maximumFractionDigits: 1 })
+
+interface ChartTooltipContentProps {
+  active?: boolean
+  payload?: ReadonlyArray<{
+    dataKey?: string | number
+    color?: string
+    name?: string | number
+    value?: unknown
+  }>
+  label?: string | number
+  formatValue?: (value: number) => string
+}
+
+function ChartTooltipContent({
+  active: hovered,
+  payload,
+  label: tickLabel,
+  formatValue = (value) => value.toLocaleString('zh-CN'),
+}: ChartTooltipContentProps) {
+  if (!hovered || !payload?.length) return null
+  return (
+    <div className="min-w-36 space-y-2 rounded-md border bg-background p-3 text-foreground shadow-md">
+      <div className="font-medium">{tickLabel}</div>
+      {payload.map((entry) => (
+        <div key={String(entry.dataKey)} className="flex items-center gap-2">
+          <span className="size-2 rounded-sm" style={{ backgroundColor: entry.color }} />
+          <span className="mr-3 text-muted-foreground">{entry.name}</span>
+          <span className="ml-auto font-mono">{formatValue(Number(entry.value))}</span>
+        </div>
+      ))}
+    </div>
+  )
+}
 
 export function Chart<T extends object>({
-  data, xKey, series, label, height = 240,
-  formatValue = value => value.toLocaleString("zh-CN"),
+  data,
+  xKey,
+  series,
+  label,
+  height = 240,
+  formatValue = (value) => value.toLocaleString('zh-CN'),
   className,
 }: ChartProps<T>) {
-  const id = React.useId().replace(/:/g, "")
+  const id = React.useId().replace(/:/g, '')
   const [hidden, setHidden] = React.useState<string[]>([])
-  const active = series.filter(item => !hidden.includes(item.key))
+  const active = series.filter((item) => !hidden.includes(item.key))
   const visible = active.length ? active : series
 
   function toggle(key: string) {
     if (!active.length) {
       setHidden([key])
     } else if (hidden.includes(key)) {
-      setHidden(hidden.filter(item => item !== key))
+      setHidden(hidden.filter((item) => item !== key))
     } else {
       setHidden([...hidden, key])
     }
   }
 
   return (
-    <figure data-testid="chart" aria-label={label} className={cn("min-w-0 space-y-3 text-xs", className)}>
+    <figure
+      data-testid="chart"
+      aria-label={label}
+      className={cn('min-w-0 space-y-3 text-xs', className)}
+    >
       <div className="flex flex-wrap gap-x-4 gap-y-1">
-        {series.map(item => {
+        {series.map((item) => {
           const pressed = visible.includes(item)
           return (
             <button
@@ -57,7 +107,10 @@ export function Chart<T extends object>({
               onClick={() => toggle(item.key)}
               className="flex items-center gap-2 rounded py-1 outline-offset-2 focus-visible:outline-2 aria-[pressed=false]:text-muted-foreground aria-[pressed=false]:line-through"
             >
-              <span className="size-2.5 rounded-sm" style={{ backgroundColor: pressed ? item.color : "var(--muted-foreground)" }} />
+              <span
+                className="size-2.5 rounded-sm"
+                style={{ backgroundColor: pressed ? item.color : 'var(--muted-foreground)' }}
+              />
               {item.label}
             </button>
           )
@@ -65,10 +118,15 @@ export function Chart<T extends object>({
       </div>
       {data.length && visible.length ? (
         <ResponsiveContainer width="100%" height={height}>
-          <AreaChart data={data} title={label} accessibilityLayer margin={{ top: 8, right: 14, left: 0, bottom: 0 }}>
+          <AreaChart
+            data={data}
+            title={label}
+            accessibilityLayer
+            margin={{ top: 8, right: 14, left: 0, bottom: 0 }}
+          >
             <defs>
               {visible.map(({ key, color }, index) => (
-                <linearGradient key={key} id={id + "-" + index} x1="0" y1="0" x2="0" y2="1">
+                <linearGradient key={key} id={id + '-' + index} x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor={color} stopOpacity={0.24} />
                   <stop offset="100%" stopColor={color} stopOpacity={0.015} />
                 </linearGradient>
@@ -81,7 +139,7 @@ export function Chart<T extends object>({
               tickLine={false}
               tickMargin={10}
               minTickGap={18}
-              tick={{ fill: "var(--muted-foreground)" }}
+              tick={{ fill: 'var(--muted-foreground)' }}
             />
             <YAxis
               axisLine={false}
@@ -89,24 +147,13 @@ export function Chart<T extends object>({
               tickMargin={6}
               width={46}
               tickCount={5}
-              tickFormatter={value => compact.format(value)}
-              tick={{ fill: "var(--muted-foreground)" }}
+              tickFormatter={(value) => compact.format(value)}
+              tick={{ fill: 'var(--muted-foreground)' }}
             />
             <Tooltip
               isAnimationActive={false}
-              cursor={{ stroke: "var(--muted-foreground)", strokeDasharray: "3 3" }}
-              content={({ active: hovered, payload, label: tickLabel }) => hovered && payload?.length ? (
-                <div className="min-w-36 space-y-2 rounded-md border bg-background p-3 text-foreground shadow-md">
-                  <div className="font-medium">{tickLabel}</div>
-                  {payload.map(entry => (
-                    <div key={String(entry.dataKey)} className="flex items-center gap-2">
-                      <span className="size-2 rounded-sm" style={{ backgroundColor: entry.color }} />
-                      <span className="mr-3 text-muted-foreground">{entry.name}</span>
-                      <span className="ml-auto font-mono">{formatValue(Number(entry.value))}</span>
-                    </div>
-                  ))}
-                </div>
-              ) : null}
+              cursor={{ stroke: 'var(--muted-foreground)', strokeDasharray: '3 3' }}
+              content={<ChartTooltipContent formatValue={formatValue} />}
             />
             {visible.map(({ key, color, label: seriesLabel }, index) => (
               <Area
@@ -114,19 +161,21 @@ export function Chart<T extends object>({
                 dataKey={key}
                 name={seriesLabel}
                 type="monotone"
-                fill={"url(#" + id + "-" + index + ")"}
+                fill={'url(#' + id + '-' + index + ')'}
                 fillOpacity={1}
                 stroke={color}
                 strokeWidth={2}
                 dot={data.length === 1}
-                activeDot={{ r: 4, stroke: "var(--background)" }}
+                activeDot={{ r: 4, stroke: 'var(--background)' }}
                 isAnimationActive={false}
               />
             ))}
           </AreaChart>
         </ResponsiveContainer>
       ) : (
-        <div className="grid place-items-center text-muted-foreground" style={{ height }}>暂无数据</div>
+        <div className="grid place-items-center text-muted-foreground" style={{ height }}>
+          暂无数据
+        </div>
       )}
     </figure>
   )

@@ -33,6 +33,7 @@ pnpm check
 ```
 
 新增组件流程：
+
 1. 在 `registry/react/ui/`（或 `hooks/`、`blocks/`）编写源码。
 2. 在 `registry/react/registry.json` 的 `items` 中注册该条目。
 3. 运行 `pnpm check` 生成并更新 `public/r/*.json`，连同源码一起提交推送。
@@ -100,7 +101,7 @@ pnpm dlx shadcn@latest add http://127.0.0.1:5173/r/theme-config.json
 ```tsx
 import { ThemeConfig, ThemeLayout } from '@/components/theme-config'
 
-<ThemeLayout
+;<ThemeLayout
   title="Soybean 管理系统"
   pages={[{ id: '/', label: '首页' }]}
   active={pathname}

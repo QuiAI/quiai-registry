@@ -1,3 +1,4 @@
+import * as React from 'react'
 import { LoaderCircle } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -7,7 +8,11 @@ interface LoadingProps {
   className?: string
 }
 
-export function Loading({ text = '正在加载…', iconOnly = false, className }: LoadingProps) {
+export function Loading({
+  text = '正在加载…',
+  iconOnly = false,
+  className,
+}: LoadingProps): React.JSX.Element {
   const spinner = (
     <LoaderCircle
       data-slot="loading-spinner"

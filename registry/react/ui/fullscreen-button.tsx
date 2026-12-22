@@ -1,10 +1,10 @@
-"use client"
+'use client'
 
-import { useState, useSyncExternalStore } from "react"
-import { Maximize, Minimize } from "lucide-react"
+import * as React from 'react'
+import { Maximize, Minimize } from 'lucide-react'
 
-import { Button } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
+import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 export interface FullscreenButtonProps {
   className?: string
@@ -13,21 +13,25 @@ export interface FullscreenButtonProps {
 }
 
 function subscribe(onChange: () => void) {
-  document.addEventListener("fullscreenchange", onChange)
-  return () => document.removeEventListener("fullscreenchange", onChange)
+  document.addEventListener('fullscreenchange', onChange)
+  return () => document.removeEventListener('fullscreenchange', onChange)
 }
 
 function getFullscreenState() {
-  if (document.fullscreenElement) return "active"
-  return document.fullscreenEnabled ? "available" : "unsupported"
+  if (document.fullscreenElement) return 'active'
+  return document.fullscreenEnabled ? 'available' : 'unsupported'
 }
 
 export function FullscreenButton({ className, disabled, onError }: FullscreenButtonProps) {
-  const state = useSyncExternalStore(subscribe, getFullscreenState, () => "unsupported" as const)
-  const [pending, setPending] = useState(false)
-  const [failed, setFailed] = useState(false)
-  const active = state === "active"
-  const label = active ? "退出全屏" : state === "available" ? "进入全屏" : "当前环境不支持全屏"
+  const state = React.useSyncExternalStore(
+    subscribe,
+    getFullscreenState,
+    () => 'unsupported' as const,
+  )
+  const [pending, setPending] = React.useState(false)
+  const [failed, setFailed] = React.useState(false)
+  const active = state === 'active'
+  const label = active ? '退出全屏' : state === 'available' ? '进入全屏' : '当前环境不支持全屏'
   const Icon = active ? Minimize : Maximize
 
   async function toggle() {
@@ -50,14 +54,18 @@ export function FullscreenButton({ className, disabled, onError }: FullscreenBut
       type="button"
       variant="ghost"
       size="icon"
-      className={cn("size-8", className)}
-      title={failed ? "全屏切换失败，点击重试" : label}
+      className={cn('size-8', className)}
+      title={failed ? '全屏切换失败，点击重试' : label}
       aria-label={label}
-      disabled={disabled || pending || state === "unsupported"}
+      disabled={disabled || pending || state === 'unsupported'}
       onClick={toggle}
     >
       <Icon aria-hidden />
-      {failed && <span role="alert" className="sr-only">全屏切换失败</span>}
+      {failed && (
+        <span role="alert" className="sr-only">
+          全屏切换失败
+        </span>
+      )}
     </Button>
   )
 }

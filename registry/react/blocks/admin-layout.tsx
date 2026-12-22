@@ -1,16 +1,16 @@
-"use client"
+'use client'
 
-import type { ReactNode } from "react"
-import { Dialog } from "radix-ui"
-import { X } from "lucide-react"
-import { cn } from "@/lib/utils"
+import * as React from 'react'
+import { Dialog } from 'radix-ui'
+import { X } from 'lucide-react'
+import { cn } from '@/lib/utils'
 
 export interface AdminLayoutProps {
-  header: ReactNode
-  sidebar: ReactNode
-  tabs?: ReactNode
-  footer?: ReactNode
-  children: ReactNode
+  header: React.ReactNode
+  sidebar: React.ReactNode
+  tabs?: React.ReactNode
+  footer?: React.ReactNode
+  children: React.ReactNode
   collapsed?: boolean
   mobileOpen?: boolean
   onMobileOpenChange?: (open: boolean) => void
@@ -20,20 +20,41 @@ export interface AdminLayoutProps {
 }
 
 export function AdminLayout({
-  header, sidebar, tabs, footer, children, collapsed, mobileOpen,
-  onMobileOpenChange, className, contentClassName, sidebarClassName,
+  header,
+  sidebar,
+  tabs,
+  footer,
+  children,
+  collapsed,
+  mobileOpen,
+  onMobileOpenChange,
+  className,
+  contentClassName,
+  sidebarClassName,
 }: AdminLayoutProps) {
   return (
-    <div className={cn("flex h-dvh overflow-hidden bg-background text-foreground", className)}>
-      <aside className={cn("hidden shrink-0 overflow-y-auto border-r md:block", collapsed ? "w-16" : "w-60", sidebarClassName)}>
+    <div className={cn('flex h-dvh overflow-hidden bg-background text-foreground', className)}>
+      <aside
+        className={cn(
+          'hidden shrink-0 overflow-y-auto border-r md:block',
+          collapsed ? 'w-16' : 'w-60',
+          sidebarClassName,
+        )}
+      >
         {sidebar}
       </aside>
       <Dialog.Root open={mobileOpen} onOpenChange={onMobileOpenChange}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-40 bg-black/40" />
-          <Dialog.Content className="fixed inset-y-0 left-0 z-50 w-72 max-w-[90vw] overflow-y-auto bg-background shadow-xl" aria-describedby={undefined}>
+          <Dialog.Content
+            className="fixed inset-y-0 left-0 z-50 w-72 max-w-[90vw] overflow-y-auto bg-background shadow-xl"
+            aria-describedby={undefined}
+          >
             <Dialog.Title className="sr-only">导航菜单</Dialog.Title>
-            <Dialog.Close className="absolute top-4 right-3 rounded p-1 hover:bg-muted" aria-label="关闭导航">
+            <Dialog.Close
+              className="absolute top-4 right-3 rounded p-1 hover:bg-muted"
+              aria-label="关闭导航"
+            >
               <X className="size-4" />
             </Dialog.Close>
             {sidebar}
@@ -43,7 +64,7 @@ export function AdminLayout({
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="shrink-0 border-b">{header}</header>
         {tabs}
-        <main className={cn("min-h-0 flex-1 overflow-auto", contentClassName)}>{children}</main>
+        <main className={cn('min-h-0 flex-1 overflow-auto', contentClassName)}>{children}</main>
         {footer && <footer className="shrink-0 border-t">{footer}</footer>}
       </div>
     </div>

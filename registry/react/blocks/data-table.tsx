@@ -1,22 +1,33 @@
 'use client'
 
-import { useState } from 'react'
+import * as React from 'react'
 import { Check, ChevronLeft, ChevronRight, Minus } from 'lucide-react'
 import { Checkbox } from 'radix-ui'
 import {
   type ColumnDef,
+  type RowData,
   type RowSelectionState,
+  columnVisibilityFeature,
+  createPaginatedRowModel,
   flexRender,
-  getCoreRowModel,
-  getPaginationRowModel,
-  useReactTable,
+  rowPaginationFeature,
+  rowSelectionFeature,
+  tableFeatures,
+  useTable,
 } from '@tanstack/react-table'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Loading } from '@/components/loading'
 
-export interface DataTableProps<TData, TValue = unknown> {
-  columns: ColumnDef<TData, TValue>[]
+export const dataTableFeatures = tableFeatures({
+  columnVisibilityFeature,
+  rowPaginationFeature,
+  rowSelectionFeature,
+  paginatedRowModel: createPaginatedRowModel(),
+})
+
+export interface DataTableProps<TData extends RowData> {
+  columns: ColumnDef<typeof dataTableFeatures, TData>[]
   data: TData[]
   getRowId?: (row: TData, index: number) => string
   /** Provide pageSize to enable client pagination. Page numbers start at 1. */
@@ -58,7 +69,7 @@ function SelectBox({
   )
 }
 
-export function DataTable<TData, TValue = unknown>({
+export function DataTable<TData extends RowData>({
   columns,
   data,
   getRowId,
@@ -74,9 +85,9 @@ export function DataTable<TData, TValue = unknown>({
   emptyText = '暂无数据',
   testId = 'data-table',
   className,
-}: DataTableProps<TData, TValue>) {
-  const [localPage, setLocalPage] = useState(1)
-  const [localSelection, setLocalSelection] = useState<RowSelectionState>({})
+}: DataTableProps<TData>) {
+  const [localPage, setLocalPage] = React.useState(1)
+  const [localSelection, setLocalSelection] = React.useState<RowSelectionState>({})
   const rowSelection = selection ?? localSelection
   const selectable = !!onSelectionChange || !!selection
   const paginated = pageSize !== undefined && pageSize >= 1
@@ -88,7 +99,8 @@ export function DataTable<TData, TValue = unknown>({
     onPageChange?.(next)
   }
 
-  const table = useReactTable({
+  const table = useTable({
+    features: dataTableFeatures,
     data,
     columns,
     getRowId,
@@ -99,9 +111,12 @@ export function DataTable<TData, TValue = unknown>({
       setLocalSelection(next)
       onSelectionChange?.(next)
     },
-    getCoreRowModel: getCoreRowModel(),
+    onPaginationChange: (update) => {
+      const next =
+        typeof update === 'function' ? update({ pageIndex: current - 1, pageSize: size }) : update
+      changePage(next.pageIndex + 1)
+    },
     manualPagination: !paginated,
-    getPaginationRowModel: getPaginationRowModel(),
   })
   const span = table.getVisibleLeafColumns().length + Number(selectable)
 
@@ -127,7 +142,11 @@ export function DataTable<TData, TValue = unknown>({
   }
 
   return (
-    <div data-testid={testId} aria-busy={isLoading} className={cn('min-w-0 rounded-lg border', className)}>
+    <div
+      data-testid={testId}
+      aria-busy={isLoading}
+      className={cn('min-w-0 rounded-lg border', className)}
+    >
       <div className="overflow-x-auto rounded-[inherit]">
         <table className="w-full border-collapse text-left text-sm">
           <thead className="bg-muted/60 text-[13px] whitespace-nowrap text-muted-foreground">

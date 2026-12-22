@@ -1,6 +1,6 @@
 'use client'
 
-import type { ReactNode } from 'react'
+import * as React from 'react'
 import { CircleAlert, Inbox, RotateCw } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
@@ -8,7 +8,7 @@ import { Loading } from '@/components/loading'
 import { cn } from '@/lib/utils'
 
 export interface LoadingEmptyWrapperProps {
-  children?: ReactNode
+  children?: React.ReactNode
   loading?: boolean
   loadingText?: string
   empty?: boolean

@@ -6,7 +6,7 @@
   "files": [
     {
       "path": "registry/react/hooks/use-loading.ts",
-      "content": "\"use client\"\n\nimport { useCallback, useState } from \"react\"\n\n/** 手动加载和 run 的任务独立计数，最后一个任务结束后才解除忙碌状态。 */\nexport function useLoading(initialLoading = false) {\n  const [manual, setManual] = useState(initialLoading)\n  const [pending, setPending] = useState(0)\n  const startLoading = useCallback(() => setManual(true), [])\n  const endLoading = useCallback(() => setManual(false), [])\n\n  const run = useCallback(async <Result>(task: () => Promise<Result>) => {\n    setPending(count => count + 1)\n    try {\n      return await task()\n    } finally {\n      setPending(count => count - 1)\n    }\n  }, [])\n\n  return { loading: manual || pending > 0, pending, startLoading, endLoading, run }\n}\n",
+      "content": "'use client'\n\nimport * as React from 'react'\n/** 手动加载和 run 的任务独立计数，最后一个任务结束后才解除忙碌状态。 */\nexport function useLoading(initialLoading = false) {\n  const [manual, setManual] = React.useState(initialLoading)\n  const [pending, setPending] = React.useState(0)\n  const startLoading = React.useCallback(() => setManual(true), [])\n  const endLoading = React.useCallback(() => setManual(false), [])\n\n  const run = React.useCallback(async <Result>(task: () => Promise<Result>) => {\n    setPending((count) => count + 1)\n    try {\n      return await task()\n    } finally {\n      setPending((count) => count - 1)\n    }\n  }, [])\n\n  return { loading: manual || pending > 0, pending, startLoading, endLoading, run }\n}\n",
       "type": "registry:hook"
     }
   ],

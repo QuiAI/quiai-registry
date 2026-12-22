@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import * as React from 'react'
 import RefreshUrl from '../icons/mdi-refresh.svg'
 import ArrowLeftToLineUrl from '../icons/mdi-format-horizontal-align-left.svg'
 import ArrowRightToLineUrl from '../icons/mdi-format-horizontal-align-right.svg'
@@ -25,7 +25,7 @@ const X = maskIcon(XUrl)
 interface PageTab {
   id: string
   label: string
-  icon?: ReactNode
+  icon?: React.ReactNode
   pinned?: boolean
 }
 
@@ -49,14 +49,15 @@ const text = {
   right: '关闭右侧',
   all: '关闭所有',
 }
-function useTabScroll(active: string, index: number) {
-  const viewport = useRef<HTMLElement>(null)
-  const selected = useRef<HTMLDivElement>(null)
+function useTabScroll(active: string) {
+  const viewport = React.useRef<HTMLElement>(null)
 
-  useEffect(() => {
+  React.useEffect(() => {
     const list = viewport.current
-    const tab = selected.current
-    if (!list || !tab) return
+    const tab = Array.from(list?.querySelectorAll<HTMLElement>('[data-page-tab]') ?? []).find(
+      (item) => item.dataset.tabId === active,
+    )
+    if (!list || !tab) return undefined
 
     let timer = 0
     let frame = 0
@@ -97,11 +98,11 @@ function useTabScroll(active: string, index: number) {
       list.removeEventListener('pointerdown', cancel)
       list.removeEventListener('wheel', cancel)
     }
-  }, [active, index])
+  }, [active])
 
-  useEffect(() => {
+  React.useEffect(() => {
     const list = viewport.current
-    if (!list) return
+    if (!list) return undefined
     const wheel = (event: WheelEvent) => {
       if (event.ctrlKey || event.deltaX || event.shiftKey || !event.deltaY) return
       const before = list.scrollLeft
@@ -113,13 +114,13 @@ function useTabScroll(active: string, index: number) {
     return () => list.removeEventListener('wheel', wheel)
   }, [])
 
-  return { viewport, selected }
+  return { viewport }
 }
 
 function ReloadButton({ label, onReload }: { label: string; onReload: () => void }) {
-  const [loading, setLoading] = useState(false)
-  const timeout = useRef<number>(0)
-  useEffect(() => () => window.clearTimeout(timeout.current), [])
+  const [loading, setLoading] = React.useState(false)
+  const timeout = React.useRef<number>(0)
+  React.useEffect(() => () => window.clearTimeout(timeout.current), [])
 
   function reload() {
     setLoading(true)
@@ -165,11 +166,8 @@ export function PageTabs({
   const {
     tab: { mode: tabStyle, height: tabHeight, closeTabByMiddleClick },
   } = useThemeConfig((state) => state.settings)
-  const { viewport, selected } = useTabScroll(
-    active,
-    tabs.findIndex((tab) => tab.id === active),
-  )
-  const drag = useRef({ x: 0, left: 0, moved: false, pressed: false })
+  const { viewport } = useTabScroll(active)
+  const drag = React.useRef({ x: 0, left: 0, moved: false, pressed: false })
 
   function close(matches: (index: number) => boolean) {
     const next = tabs.filter((tab, index) => tab.pinned || !matches(index))
@@ -252,8 +250,6 @@ export function PageTabs({
               <ContextMenu.Root key={tab.id} modal={false}>
                 <ContextMenu.Trigger asChild>
                   <div
-                    role="group"
-                    ref={current ? selected : undefined}
                     onMouseDown={(event) => {
                       if (event.button === 1 && closeTabByMiddleClick) event.preventDefault()
                     }}
@@ -264,6 +260,7 @@ export function PageTabs({
                       }
                     }}
                     data-page-tab
+                    data-tab-id={tab.id}
                     data-active={current}
                     className="page-tab relative inline-flex shrink-0 items-center justify-center whitespace-nowrap"
                   >

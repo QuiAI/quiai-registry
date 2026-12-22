@@ -1,3 +1,4 @@
+import * as React from 'react'
 import { Upload } from 'lucide-react'
 import { type Accept, useDropzone } from 'react-dropzone'
 import { cn } from '@/lib/utils'
@@ -18,7 +19,7 @@ export function FileUpload({
   multiple = false,
   testId = 'file-upload',
   className,
-}: FileUploadProps) {
+}: FileUploadProps): React.JSX.Element {
   const { getRootProps, getInputProps, isDragActive, fileRejections } = useDropzone({
     onDropAccepted: onFilesAccepted,
     accept,

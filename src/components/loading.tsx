@@ -1,1 +1,1 @@
-export { Loading } from "@registry/react/ui/loading"
+export { Loading } from '@registry/react/ui/loading'

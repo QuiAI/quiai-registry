@@ -1,5 +1,7 @@
+import * as React from 'react'
+
 export function maskIcon(url: string) {
-  return function ThemeIcon({ className }: { className?: string }) {
+  return function ThemeIcon({ className }: { className?: string }): React.JSX.Element {
     return (
       <span
         aria-hidden="true"

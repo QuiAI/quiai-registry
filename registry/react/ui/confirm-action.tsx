@@ -1,16 +1,16 @@
 'use client'
 
-import { useState, type ReactElement, type ReactNode } from 'react'
+import * as React from 'react'
 import { AlertDialog } from 'radix-ui'
 import { Button } from '@/components/ui/button'
 import { Loading } from '@/components/loading'
 
 export interface ConfirmActionProps {
-  trigger?: ReactElement
+  trigger?: React.ReactElement
   open?: boolean
   onOpenChange?: (open: boolean) => void
-  title: ReactNode
-  description: ReactNode
+  title: React.ReactNode
+  description: React.ReactNode
   confirmLabel?: string
   destructive?: boolean
   onConfirm: () => void | Promise<void>
@@ -28,9 +28,9 @@ export function ConfirmAction({
   onConfirm,
   testId = 'confirm-action',
 }: ConfirmActionProps) {
-  const [localOpen, setLocalOpen] = useState(false)
-  const [pending, setPending] = useState(false)
-  const [error, setError] = useState('')
+  const [localOpen, setLocalOpen] = React.useState(false)
+  const [pending, setPending] = React.useState(false)
+  const [error, setError] = React.useState('')
   function changeOpen(next: boolean) {
     setLocalOpen(next)
     onOpenChange?.(next)

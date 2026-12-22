@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode, UIEventHandler } from 'react'
+import * as React from 'react'
 import { cn } from '@/lib/utils'
 import type { Preferences } from './preferences'
 
@@ -10,13 +10,13 @@ interface AdminLayoutProps {
   collapsed: boolean
   pinMenu: boolean
   fullContent: boolean
-  header: ReactNode
-  tab: ReactNode
-  sider: ReactNode
-  footer: ReactNode
-  children: ReactNode
+  header: React.ReactNode
+  tab: React.ReactNode
+  sider: React.ReactNode
+  footer: React.ReactNode
+  children: React.ReactNode
   onMask: () => void
-  onScroll: UIEventHandler<HTMLDivElement | HTMLElement>
+  onScroll: React.UIEventHandler<HTMLDivElement | HTMLElement>
 }
 
 // @soybeanjs/vue-materials 0.2.0 AdminLayout. The wrapper and main trade
@@ -54,7 +54,7 @@ export function AdminLayout({
   const gap = visible && !mobile
   const headerGap = vertical && gap
   const footerGap = gap && (vertical || s.footer.right)
-  const style = {
+  const style: React.CSSProperties = {
     '--soy-header-height': s.header.height + 'px',
     '--soy-tab-height': s.tab.height + 'px',
     '--soy-footer-height': s.footer.height + 'px',
@@ -62,7 +62,7 @@ export function AdminLayout({
     '--soy-sider-collapsed-width': siderCollapsedWidth + 'px',
     '--soy-side': collapsed ? 'var(--soy-sider-collapsed-width)' : 'var(--soy-sider-width)',
     '--soy-sider-z-index': vertical || mobile ? 99 : 96,
-  } as CSSProperties
+  }
   const scroll = { id: '__SCROLL_EL_ID__', onScroll }
   return (
     <div
@@ -73,6 +73,7 @@ export function AdminLayout({
     >
       <div
         className={cn('flex h-full flex-col', wrapper && 'overflow-y-auto')}
+        data-scroll-container={wrapper ? s.layout.scrollMode : undefined}
         {...(wrapper ? scroll : {})}
       >
         <header
@@ -127,6 +128,7 @@ export function AdminLayout({
           />
         )}
         <main
+          data-scroll-container={!wrapper ? s.layout.scrollMode : undefined}
           {...(!wrapper ? scroll : {})}
           className={cn(
             'flex grow flex-col transition-[padding] duration-300',

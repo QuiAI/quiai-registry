@@ -60,6 +60,10 @@ export function mixColor(firstColor: AnyColor, secondColor: AnyColor, ratio: num
   return colord(firstColor).mix(secondColor, ratio).toHex()
 }
 
+function calRgb(or: number, bg: number, al: number) {
+  return bg + (or - bg) * al
+}
+
 /**
  * Transform color with opacity to similar color without opacity
  *
@@ -72,10 +76,6 @@ export function transformColorWithOpacity(color: AnyColor, alpha: number, bgColo
   const { r: oR, g: oG, b: oB } = colord(originColor).toRgb()
 
   const { r: bgR, g: bgG, b: bgB } = colord(bgColor).toRgb()
-
-  function calRgb(or: number, bg: number, al: number) {
-    return bg + (or - bg) * al
-  }
 
   const resultRgb: RgbColor = {
     r: calRgb(oR, bgR, alpha),

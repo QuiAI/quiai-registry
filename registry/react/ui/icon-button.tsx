@@ -1,25 +1,28 @@
-"use client"
+'use client'
 
-import type { ComponentProps } from "react"
-import { Tooltip } from "radix-ui"
+import * as React from 'react'
+import { Tooltip } from 'radix-ui'
 
-import { Button } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
+import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
-export interface IconButtonProps extends Omit<ComponentProps<typeof Button>, "asChild" | "size"> {
+export interface IconButtonProps extends Omit<
+  React.ComponentProps<typeof Button>,
+  'asChild' | 'size'
+> {
   label: string
-  size?: "sm" | "default" | "lg"
-  side?: ComponentProps<typeof Tooltip.Content>["side"]
+  size?: 'sm' | 'default' | 'lg'
+  side?: React.ComponentProps<typeof Tooltip.Content>['side']
   shortcut?: string
 }
 
 export function IconButton({
   label,
-  size = "default",
-  side = "top",
+  size = 'default',
+  side = 'top',
   shortcut,
-  variant = "ghost",
-  type = "button",
+  variant = 'ghost',
+  type = 'button',
   className,
   children,
   ...props
@@ -35,10 +38,10 @@ export function IconButton({
             data-testid="icon-button"
             aria-label={label}
             className={cn(
-              "size-8",
-              size === "sm" && "size-7 [&_svg]:size-3.5",
-              size === "lg" && "size-9 [&_svg]:size-4.5",
-              className
+              'size-8',
+              size === 'sm' && 'size-7 [&_svg]:size-3.5',
+              size === 'lg' && 'size-9 [&_svg]:size-4.5',
+              className,
             )}
             {...props}
           >

@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -58,9 +58,11 @@
     scrollbar-color: var(--border) transparent;
   }
   body {
-    font-family: Inter, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-family: Inter, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   }
-  button:enabled, [role=menuitem], [role=tab] {
+  button:enabled,
+  [role='menuitem'],
+  [role='tab'] {
     cursor: pointer;
   }
   :focus-visible {
@@ -68,10 +70,21 @@
     outline-offset: 2px;
   }
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       transition-duration: 0s !important;
       animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
+      animation-iteration-count: 0.01ms !important;
     }
   }
+}
+
+/* Base UI portal stacking isolation & iOS Safari backdrop fix */
+body {
+  position: relative;
+}
+
+#root {
+  isolation: isolate;
 }

@@ -1,6 +1,6 @@
 'use client'
 
-import type { ReactNode } from 'react'
+import * as React from 'react'
 import { Download, Plus, RefreshCw, Search, Trash2, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Loading } from '@/components/loading'
@@ -17,7 +17,7 @@ export interface TableToolbarProps {
   refreshing?: boolean
   onAdd?: () => void
   addLabel?: string
-  children?: ReactNode
+  children?: React.ReactNode
   className?: string
   testId?: string
 }

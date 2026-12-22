@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import * as React from 'react'
 import { Dialog, DropdownMenu } from 'radix-ui'
 import { Languages, Maximize, Minimize, Search, Sun, Moon, X, MonitorCog } from 'lucide-react'
 import { toast } from 'sonner'
@@ -11,7 +11,7 @@ interface ToolsProps {
   pages: readonly ThemePage[]
   go: (path: string) => void
   mobile: boolean
-  children: ReactNode
+  children: React.ReactNode
   userName?: string
   onLogin?: () => void
   onLogout?: () => void
@@ -32,10 +32,10 @@ export function HeaderTools({
     settings: { header, themeScheme },
   } = useThemeConfig()
   const dark = useDarkMode()
-  const [full, setFull] = useState(false)
-  const [search, setSearch] = useState(false)
-  const [q, setQ] = useState('')
-  const [selected, setSelected] = useState(0)
+  const [full, setFull] = React.useState(false)
+  const [search, setSearch] = React.useState(false)
+  const [q, setQ] = React.useState('')
+  const [selected, setSelected] = React.useState(0)
   const zh = locale === 'zh'
   const text = zh ? '全局搜索' : 'Search'
   const matches = menuLeaves(pages).filter((item) =>
@@ -46,7 +46,7 @@ export function HeaderTools({
   const screen = full ? (zh ? '退出全屏' : 'Exit fullscreen') : zh ? '全屏' : 'Fullscreen'
   const Screen = full ? Minimize : Maximize
   const Mode = themeScheme === 'auto' ? MonitorCog : dark ? Moon : Sun
-  useEffect(() => {
+  React.useEffect(() => {
     const sync = () => setFull(Boolean(document.fullscreenElement))
     const key = (e: KeyboardEvent) => {
       if (header.globalSearch.visible && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {

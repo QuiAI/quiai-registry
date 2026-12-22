@@ -6,7 +6,7 @@
   "files": [
     {
       "path": "registry/react/hooks/use-boolean.ts",
-      "content": "\"use client\"\n\nimport { useCallback, useState } from \"react\"\n\nexport function useBoolean(initialValue = false) {\n  const [value, setValue] = useState(initialValue)\n  const setTrue = useCallback(() => setValue(true), [])\n  const setFalse = useCallback(() => setValue(false), [])\n  const toggle = useCallback(() => setValue(previous => !previous), [])\n\n  return { value, setValue, setTrue, setFalse, toggle }\n}\n",
+      "content": "'use client'\n\nimport * as React from 'react'\nexport function useBoolean(initialValue = false) {\n  const [value, setValue] = React.useState(initialValue)\n  const setTrue = React.useCallback(() => setValue(true), [])\n  const setFalse = React.useCallback(() => setValue(false), [])\n  const toggle = React.useCallback(() => setValue((previous) => !previous), [])\n\n  return { value, setValue, setTrue, setFalse, toggle }\n}\n",
       "type": "registry:hook"
     }
   ],

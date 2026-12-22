@@ -246,7 +246,6 @@
       "title": "CommandPalette",
       "description": "命令面板。搜索组件，使用方向键选择，按 Enter 打开。",
       "dependencies": [
-        "cmdk",
         "lucide-react",
         "radix-ui"
       ],

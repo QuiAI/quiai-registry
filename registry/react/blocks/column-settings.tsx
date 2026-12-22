@@ -1,5 +1,6 @@
 'use client'
 
+import * as React from 'react'
 import {
   closestCenter,
   DndContext,
@@ -42,9 +43,16 @@ function SortableColumn({
   column: ColumnSetting
   disabled: boolean
   toggle: () => void
-}) {
-  const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } =
-    useSortable({ id: column.id })
+}): React.JSX.Element {
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    setActivatorNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({ id: column.id })
   return (
     <div
       ref={setNodeRef}
@@ -109,7 +117,13 @@ export function ColumnSettings<T extends ColumnSetting>({
           <div className="flex items-center justify-between border-b px-2 py-1.5 text-sm font-medium">
             显示列
             {onReset && (
-              <Button type="button" size="sm" variant="link" className="h-6 px-1 text-xs" onClick={onReset}>
+              <Button
+                type="button"
+                size="sm"
+                variant="link"
+                className="h-6 px-1 text-xs"
+                onClick={onReset}
+              >
                 重置
               </Button>
             )}
@@ -118,7 +132,9 @@ export function ColumnSettings<T extends ColumnSetting>({
             sensors={sensors}
             collisionDetection={closestCenter}
             accessibility={{
-              screenReaderInstructions: { draggable: '按空格开始排序，上下方向键移动，空格确认，Esc 取消。' },
+              screenReaderInstructions: {
+                draggable: '按空格开始排序，上下方向键移动，空格确认，Esc 取消。',
+              },
             }}
             onDragEnd={({ active, over }) => {
               if (!over || active.id === over.id) return

@@ -1,22 +1,32 @@
-"use client"
+'use client'
 
-import * as React from "react"
-import { Copy, Monitor, Moon, PanelLeft, PanelTop, RotateCcw, Settings2, Sun, X } from "lucide-react"
-import { Dialog, RadioGroup, Switch } from "radix-ui"
+import * as React from 'react'
+import {
+  Copy,
+  Monitor,
+  Moon,
+  PanelLeft,
+  PanelTop,
+  RotateCcw,
+  Settings2,
+  Sun,
+  X,
+} from 'lucide-react'
+import { Dialog, RadioGroup, Switch } from 'radix-ui'
 
-import { Button } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
+import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 export interface DisplaySettings {
-  theme: "light" | "dark" | "system"
-  layout: "sidebar" | "top"
+  theme: 'light' | 'dark' | 'system'
+  layout: 'sidebar' | 'top'
   compact: boolean
   showTabs: boolean
 }
 
 export const defaultDisplaySettings: DisplaySettings = {
-  theme: "system",
-  layout: "sidebar",
+  theme: 'system',
+  layout: 'sidebar',
   compact: false,
   showTabs: true,
 }
@@ -33,71 +43,87 @@ export interface SettingsDrawerProps {
 
 const groups = [
   {
-    field: "theme", title: "外观",
+    field: 'theme',
+    title: '外观',
     items: [
-      { value: "light", label: "浅色", icon: Sun },
-      { value: "dark", label: "深色", icon: Moon },
-      { value: "system", label: "系统", icon: Monitor },
+      { value: 'light', label: '浅色', icon: Sun },
+      { value: 'dark', label: '深色', icon: Moon },
+      { value: 'system', label: '系统', icon: Monitor },
     ],
   },
   {
-    field: "layout", title: "导航布局",
+    field: 'layout',
+    title: '导航布局',
     items: [
-      { value: "sidebar", label: "侧边导航", icon: PanelLeft },
-      { value: "top", label: "顶部导航", icon: PanelTop },
+      { value: 'sidebar', label: '侧边导航', icon: PanelLeft },
+      { value: 'top', label: '顶部导航', icon: PanelTop },
     ],
   },
 ] as const
 
 const switches = [
-  { field: "showTabs", label: "显示页签栏" },
-  { field: "compact", label: "紧凑模式" },
+  { field: 'showTabs', label: '显示页签栏' },
+  { field: 'compact', label: '紧凑模式' },
 ] as const
 
 export function SettingsDrawer({
-  value, onValueChange, defaults = defaultDisplaySettings, trigger, open, onOpenChange, className,
+  value,
+  onValueChange,
+  defaults = defaultDisplaySettings,
+  trigger,
+  open,
+  onOpenChange,
+  className,
 }: SettingsDrawerProps) {
-  const [copyStatus, setCopyStatus] = React.useState("")
+  const [copyStatus, setCopyStatus] = React.useState('')
   const config = JSON.stringify(value, null, 2)
   const id = React.useId()
-
-  React.useEffect(() => {
-    setCopyStatus("")
-  }, [config, open])
 
   async function copy() {
     try {
       await navigator.clipboard.writeText(config)
-      setCopyStatus("已复制配置")
+      setCopyStatus('已复制配置')
     } catch {
-      setCopyStatus("复制失败，请手动复制")
+      setCopyStatus('复制失败，请手动复制')
     }
   }
 
   return (
-    <Dialog.Root open={open} onOpenChange={next => {
-      setCopyStatus("")
-      onOpenChange?.(next)
-    }}>
+    <Dialog.Root
+      open={open}
+      onOpenChange={(next) => {
+        setCopyStatus('')
+        onOpenChange?.(next)
+      }}
+    >
       <Dialog.Trigger asChild>
-        {trigger ?? <Button type="button" variant="outline" size="sm"><Settings2 />界面设置</Button>}
+        {trigger ?? (
+          <Button type="button" variant="outline" size="sm">
+            <Settings2 />
+            界面设置
+          </Button>
+        )}
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-black/35" />
         <Dialog.Content
           data-testid="settings-drawer"
           className={cn(
-            "fixed inset-y-0 right-0 z-50 flex w-full max-w-sm flex-col border-l bg-background text-foreground shadow-xl outline-none",
+            'fixed inset-y-0 right-0 z-50 flex w-full max-w-sm flex-col border-l bg-background text-foreground shadow-xl outline-none',
             className,
           )}
         >
           <header className="flex items-start justify-between gap-3 border-b p-5">
             <div>
               <Dialog.Title className="text-base font-semibold">界面设置</Dialog.Title>
-              <Dialog.Description className="mt-1 text-xs text-muted-foreground">更改即时生效，可复制当前配置。</Dialog.Description>
+              <Dialog.Description className="mt-1 text-xs text-muted-foreground">
+                更改即时生效，可复制当前配置。
+              </Dialog.Description>
             </div>
             <Dialog.Close asChild>
-              <Button type="button" variant="ghost" size="icon" aria-label="关闭设置"><X /></Button>
+              <Button type="button" variant="ghost" size="icon" aria-label="关闭设置">
+                <X />
+              </Button>
             </Dialog.Close>
           </header>
           <div className="min-h-0 flex-1 space-y-6 overflow-y-auto p-5 text-sm">
@@ -107,7 +133,7 @@ export function SettingsDrawer({
                 <RadioGroup.Root
                   aria-label={title}
                   value={value[field]}
-                  onValueChange={next => onValueChange({ ...value, [field]: next })}
+                  onValueChange={(next) => onValueChange({ ...value, [field]: next })}
                   className="flex gap-2"
                 >
                   {items.map(({ value: option, label, icon: Icon }) => (
@@ -116,7 +142,8 @@ export function SettingsDrawer({
                       value={option}
                       className="flex flex-1 flex-col items-center gap-2 rounded-md border p-3 text-xs hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring data-[state=checked]:border-primary data-[state=checked]:bg-muted"
                     >
-                      <Icon aria-hidden className="size-5" />{label}
+                      <Icon aria-hidden className="size-5" />
+                      {label}
                     </RadioGroup.Item>
                   ))}
                 </RadioGroup.Root>
@@ -129,7 +156,7 @@ export function SettingsDrawer({
                   <Switch.Root
                     id={id + field}
                     checked={value[field]}
-                    onCheckedChange={checked => onValueChange({ ...value, [field]: checked })}
+                    onCheckedChange={(checked) => onValueChange({ ...value, [field]: checked })}
                     className="flex h-5 w-9 items-center rounded-full bg-muted-foreground/35 px-0.5 focus-visible:ring-2 focus-visible:ring-ring data-[state=checked]:bg-primary"
                   >
                     <Switch.Thumb className="size-4 rounded-full bg-background shadow-sm motion-safe:transition-transform data-[state=checked]:translate-x-4" />
@@ -137,14 +164,27 @@ export function SettingsDrawer({
                 </div>
               ))}
             </div>
-            <pre className="overflow-auto rounded-md bg-muted p-3 text-xs leading-5" tabIndex={0}>{config}</pre>
-            <p role="status" className="text-xs text-muted-foreground">{copyStatus}</p>
+            <pre className="overflow-auto rounded-md bg-muted p-3 text-xs leading-5" tabIndex={0}>
+              {config}
+            </pre>
+            <p role="status" className="text-xs text-muted-foreground">
+              {copyStatus}
+            </p>
           </div>
           <footer className="flex justify-between gap-2 border-t p-5">
-            <Button type="button" variant="outline" size="sm" onClick={() => onValueChange({ ...defaults })}>
-              <RotateCcw />重置
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => onValueChange({ ...defaults })}
+            >
+              <RotateCcw />
+              重置
             </Button>
-            <Button type="button" size="sm" onClick={copy}><Copy />复制配置</Button>
+            <Button type="button" size="sm" onClick={copy}>
+              <Copy />
+              复制配置
+            </Button>
           </footer>
         </Dialog.Content>
       </Dialog.Portal>

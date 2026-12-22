@@ -1,40 +1,65 @@
-import { useId, useState } from "react"
+import * as React from 'react'
 import {
-  Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, CircleAlert,
-  Pause, Play, RefreshCw, RotateCcw, Search, ShieldCheck, Square,
-} from "lucide-react"
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  CircleAlert,
+  Pause,
+  Play,
+  RefreshCw,
+  RotateCcw,
+  Search,
+  ShieldCheck,
+  Square,
+} from 'lucide-react'
 
-import { Button } from "@/components/ui/button"
-import { Loading } from "@/components/loading"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { cn } from "@/lib/utils"
-import { useBoolean } from "@registry/react/hooks/use-boolean"
-import { useCountdown } from "@registry/react/hooks/use-countdown"
-import { useLoading } from "@registry/react/hooks/use-loading"
-import { usePermission } from "@registry/react/hooks/use-permission"
-import { useTable } from "@registry/react/hooks/use-table"
+import { Button } from '@/components/ui/button'
+import { Loading } from '@/components/loading'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import { cn } from '@/lib/utils'
+import { useBoolean } from '@registry/react/hooks/use-boolean'
+import { useCountdown } from '@registry/react/hooks/use-countdown'
+import { useLoading } from '@registry/react/hooks/use-loading'
+import { usePermission } from '@registry/react/hooks/use-permission'
+import { useTable } from '@registry/react/hooks/use-table'
 
 const services = [
-  ["身份认证", "auth", 32], ["消息推送", "push", 86], ["文件存储", "storage", 45],
-  ["全文搜索", "search", 63], ["消息队列", "queue", 12], ["日志采集", "logs", 24],
-  ["任务调度", "scheduler", 37], ["权限管理", "access", 18], ["网关", "gateway", 8],
+  ['身份认证', 'auth', 32],
+  ['消息推送', 'push', 86],
+  ['文件存储', 'storage', 45],
+  ['全文搜索', 'search', 63],
+  ['消息队列', 'queue', 12],
+  ['日志采集', 'logs', 24],
+  ['任务调度', 'scheduler', 37],
+  ['权限管理', 'access', 18],
+  ['网关', 'gateway', 8],
 ] as const
 
-const delay = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms))
+const delay = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
 
 function TableDemo() {
   const table = useTable({
-    initialParams: { keyword: "" },
+    initialParams: { keyword: '' },
     initialPageSize: 3,
     async request({ params, page, pageSize }) {
       const keyword = params.keyword.trim().toLowerCase()
       // 模拟不响应取消信号的接口，快速连续输入时旧结果会更晚返回。
       await delay(keyword.length === 1 ? 800 : 250)
-      const matches = services.filter(([name, id]) => name.includes(keyword) || id.includes(keyword))
+      const matches = services.filter(
+        ([name, id]) => name.includes(keyword) || id.includes(keyword),
+      )
       const offset = (page - 1) * pageSize
       return { items: matches.slice(offset, offset + pageSize), count: matches.length }
     },
-    transform: response => ({ data: response.items, total: response.count }),
+    transform: (response) => ({ data: response.items, total: response.count }),
   })
 
   return (
@@ -48,7 +73,7 @@ function TableDemo() {
             placeholder="搜索服务名称或标识"
             className="w-full min-w-0 bg-transparent outline-none"
             value={table.params.keyword}
-            onChange={event => table.setParams({ keyword: event.target.value })}
+            onChange={(event) => table.setParams({ keyword: event.target.value })}
           />
         </label>
         <Button size="sm" variant="outline" disabled={table.loading} onClick={table.refresh}>
@@ -57,7 +82,11 @@ function TableDemo() {
         </Button>
       </div>
       <div className="overflow-x-auto rounded-md border">
-        <table aria-label="服务响应时间" aria-busy={table.loading} className="w-full whitespace-nowrap text-left">
+        <table
+          aria-label="服务响应时间"
+          aria-busy={table.loading}
+          className="w-full whitespace-nowrap text-left"
+        >
           <thead className="bg-muted/60 text-xs text-muted-foreground">
             <tr>
               <th className="px-3 py-2 font-medium">服务</th>
@@ -69,27 +98,34 @@ function TableDemo() {
             {table.loading || table.data.length === 0 ? (
               <tr className="border-t">
                 <td colSpan={3} className="h-30 text-center text-muted-foreground">
-                  {table.loading ? <Loading /> : table.error?.message ?? "暂无匹配的服务"}
+                  {table.loading ? <Loading /> : (table.error?.message ?? '暂无匹配的服务')}
                 </td>
               </tr>
-            ) : table.data.map(([name, id, latency]) => (
-              <tr key={id} className="h-10 border-t">
-                <td className="px-3">{name}</td>
-                <td className="px-3 font-mono text-xs text-muted-foreground">{id}</td>
-                <td className="px-3 text-right tabular-nums">{latency} ms</td>
-              </tr>
-            ))}
+            ) : (
+              table.data.map(([name, id, latency]) => (
+                <tr key={id} className="h-10 border-t">
+                  <td className="px-3">{name}</td>
+                  <td className="px-3 font-mono text-xs text-muted-foreground">{id}</td>
+                  <td className="px-3 text-right tabular-nums">{latency} ms</td>
+                </tr>
+              ))
+            )}
           </tbody>
         </table>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <Select value={String(table.pageSize)} onValueChange={value => table.setPageSize(Number(value))}>
+        <Select
+          value={String(table.pageSize)}
+          onValueChange={(value) => table.setPageSize(Number(value))}
+        >
           <SelectTrigger aria-label="每页条数" size="sm" className="text-xs">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            {[3, 5, 10].map(size => (
-              <SelectItem key={size} value={String(size)}>每页 {size} 条</SelectItem>
+            {[3, 5, 10].map((size) => (
+              <SelectItem key={size} value={String(size)}>
+                每页 {size} 条
+              </SelectItem>
             ))}
           </SelectContent>
         </Select>
@@ -97,13 +133,25 @@ function TableDemo() {
           <span role="status" className="text-muted-foreground">
             共 {table.total} 条
           </span>
-          <Button size="icon" variant="outline" aria-label="上一页" className="size-8"
-            disabled={table.page <= 1} onClick={() => table.setPage(table.page - 1)}>
+          <Button
+            size="icon"
+            variant="outline"
+            aria-label="上一页"
+            className="size-8"
+            disabled={table.page <= 1}
+            onClick={() => table.setPage(table.page - 1)}
+          >
             <ChevronLeft />
           </Button>
           {table.page} / {Math.max(1, table.pageCount)}
-          <Button size="icon" variant="outline" aria-label="下一页" className="size-8"
-            disabled={table.page >= table.pageCount} onClick={() => table.setPage(table.page + 1)}>
+          <Button
+            size="icon"
+            variant="outline"
+            aria-label="下一页"
+            className="size-8"
+            disabled={table.page >= table.pageCount}
+            onClick={() => table.setPage(table.page + 1)}
+          >
             <ChevronRight />
           </Button>
         </div>
@@ -113,67 +161,95 @@ function TableDemo() {
 }
 
 const timerLabels = {
-  idle: "等待开始", running: "倒计时中", paused: "已暂停", stopped: "已停止", completed: "计时结束",
+  idle: '等待开始',
+  running: '倒计时中',
+  paused: '已暂停',
+  stopped: '已停止',
+  completed: '计时结束',
 }
 
 function CountdownDemo() {
   const duration = 10
   const timer = useCountdown(duration)
-  const paused = timer.status === "paused"
+  const paused = timer.status === 'paused'
   return (
     <div data-testid="use-countdown" className="mx-auto max-w-sm space-y-4 py-2">
       <div className="flex items-baseline justify-between">
         <span role="timer" className="font-mono text-4xl font-medium tracking-tight">
-          00:{String(timer.remaining).padStart(2, "0")}
+          00:{String(timer.remaining).padStart(2, '0')}
         </span>
-        <span role="status" className="text-sm text-muted-foreground">{timerLabels[timer.status]}</span>
+        <span role="status" className="text-sm text-muted-foreground">
+          {timerLabels[timer.status]}
+        </span>
       </div>
       <div className="h-1.5 overflow-hidden rounded-full bg-muted">
-        <div className="h-full rounded-full bg-primary motion-safe:transition-[width]"
-          style={{ width: `${timer.remaining / duration * 100}%` }} />
+        <div
+          className="h-full rounded-full bg-primary motion-safe:transition-[width]"
+          style={{ width: `${(timer.remaining / duration) * 100}%` }}
+        />
       </div>
       <div className="flex flex-wrap items-center gap-2">
         {timer.isCounting ? (
-          <Button size="sm" onClick={timer.pause}><Pause aria-hidden />暂停</Button>
+          <Button size="sm" onClick={timer.pause}>
+            <Pause aria-hidden />
+            暂停
+          </Button>
         ) : (
-          <Button size="sm" onClick={() => paused ? timer.resume() : timer.start()}>
-            <Play aria-hidden />{paused ? "继续" : "开始"}
+          <Button size="sm" onClick={() => (paused ? timer.resume() : timer.start())}>
+            <Play aria-hidden />
+            {paused ? '继续' : '开始'}
           </Button>
         )}
-        <Button size="sm" variant="outline" onClick={timer.stop} disabled={!timer.isCounting && !paused}>
-          <Square aria-hidden />停止
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={timer.stop}
+          disabled={!timer.isCounting && !paused}
+        >
+          <Square aria-hidden />
+          停止
         </Button>
-        <Button size="sm" variant="ghost" onClick={timer.reset}><RotateCcw aria-hidden />重置</Button>
+        <Button size="sm" variant="ghost" onClick={timer.reset}>
+          <RotateCcw aria-hidden />
+          重置
+        </Button>
       </div>
     </div>
   )
 }
 
 const roles = {
-  访客: ["read"],
-  编辑: ["read", "edit"],
-  管理员: ["read", "edit", "publish"],
+  访客: ['read'],
+  编辑: ['read', 'edit'],
+  管理员: ['read', 'edit', 'publish'],
 }
 
 function PermissionDemo() {
-  const [role, setRole] = useState<keyof typeof roles>("编辑")
-  const [revision, setRevision] = useState(1)
-  const [published, setPublished] = useState(0)
+  const [role, setRole] = React.useState<keyof typeof roles>('编辑')
+  const [revision, setRevision] = React.useState(1)
+  const [published, setPublished] = React.useState(0)
   const { hasPermission } = usePermission(roles[role])
-  const canWrite = hasPermission(["edit", "publish"])
-  const canPublish = hasPermission(["edit", "publish"], "all")
+  const canWrite = hasPermission(['edit', 'publish'])
+  const canPublish = hasPermission(['edit', 'publish'], 'all')
+  const roleKeys = Object.keys(roles).filter((name): name is keyof typeof roles => name in roles)
 
   return (
     <div data-testid="use-permission" className="space-y-4 text-sm">
       <div className="flex flex-wrap items-center gap-3">
         <span className="inline-flex items-center gap-1.5 text-muted-foreground">
-          <ShieldCheck aria-hidden className="size-4" />当前角色
+          <ShieldCheck aria-hidden className="size-4" />
+          当前角色
         </span>
         <div role="group" aria-label="切换角色" className="inline-flex rounded-lg bg-muted p-1">
-          {(Object.keys(roles) as Array<keyof typeof roles>).map(name => (
-            <Button key={name} size="sm" variant="ghost" aria-pressed={role === name}
+          {roleKeys.map((name) => (
+            <Button
+              key={name}
+              size="sm"
+              variant="ghost"
+              aria-pressed={role === name}
               className="h-7 px-2.5 text-xs aria-pressed:bg-background aria-pressed:shadow-sm"
-              onClick={() => setRole(name)}>
+              onClick={() => setRole(name)}
+            >
               {name}
             </Button>
           ))}
@@ -183,19 +259,29 @@ function PermissionDemo() {
         <div>
           <p className="font-medium">产品更新日志</p>
           <p role="status" className="mt-1 text-xs text-muted-foreground">
-            当前版本 v{revision} · {published ? `已发布 v${published}` : "尚未发布"}
+            当前版本 v{revision} · {published ? `已发布 v${published}` : '尚未发布'}
           </p>
         </div>
         {canWrite ? (
           <div className="flex flex-wrap gap-2">
-            {hasPermission("edit") && (
-              <Button size="sm" variant="outline" onClick={() => setRevision(value => value + 1)}>保存新版本</Button>
+            {hasPermission('edit') && (
+              <Button size="sm" variant="outline" onClick={() => setRevision((value) => value + 1)}>
+                保存新版本
+              </Button>
             )}
             {canPublish && (
-              <Button size="sm" disabled={revision === published} onClick={() => setPublished(revision)}>发布</Button>
+              <Button
+                size="sm"
+                disabled={revision === published}
+                onClick={() => setPublished(revision)}
+              >
+                发布
+              </Button>
             )}
           </div>
-        ) : <span className="text-xs text-muted-foreground">仅可查看</span>}
+        ) : (
+          <span className="text-xs text-muted-foreground">仅可查看</span>
+        )}
       </div>
     </div>
   )
@@ -203,7 +289,7 @@ function PermissionDemo() {
 
 function BooleanDemo() {
   const details = useBoolean()
-  const id = useId()
+  const id = React.useId()
   return (
     <div data-testid="use-boolean" className="space-y-3 text-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -211,17 +297,28 @@ function BooleanDemo() {
           <span className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs font-medium">GET</span>
           <code>/api/health</code>
         </div>
-        <Button variant="outline" size="sm" aria-controls={id} aria-expanded={details.value} onClick={details.toggle}>
+        <Button
+          variant="outline"
+          size="sm"
+          aria-controls={id}
+          aria-expanded={details.value}
+          onClick={details.toggle}
+        >
           {details.value ? <ChevronUp aria-hidden /> : <ChevronDown aria-hidden />}
-          {details.value ? "收起响应" : "查看响应"}
+          {details.value ? '收起响应' : '查看响应'}
         </Button>
       </div>
       <div id={id} hidden={!details.value} className="rounded-md bg-muted/60 p-3">
         <div className="mb-2 flex items-center justify-between border-b pb-2 font-mono text-xs">
-          <span className="inline-flex items-center gap-1"><Check aria-hidden className="size-4" />200 OK</span>
+          <span className="inline-flex items-center gap-1">
+            <Check aria-hidden className="size-4" />
+            200 OK
+          </span>
           <span className="text-muted-foreground">26 ms</span>
         </div>
-        <pre className="overflow-x-auto text-xs leading-5">{JSON.stringify({ status: "ok", version: "1.4.2" }, null, 2)}</pre>
+        <pre className="overflow-x-auto text-xs leading-5">
+          {JSON.stringify({ status: 'ok', version: '1.4.2' }, null, 2)}
+        </pre>
       </div>
     </div>
   )
@@ -229,8 +326,8 @@ function BooleanDemo() {
 
 function LoadingDemo() {
   const { loading, pending, run } = useLoading()
-  const [message, setMessage] = useState("等待同步")
-  const [failed, setFailed] = useState(false)
+  const [message, setMessage] = React.useState('等待同步')
+  const [failed, setFailed] = React.useState(false)
 
   async function sync(simulateError: boolean) {
     setFailed(false)
@@ -239,30 +336,41 @@ function LoadingDemo() {
         run(() => delay(900)),
         run(async () => {
           await delay(1800)
-          if (simulateError) throw new Error("同步失败，请重试")
+          if (simulateError) throw new Error('同步失败，请重试')
         }),
       ])
-      setMessage("成员和权限已同步")
+      setMessage('成员和权限已同步')
     } catch (error) {
       setFailed(true)
-      setMessage(error instanceof Error ? error.message : "同步失败")
+      setMessage(error instanceof Error ? error.message : '同步失败')
     }
   }
 
   return (
-    <div data-testid="use-loading" className="flex flex-wrap items-center justify-between gap-4 text-sm">
+    <div
+      data-testid="use-loading"
+      className="flex flex-wrap items-center justify-between gap-4 text-sm"
+    >
       <div>
         <p className="font-medium">团队数据同步</p>
-        <p role="status" className={cn("mt-1 flex items-center gap-1.5 text-xs text-muted-foreground", failed && "text-destructive")}>
+        <p
+          role="status"
+          className={cn(
+            'mt-1 flex items-center gap-1.5 text-xs text-muted-foreground',
+            failed && 'text-destructive',
+          )}
+        >
           {loading && <Loading iconOnly className="size-3.5" />}
           {failed && <CircleAlert aria-hidden className="size-3.5" />}
           {loading ? `正在同步，剩余 ${pending} 个任务` : message}
         </p>
       </div>
       <div className="flex flex-wrap gap-2">
-        <Button variant="outline" size="sm" disabled={loading} onClick={() => sync(true)}>模拟失败</Button>
+        <Button variant="outline" size="sm" disabled={loading} onClick={() => sync(true)}>
+          模拟失败
+        </Button>
         <Button size="sm" disabled={loading} onClick={() => sync(false)}>
-          {failed ? "重试" : "同步数据"}
+          {failed ? '重试' : '同步数据'}
         </Button>
       </div>
     </div>

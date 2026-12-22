@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import * as React from 'react'
 import { RadioGroup, Select, Switch, Tooltip } from 'radix-ui'
 import { ChevronDown, Minus, Plus, CircleHelp } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -12,7 +12,7 @@ export function Section({
   className,
 }: {
   title: string
-  children: ReactNode
+  children: React.ReactNode
   className?: string
 }) {
   return (
@@ -25,7 +25,7 @@ export function Section({
   )
 }
 
-function Hint({ text }: { text: ReactNode }) {
+function Hint({ text }: { text: React.ReactNode }) {
   return (
     <Tooltip.Root>
       <Tooltip.Trigger aria-label="帮助" className="ml-2">
@@ -52,7 +52,7 @@ export function Toggle({
   label: string
   checked: boolean
   onChange: (next: boolean) => void
-  tip?: ReactNode
+  tip?: React.ReactNode
 }) {
   return (
     <div className="flex min-h-[22px] items-center justify-between gap-2">
@@ -86,7 +86,7 @@ export function Size({
   min?: number
   max?: number
 }) {
-  const [draft, setDraft] = useState<string>()
+  const [draft, setDraft] = React.useState<string>()
   function commit(value: number) {
     if (Number.isFinite(value)) change(Math.max(min, Math.min(max, Math.round(value))))
     setDraft(undefined)
@@ -147,7 +147,13 @@ export function Choice<T extends string>({
         {label}
         {tip && <Hint text={tip} />}
       </span>
-      <Select.Root value={value} onValueChange={(next) => change(next as T)}>
+      <Select.Root
+        value={value}
+        onValueChange={(next) => {
+          const option = options.find((item) => item.value === next)
+          if (option) change(option.value)
+        }}
+      >
         <Select.Trigger
           style={{ width: wide ? 210 : 120, maxWidth: '64%' }}
           aria-label={label}
@@ -187,6 +193,7 @@ export function LayoutCards() {
     update,
   } = useThemeConfig()
   const mobile = useMediaQuery('(width < 640px)')
+  const details: Record<string, string> = { ...t }
   return (
     <RadioGroup.Root
       aria-label={t.title}
@@ -261,7 +268,7 @@ export function LayoutCards() {
                 side="bottom"
                 className="z-[10010] max-w-72 rounded bg-zinc-800 px-3 py-2 text-sm text-white"
               >
-                {t[(mode + '_detail') as keyof typeof t]}
+                {details[`${mode}_detail`]}
               </Tooltip.Content>
             </Tooltip.Portal>
           </Tooltip.Root>

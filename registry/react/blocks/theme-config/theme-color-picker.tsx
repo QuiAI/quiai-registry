@@ -1,4 +1,4 @@
-import { useState, type PointerEvent } from 'react'
+import * as React from 'react'
 import { Popover, Slider } from 'radix-ui'
 import {
   type HSV,
@@ -21,11 +21,11 @@ function clamp(value: number, max = 100) {
 }
 
 function PickerPanel({ value, onChange }: PickerProps) {
-  const [mode, setMode] = useState(
+  const [mode, setMode] = React.useState(
     value.startsWith('rgb') ? 'RGB' : value.startsWith('hsl') ? 'HSL' : 'HEX',
   )
   // Keep the selected hue when saturation or brightness drops to zero.
-  const [hsv, setHsv] = useState(() => toHSV(value))
+  const [hsv, setHsv] = React.useState(() => toHSV(value))
   const [h, s, v] = hsv
   const rgb = hsv2rgb(...hsv)
   const fields =
@@ -41,7 +41,7 @@ function PickerPanel({ value, onChange }: PickerProps) {
           : toHslString(hsv2hsl(...next)),
     )
   }
-  function sample(event: PointerEvent<HTMLDivElement>) {
+  function sample(event: React.PointerEvent<HTMLDivElement>) {
     const bounds = event.currentTarget.getBoundingClientRect()
     const saturation = clamp((100 * (event.clientX - bounds.left)) / bounds.width)
     const brightness = clamp((100 * (bounds.bottom - event.clientY)) / bounds.height)
@@ -134,7 +134,7 @@ function PickerPanel({ value, onChange }: PickerProps) {
 }
 
 export function ThemeColorPicker(props: PickerProps & { label: string; disabled?: boolean }) {
-  const [version, setVersion] = useState(0)
+  const [version, setVersion] = React.useState(0)
   const lightness = hsv2hsl(...toHSV(props.value))[2]
   return (
     <Popover.Root>

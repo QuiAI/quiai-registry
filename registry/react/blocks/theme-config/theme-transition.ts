@@ -1,5 +1,5 @@
 import { flushSync } from 'react-dom'
-import { useLayoutEffect } from 'react'
+import * as React from 'react'
 import { useThemeConfig, useDarkMode, themeColors } from './preferences'
 import { getColorPalette } from './settings/recommend'
 import { presets } from './settings-data'
@@ -7,7 +7,7 @@ import { presets } from './settings-data'
 export function useApplyTheme() {
   const s = useThemeConfig((state) => state.settings)
   const dark = useDarkMode()
-  useLayoutEffect(() => {
+  React.useLayoutEffect(() => {
     const root = document.documentElement
     const previous = {
       dark: root.classList.contains('dark'),
