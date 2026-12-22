@@ -552,6 +552,46 @@
       ]
     },
     {
+      "name": "use-online",
+      "type": "registry:hook",
+      "title": "useOnline",
+      "description": "响应式浏览器网络状态。",
+      "files": [
+        {
+          "path": "hooks/use-online.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-loading-empty",
+      "type": "registry:hook",
+      "title": "useLoadingEmpty",
+      "description": "统一加载、空数据及网络状态。",
+      "registryDependencies": [
+        "@quiai/use-loading",
+        "@quiai/use-online"
+      ],
+      "files": [
+        {
+          "path": "hooks/use-loading-empty.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-reload",
+      "type": "registry:hook",
+      "title": "useReload",
+      "description": "可延迟的组件重载状态。",
+      "files": [
+        {
+          "path": "hooks/use-reload.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "theme-config",
       "type": "registry:block",
       "title": "ThemeConfig",
@@ -562,7 +602,9 @@
         "zustand",
         "usehooks-ts",
         "sonner",
-        "tw-animate-css"
+        "tw-animate-css",
+        "colord",
+        "defu"
       ],
       "files": [
         {
@@ -818,6 +860,61 @@
         {
           "path": "ui/loading.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "blocks/theme-config/settings/color/constant/index.ts",
+          "type": "registry:file",
+          "target": "src/components/theme-config/settings/color/constant/index.ts"
+        },
+        {
+          "path": "blocks/theme-config/settings/color/constant/name.ts",
+          "type": "registry:file",
+          "target": "src/components/theme-config/settings/color/constant/name.ts"
+        },
+        {
+          "path": "blocks/theme-config/settings/color/constant/palette.ts",
+          "type": "registry:file",
+          "target": "src/components/theme-config/settings/color/constant/palette.ts"
+        },
+        {
+          "path": "blocks/theme-config/settings/color/index.ts",
+          "type": "registry:file",
+          "target": "src/components/theme-config/settings/color/index.ts"
+        },
+        {
+          "path": "blocks/theme-config/settings/color/palette/antd.ts",
+          "type": "registry:file",
+          "target": "src/components/theme-config/settings/color/palette/antd.ts"
+        },
+        {
+          "path": "blocks/theme-config/settings/color/palette/index.ts",
+          "type": "registry:file",
+          "target": "src/components/theme-config/settings/color/palette/index.ts"
+        },
+        {
+          "path": "blocks/theme-config/settings/color/palette/recommend.ts",
+          "type": "registry:file",
+          "target": "src/components/theme-config/settings/color/palette/recommend.ts"
+        },
+        {
+          "path": "blocks/theme-config/settings/color/shared/colord.ts",
+          "type": "registry:file",
+          "target": "src/components/theme-config/settings/color/shared/colord.ts"
+        },
+        {
+          "path": "blocks/theme-config/settings/color/shared/index.ts",
+          "type": "registry:file",
+          "target": "src/components/theme-config/settings/color/shared/index.ts"
+        },
+        {
+          "path": "blocks/theme-config/settings/color/shared/name.ts",
+          "type": "registry:file",
+          "target": "src/components/theme-config/settings/color/shared/name.ts"
+        },
+        {
+          "path": "blocks/theme-config/settings/color/types/index.ts",
+          "type": "registry:file",
+          "target": "src/components/theme-config/settings/color/types/index.ts"
         }
       ],
       "docs": "在全局 CSS 的 @import \"tailwindcss\" 后引入 src/components/theme-config/theme.css。独立挂载 ThemeConfig 或传给 ThemeLayout 的 themeConfig 属性。在应用根节点挂载 Sonner Toaster。"

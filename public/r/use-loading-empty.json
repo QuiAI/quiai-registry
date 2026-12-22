@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-loading-empty",
+  "title": "useLoadingEmpty",
+  "description": "统一加载、空数据及网络状态。",
+  "registryDependencies": [
+    "@quiai/use-loading",
+    "@quiai/use-online"
+  ],
+  "files": [
+    {
+      "path": "registry/react/hooks/use-loading-empty.ts",
+      "content": "import { useState } from 'react'\nimport { useLoading } from './use-loading'\nimport { useOnline } from './use-online'\n\nexport function useLoadingEmpty(initLoading = false, initEmpty = false) {\n  const loading = useLoading(initLoading)\n  const [empty, setEmpty] = useState(initEmpty)\n  const network = useOnline()\n  return { ...loading, empty, setEmpty, network }\n}\n",
+      "type": "registry:hook"
+    }
+  ],
+  "type": "registry:hook"
+}

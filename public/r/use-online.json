@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-online",
+  "title": "useOnline",
+  "description": "响应式浏览器网络状态。",
+  "files": [
+    {
+      "path": "registry/react/hooks/use-online.ts",
+      "content": "import { useSyncExternalStore } from 'react'\n\nfunction subscribe(listener: () => void) {\n  window.addEventListener('online', listener)\n  window.addEventListener('offline', listener)\n  return () => {\n    window.removeEventListener('online', listener)\n    window.removeEventListener('offline', listener)\n  }\n}\n\nexport function useOnline() {\n  return useSyncExternalStore(\n    subscribe,\n    () => navigator.onLine,\n    () => true,\n  )\n}\n",
+      "type": "registry:hook"
+    }
+  ],
+  "type": "registry:hook"
+}

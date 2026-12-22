@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-reload",
+  "title": "useReload",
+  "description": "可延迟的组件重载状态。",
+  "files": [
+    {
+      "path": "registry/react/hooks/use-reload.ts",
+      "content": "import { useCallback, useEffect, useRef, useState } from 'react'\n\nexport function useReload() {\n  const [reloadFlag, setReloadFlag] = useState(true)\n  const pending = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)\n  const handleReload = useCallback((duration = 0) => {\n    if (pending.current) clearTimeout(pending.current)\n    setReloadFlag(false)\n    pending.current = setTimeout(() => setReloadFlag(true), Math.max(0, duration))\n  }, [])\n  useEffect(\n    () => () => {\n      if (pending.current) clearTimeout(pending.current)\n    },\n    [],\n  )\n  return { reloadFlag, handleReload }\n}\n",
+      "type": "registry:hook"
+    }
+  ],
+  "type": "registry:hook"
+}
