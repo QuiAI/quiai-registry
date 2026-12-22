@@ -5,6 +5,7 @@ import { Download, Plus, RefreshCw, Search, Trash2, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Loading } from '@/components/loading'
 import { cn } from '@/lib/utils'
+import { Input } from '@/components/ui/input'
 
 export interface TableToolbarProps {
   search?: string
@@ -47,7 +48,8 @@ export function TableToolbar({
       {onSearchChange && (
         <div className="flex h-9 w-full items-center gap-2 rounded-md border bg-background px-3 text-muted-foreground shadow-xs focus-within:ring-2 focus-within:ring-ring/50 sm:w-64">
           <Search className="size-4 shrink-0" aria-hidden />
-          <input
+          <Input
+            unstyled
             value={search}
             onChange={(event) => onSearchChange(event.target.value)}
             aria-label={placeholder}

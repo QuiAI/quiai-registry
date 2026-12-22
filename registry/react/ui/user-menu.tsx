@@ -2,11 +2,19 @@
 
 import * as React from 'react'
 import { ChevronDown, type LucideIcon } from 'lucide-react'
-import { Avatar } from '@base-ui/react/avatar'
-import { Menu } from '@base-ui/react/menu'
 
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuItem,
+  DropdownMenuGroup,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuContent,
+} from '@/components/ui/dropdown-menu'
+import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar'
 
 export interface UserMenuItem {
   label: string
@@ -29,8 +37,8 @@ export interface UserMenuProps {
 export function UserMenu({ name, email, avatarUrl, compact, items, className }: UserMenuProps) {
   const initial = Array.from(name.trim())[0]?.toUpperCase() || '?'
   return (
-    <Menu.Root>
-      <Menu.Trigger
+    <DropdownMenu>
+      <DropdownMenuTrigger
         render={
           <Button
             type="button"
@@ -44,12 +52,12 @@ export function UserMenu({ name, email, avatarUrl, compact, items, className }: 
               className,
             )}
           >
-            <Avatar.Root className="flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary text-xs font-medium text-primary-foreground">
+            <Avatar className="flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary text-xs font-medium text-primary-foreground">
               {avatarUrl && (
-                <Avatar.Image src={avatarUrl} alt="" className="size-full object-cover" />
+                <AvatarImage src={avatarUrl} alt="" className="size-full object-cover" />
               )}
-              <Avatar.Fallback>{initial}</Avatar.Fallback>
-            </Avatar.Root>
+              <AvatarFallback>{initial}</AvatarFallback>
+            </Avatar>
             {!compact && (
               <>
                 <span className="max-w-32 truncate text-xs">{name}</span>
@@ -59,49 +67,40 @@ export function UserMenu({ name, email, avatarUrl, compact, items, className }: 
           </Button>
         }
       />
-      <Menu.Portal>
-        <Menu.Positioner
-          className="isolate z-50 outline-none"
-          align="end"
-          collisionPadding={10}
-          sideOffset={6}
-        >
-          <Menu.Popup className="z-50 max-h-[var(--available-height)] w-52 max-w-[calc(100vw-1.25rem)] overflow-auto rounded-lg border bg-background p-1 text-foreground shadow-md">
-            <Menu.Group>
-              <Menu.GroupLabel className="px-2 py-1.5">
-                <span className="block truncate text-sm font-medium">{name}</span>
-                {email && (
-                  <span className="block truncate text-xs text-muted-foreground">{email}</span>
+      <DropdownMenuContent
+        align="end"
+        collisionPadding={10}
+        sideOffset={6}
+        className="z-50 max-h-[var(--available-height)] w-52 max-w-[calc(100vw-1.25rem)] overflow-auto rounded-lg border bg-background p-1 text-foreground shadow-md"
+      >
+        <DropdownMenuGroup>
+          <DropdownMenuLabel className="px-2 py-1.5">
+            <span className="block truncate text-sm font-medium">{name}</span>
+            {email && <span className="block truncate text-xs text-muted-foreground">{email}</span>}
+          </DropdownMenuLabel>
+          {items.map(
+            ({ label, icon: Icon, onSelect, disabled, destructive, separatorBefore }, index) => (
+              <React.Fragment key={label}>
+                {(index === 0 || separatorBefore || destructive) && (
+                  <DropdownMenuSeparator className="-mx-1 my-1 h-px bg-border" />
                 )}
-              </Menu.GroupLabel>
-              {items.map(
-                (
-                  { label, icon: Icon, onSelect, disabled, destructive, separatorBefore },
-                  index,
-                ) => (
-                  <React.Fragment key={label}>
-                    {(index === 0 || separatorBefore || destructive) && (
-                      <Menu.Separator className="-mx-1 my-1 h-px bg-border" />
-                    )}
-                    <Menu.Item
-                      onClick={onSelect}
-                      disabled={disabled}
-                      className={cn(
-                        'flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground',
-                        destructive &&
-                          'text-destructive data-[highlighted]:bg-destructive/10 data-[highlighted]:text-destructive',
-                      )}
-                    >
-                      {Icon && <Icon className="size-4 shrink-0" aria-hidden />}
-                      {label}
-                    </Menu.Item>
-                  </React.Fragment>
-                ),
-              )}
-            </Menu.Group>
-          </Menu.Popup>
-        </Menu.Positioner>
-      </Menu.Portal>
-    </Menu.Root>
+                <DropdownMenuItem
+                  onClick={onSelect}
+                  disabled={disabled}
+                  className={cn(
+                    'flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground',
+                    destructive &&
+                      'text-destructive data-[highlighted]:bg-destructive/10 data-[highlighted]:text-destructive',
+                  )}
+                >
+                  {Icon && <Icon className="size-4 shrink-0" aria-hidden />}
+                  {label}
+                </DropdownMenuItem>
+              </React.Fragment>
+            ),
+          )}
+        </DropdownMenuGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
   )
 }

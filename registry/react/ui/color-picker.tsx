@@ -4,6 +4,7 @@ import * as React from 'react'
 import { Check, Pipette } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
+import { Input } from '@/components/ui/input'
 
 const palette = [
   '#2563eb',
@@ -96,7 +97,8 @@ export function ColorPicker({
           className="size-5 shrink-0 rounded border border-black/10"
           style={{ backgroundColor: selected }}
         />
-        <input
+        <Input
+          unstyled
           aria-label="十六进制颜色"
           aria-invalid={invalid}
           aria-describedby={invalid ? errorId : undefined}

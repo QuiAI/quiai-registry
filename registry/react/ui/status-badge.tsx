@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { cn } from '@/lib/utils'
+import { Badge } from '@/components/ui/badge'
 
 const tones = {
   neutral: 'bg-muted text-muted-foreground',
@@ -29,7 +30,7 @@ export function StatusBadge({
 }: StatusBadgeProps) {
   const config = mapping && Object.hasOwn(mapping, status) ? mapping[status] : undefined
   return (
-    <span
+    <Badge
       data-testid="status-badge"
       data-status={status}
       className={cn(
@@ -41,6 +42,6 @@ export function StatusBadge({
     >
       {dot && <span className="size-1.5 rounded-full bg-current" aria-hidden />}
       {config?.label ?? status}
-    </span>
+    </Badge>
   )
 }

@@ -1,9 +1,10 @@
 'use client'
 
 import * as React from 'react'
-import { Dialog } from '@base-ui/react/dialog'
+
 import { X } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { Sheet, SheetClose, SheetTitle, SheetContent } from '@/components/ui/sheet'
 
 export interface AdminLayoutProps {
   header: React.ReactNode
@@ -43,24 +44,24 @@ export function AdminLayout({
       >
         {sidebar}
       </aside>
-      <Dialog.Root open={mobileOpen} onOpenChange={onMobileOpenChange}>
-        <Dialog.Portal>
-          <Dialog.Backdrop className="fixed inset-0 z-40 bg-black/40" />
-          <Dialog.Popup
-            className="fixed inset-y-0 left-0 z-50 w-72 max-w-[90vw] overflow-y-auto bg-background shadow-xl"
-            aria-describedby={undefined}
+      <Sheet open={mobileOpen} onOpenChange={onMobileOpenChange}>
+        <SheetContent
+          side="left"
+          className="gap-0 max-w-[90vw] overflow-y-auto bg-background shadow-xl data-[side=left]:w-72 data-[side=left]:sm:max-w-[90vw]"
+          aria-describedby={undefined}
+          overlayClassName="fixed inset-0 z-40 bg-black/40"
+          showCloseButton={false}
+        >
+          <SheetTitle className="sr-only">导航菜单</SheetTitle>
+          <SheetClose
+            className="absolute top-4 right-3 rounded p-1 hover:bg-muted"
+            aria-label="关闭导航"
           >
-            <Dialog.Title className="sr-only">导航菜单</Dialog.Title>
-            <Dialog.Close
-              className="absolute top-4 right-3 rounded p-1 hover:bg-muted"
-              aria-label="关闭导航"
-            >
-              <X className="size-4" />
-            </Dialog.Close>
-            {sidebar}
-          </Dialog.Popup>
-        </Dialog.Portal>
-      </Dialog.Root>
+            <X className="size-4" />
+          </SheetClose>
+          {sidebar}
+        </SheetContent>
+      </Sheet>
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="shrink-0 border-b">{header}</header>
         {tabs}

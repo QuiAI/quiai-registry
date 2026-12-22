@@ -2,8 +2,14 @@
 
 import * as React from 'react'
 import { Pin, RotateCw, X } from 'lucide-react'
-import { ContextMenu } from '@base-ui/react/context-menu'
+
 import { cn } from '@/lib/utils'
+import {
+  ContextMenu,
+  ContextMenuTrigger,
+  ContextMenuItem,
+  ContextMenuContent,
+} from '@/components/ui/context-menu'
 
 export interface PageTab {
   id: string
@@ -61,8 +67,8 @@ export function PageTabs({
           const menuClass =
             'cursor-pointer rounded px-3 py-1.5 outline-none focus:bg-accent data-[disabled]:opacity-40'
           return (
-            <ContextMenu.Root key={tab.id}>
-              <ContextMenu.Trigger
+            <ContextMenu key={tab.id}>
+              <ContextMenuTrigger
                 render={
                   <div
                     className={cn(
@@ -95,38 +101,34 @@ export function PageTabs({
                   </div>
                 }
               />
-              <ContextMenu.Portal>
-                <ContextMenu.Positioner
-                  className="isolate z-50 outline-none"
-                  side="right"
-                  align="start"
-                  alignOffset={4}
-                >
-                  <ContextMenu.Popup className="z-50 min-w-36 rounded-md border bg-popover p-1 text-sm text-popover-foreground shadow-lg">
-                    {onFullscreen && (
-                      <ContextMenu.Item className={menuClass} onClick={() => onFullscreen(tab.id)}>
-                        内容全屏
-                      </ContextMenu.Item>
-                    )}
-                    {onRefresh && (
-                      <ContextMenu.Item className={menuClass} onClick={() => onRefresh(tab.id)}>
-                        刷新页面
-                      </ContextMenu.Item>
-                    )}
-                    {actions.map((action) => (
-                      <ContextMenu.Item
-                        key={action.label}
-                        className={menuClass}
-                        disabled={!tabs.some((item, i) => !item.pinned && action.match(i))}
-                        onClick={() => close(action.match)}
-                      >
-                        {action.label}
-                      </ContextMenu.Item>
-                    ))}
-                  </ContextMenu.Popup>
-                </ContextMenu.Positioner>
-              </ContextMenu.Portal>
-            </ContextMenu.Root>
+              <ContextMenuContent
+                side="right"
+                align="start"
+                alignOffset={4}
+                className="z-50 min-w-36 rounded-md border bg-popover p-1 text-sm text-popover-foreground shadow-lg"
+              >
+                {onFullscreen && (
+                  <ContextMenuItem className={menuClass} onClick={() => onFullscreen(tab.id)}>
+                    内容全屏
+                  </ContextMenuItem>
+                )}
+                {onRefresh && (
+                  <ContextMenuItem className={menuClass} onClick={() => onRefresh(tab.id)}>
+                    刷新页面
+                  </ContextMenuItem>
+                )}
+                {actions.map((action) => (
+                  <ContextMenuItem
+                    key={action.label}
+                    className={menuClass}
+                    disabled={!tabs.some((item, i) => !item.pinned && action.match(i))}
+                    onClick={() => close(action.match)}
+                  >
+                    {action.label}
+                  </ContextMenuItem>
+                ))}
+              </ContextMenuContent>
+            </ContextMenu>
           )
         })}
       </nav>

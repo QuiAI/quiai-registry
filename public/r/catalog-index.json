@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-22T07:16:49.623Z",
-  "commit_sha": "b12b1bb3127a3be5ab2c4dc16707e3b152b6c896",
+  "generated_at": "2026-12-22T07:39:04.311Z",
+  "commit_sha": "ec7aab677479633cfb062a70f7007904fedf1e74",
   "registry": "QuiAI/quiai-registry",
-  "total": 39,
+  "total": 56,
   "items": [
     {
       "name": "admin-layout",
@@ -24,7 +24,9 @@
         "@base-ui/react",
         "lucide-react"
       ],
-      "registry_dependencies": [],
+      "registry_dependencies": [
+        "@quiai/sheet"
+      ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/admin-layout",
       "exports": [
         "AdminLayout"
@@ -54,7 +56,9 @@
         "lucide-react"
       ],
       "registry_dependencies": [
-        "@quiai/button"
+        "@quiai/button",
+        "@quiai/checkbox",
+        "@quiai/popover"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/column-settings",
       "exports": [
@@ -83,7 +87,10 @@
         "@base-ui/react",
         "lucide-react"
       ],
-      "registry_dependencies": [],
+      "registry_dependencies": [
+        "@quiai/dialog",
+        "@quiai/input"
+      ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/command-palette",
       "exports": [
         "CommandPalette"
@@ -113,7 +120,10 @@
         "lucide-react"
       ],
       "registry_dependencies": [
-        "@quiai/button"
+        "@quiai/button",
+        "@quiai/checkbox",
+        "@quiai/spinner",
+        "@quiai/table"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/data-table",
       "exports": [
@@ -207,7 +217,9 @@
         "lucide-react"
       ],
       "registry_dependencies": [
-        "@quiai/button"
+        "@quiai/button",
+        "@quiai/dialog",
+        "@quiai/spinner"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/form-dialog",
       "exports": [
@@ -237,7 +249,9 @@
         "@base-ui/react",
         "lucide-react"
       ],
-      "registry_dependencies": [],
+      "registry_dependencies": [
+        "@quiai/dropdown-menu"
+      ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/navigation-menu",
       "exports": [
         "NavigationMenu"
@@ -263,7 +277,9 @@
         "@base-ui/react",
         "lucide-react"
       ],
-      "registry_dependencies": [],
+      "registry_dependencies": [
+        "@quiai/context-menu"
+      ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/page-tabs",
       "exports": [
         "PageTabs"
@@ -291,7 +307,10 @@
         "lucide-react"
       ],
       "registry_dependencies": [
-        "@quiai/button"
+        "@quiai/button",
+        "@quiai/radio-group",
+        "@quiai/sheet",
+        "@quiai/switch"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/settings-drawer",
       "exports": [
@@ -321,7 +340,9 @@
         "lucide-react"
       ],
       "registry_dependencies": [
-        "@quiai/button"
+        "@quiai/button",
+        "@quiai/input",
+        "@quiai/spinner"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/table-toolbar",
       "exports": [
@@ -363,7 +384,24 @@
         "usehooks-ts",
         "zustand"
       ],
-      "registry_dependencies": [],
+      "registry_dependencies": [
+        "@quiai/alert-dialog",
+        "@quiai/button",
+        "@quiai/checkbox",
+        "@quiai/context-menu",
+        "@quiai/dialog",
+        "@quiai/dropdown-menu",
+        "@quiai/input",
+        "@quiai/popover",
+        "@quiai/radio-group",
+        "@quiai/select",
+        "@quiai/sheet",
+        "@quiai/slider",
+        "@quiai/spinner",
+        "@quiai/switch",
+        "@quiai/tabs",
+        "@quiai/tooltip"
+      ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/theme-config",
       "exports": [
         "AdminLayout",
@@ -516,7 +554,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registry_dependencies": [],
+      "registry_dependencies": [
+        "@quiai/spinner"
+      ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/loading",
       "exports": [
         "Loading"
@@ -732,7 +772,8 @@
         "lucide-react"
       ],
       "registry_dependencies": [
-        "@quiai/button"
+        "@quiai/button",
+        "@quiai/spinner"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/action-button",
       "exports": [
@@ -742,6 +783,46 @@
       "files": [
         "registry/react/ui/action-button.tsx",
         "registry/react/ui/loading.tsx"
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "keywords": [
+        "alert",
+        "base",
+        "dialog",
+        "shadcn",
+        "ui",
+        "基础组件",
+        "统一样式和交互"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry_dependencies": [
+        "@quiai/button"
+      ],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/alert-dialog",
+      "exports": [
+        "AlertDialog",
+        "AlertDialogAction",
+        "AlertDialogCancel",
+        "AlertDialogClose",
+        "AlertDialogContent",
+        "AlertDialogDescription",
+        "AlertDialogFooter",
+        "AlertDialogHeader",
+        "AlertDialogMedia",
+        "AlertDialogOverlay",
+        "AlertDialogPortal",
+        "AlertDialogTitle",
+        "AlertDialogTrigger"
+      ],
+      "files": [
+        "registry/react/ui/alert-dialog.tsx"
       ]
     },
     {
@@ -759,7 +840,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registry_dependencies": [],
+      "registry_dependencies": [
+        "@quiai/spinner"
+      ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/app-loading",
       "exports": [
         "AppLoading",
@@ -768,6 +851,63 @@
       "files": [
         "registry/react/ui/app-loading.tsx",
         "registry/react/ui/loading.tsx"
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "keywords": [
+        "avatar",
+        "base",
+        "shadcn",
+        "ui",
+        "基础组件",
+        "统一样式和交互"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/avatar",
+      "exports": [
+        "Avatar",
+        "AvatarBadge",
+        "AvatarFallback",
+        "AvatarGroup",
+        "AvatarGroupCount",
+        "AvatarImage"
+      ],
+      "files": [
+        "registry/react/ui/avatar.tsx"
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "keywords": [
+        "badge",
+        "base",
+        "shadcn",
+        "ui",
+        "基础组件",
+        "统一样式和交互"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/badge",
+      "exports": [
+        "Badge",
+        "badgeVariants"
+      ],
+      "files": [
+        "registry/react/ui/badge.tsx"
       ]
     },
     {
@@ -787,7 +927,9 @@
         "@base-ui/react",
         "lucide-react"
       ],
-      "registry_dependencies": [],
+      "registry_dependencies": [
+        "@quiai/dropdown-menu"
+      ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/breadcrumb-menu",
       "exports": [
         "BreadcrumbMenu"
@@ -850,6 +992,32 @@
       ]
     },
     {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "keywords": [
+        "base",
+        "checkbox",
+        "shadcn",
+        "ui",
+        "基础组件",
+        "统一样式和交互"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/checkbox",
+      "exports": [
+        "Checkbox"
+      ],
+      "files": [
+        "registry/react/ui/checkbox.tsx"
+      ]
+    },
+    {
       "name": "color-picker",
       "type": "registry:ui",
       "title": "ColorPicker",
@@ -865,7 +1033,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registry_dependencies": [],
+      "registry_dependencies": [
+        "@quiai/input"
+      ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/color-picker",
       "exports": [
         "ColorPicker"
@@ -891,7 +1061,9 @@
         "lucide-react"
       ],
       "registry_dependencies": [
-        "@quiai/button"
+        "@quiai/alert-dialog",
+        "@quiai/button",
+        "@quiai/spinner"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/confirm-action",
       "exports": [
@@ -901,6 +1073,47 @@
       "files": [
         "registry/react/ui/confirm-action.tsx",
         "registry/react/ui/loading.tsx"
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "keywords": [
+        "base",
+        "context",
+        "menu",
+        "shadcn",
+        "ui",
+        "基础组件",
+        "统一样式和交互"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/context-menu",
+      "exports": [
+        "ContextMenu",
+        "ContextMenuCheckboxItem",
+        "ContextMenuContent",
+        "ContextMenuGroup",
+        "ContextMenuItem",
+        "ContextMenuLabel",
+        "ContextMenuPortal",
+        "ContextMenuRadioGroup",
+        "ContextMenuRadioItem",
+        "ContextMenuSeparator",
+        "ContextMenuShortcut",
+        "ContextMenuSub",
+        "ContextMenuSubContent",
+        "ContextMenuSubTrigger",
+        "ContextMenuTrigger"
+      ],
+      "files": [
+        "registry/react/ui/context-menu.tsx"
       ]
     },
     {
@@ -924,6 +1137,84 @@
       ],
       "files": [
         "registry/react/ui/count-to.tsx"
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "keywords": [
+        "base",
+        "dialog",
+        "shadcn",
+        "ui",
+        "基础组件",
+        "统一样式和交互"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "@quiai/button"
+      ],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/dialog",
+      "exports": [
+        "Dialog",
+        "DialogClose",
+        "DialogContent",
+        "DialogDescription",
+        "DialogFooter",
+        "DialogHeader",
+        "DialogOverlay",
+        "DialogPortal",
+        "DialogTitle",
+        "DialogTrigger"
+      ],
+      "files": [
+        "registry/react/ui/dialog.tsx"
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "keywords": [
+        "base",
+        "dropdown",
+        "menu",
+        "shadcn",
+        "ui",
+        "基础组件",
+        "统一样式和交互"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/dropdown-menu",
+      "exports": [
+        "DropdownMenu",
+        "DropdownMenuCheckboxItem",
+        "DropdownMenuContent",
+        "DropdownMenuGroup",
+        "DropdownMenuItem",
+        "DropdownMenuLabel",
+        "DropdownMenuPortal",
+        "DropdownMenuRadioGroup",
+        "DropdownMenuRadioItem",
+        "DropdownMenuSeparator",
+        "DropdownMenuShortcut",
+        "DropdownMenuSub",
+        "DropdownMenuSubContent",
+        "DropdownMenuSubTrigger",
+        "DropdownMenuTrigger"
+      ],
+      "files": [
+        "registry/react/ui/dropdown-menu.tsx"
       ]
     },
     {
@@ -969,7 +1260,8 @@
         "@base-ui/react"
       ],
       "registry_dependencies": [
-        "@quiai/button"
+        "@quiai/button",
+        "@quiai/tooltip"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/icon-button",
       "exports": [
@@ -997,7 +1289,9 @@
         "lucide-react"
       ],
       "registry_dependencies": [
-        "@quiai/button"
+        "@quiai/button",
+        "@quiai/input",
+        "@quiai/popover"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/icon-picker",
       "exports": [
@@ -1006,6 +1300,31 @@
       ],
       "files": [
         "registry/react/ui/icon-picker.tsx"
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "keywords": [
+        "base",
+        "input",
+        "shadcn",
+        "ui",
+        "基础组件",
+        "统一样式和交互"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/input",
+      "exports": [
+        "Input"
+      ],
+      "files": [
+        "registry/react/ui/input.tsx"
       ]
     },
     {
@@ -1026,7 +1345,8 @@
         "lucide-react"
       ],
       "registry_dependencies": [
-        "@quiai/button"
+        "@quiai/button",
+        "@quiai/spinner"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/loading-empty-wrapper",
       "exports": [
@@ -1056,7 +1376,9 @@
         "lucide-react"
       ],
       "registry_dependencies": [
-        "@quiai/button"
+        "@quiai/button",
+        "@quiai/popover",
+        "@quiai/tabs"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/notification-center",
       "exports": [
@@ -1064,6 +1386,63 @@
       ],
       "files": [
         "registry/react/ui/notification-center.tsx"
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "keywords": [
+        "base",
+        "popover",
+        "shadcn",
+        "ui",
+        "基础组件",
+        "统一样式和交互"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/popover",
+      "exports": [
+        "Popover",
+        "PopoverContent",
+        "PopoverDescription",
+        "PopoverHeader",
+        "PopoverTitle",
+        "PopoverTrigger"
+      ],
+      "files": [
+        "registry/react/ui/popover.tsx"
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "keywords": [
+        "base",
+        "group",
+        "radio",
+        "shadcn",
+        "ui",
+        "基础组件",
+        "统一样式和交互"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/radio-group",
+      "exports": [
+        "RadioGroup",
+        "RadioGroupItem"
+      ],
+      "files": [
+        "registry/react/ui/radio-group.tsx"
       ]
     },
     {
@@ -1104,6 +1483,91 @@
       ]
     },
     {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "keywords": [
+        "base",
+        "shadcn",
+        "sheet",
+        "ui",
+        "基础组件",
+        "统一样式和交互"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "@quiai/button"
+      ],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/sheet",
+      "exports": [
+        "Sheet",
+        "SheetClose",
+        "SheetContent",
+        "SheetDescription",
+        "SheetFooter",
+        "SheetHeader",
+        "SheetTitle",
+        "SheetTrigger"
+      ],
+      "files": [
+        "registry/react/ui/sheet.tsx"
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "keywords": [
+        "base",
+        "shadcn",
+        "slider",
+        "ui",
+        "基础组件",
+        "统一样式和交互"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/slider",
+      "exports": [
+        "Slider"
+      ],
+      "files": [
+        "registry/react/ui/slider.tsx"
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "keywords": [
+        "base",
+        "shadcn",
+        "spinner",
+        "ui",
+        "基础组件",
+        "统一样式和交互"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/spinner",
+      "exports": [
+        "Spinner"
+      ],
+      "files": [
+        "registry/react/ui/spinner.tsx"
+      ]
+    },
+    {
       "name": "statistic-card",
       "type": "registry:ui",
       "title": "StatisticCard",
@@ -1140,13 +1604,100 @@
         "用一致的颜色和文本区分业务状态"
       ],
       "dependencies": [],
-      "registry_dependencies": [],
+      "registry_dependencies": [
+        "@quiai/badge"
+      ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/status-badge",
       "exports": [
         "StatusBadge"
       ],
       "files": [
         "registry/react/ui/status-badge.tsx"
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "keywords": [
+        "base",
+        "shadcn",
+        "switch",
+        "ui",
+        "基础组件",
+        "统一样式和交互"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/switch",
+      "exports": [
+        "Switch"
+      ],
+      "files": [
+        "registry/react/ui/switch.tsx"
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "keywords": [
+        "base",
+        "shadcn",
+        "table",
+        "ui",
+        "基础组件",
+        "统一样式和交互"
+      ],
+      "dependencies": [],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/table",
+      "exports": [
+        "Table",
+        "TableBody",
+        "TableCaption",
+        "TableCell",
+        "TableFooter",
+        "TableHead",
+        "TableHeader",
+        "TableRow"
+      ],
+      "files": [
+        "registry/react/ui/table.tsx"
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "keywords": [
+        "base",
+        "shadcn",
+        "tabs",
+        "ui",
+        "基础组件",
+        "统一样式和交互"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/tabs",
+      "exports": [
+        "Tabs",
+        "TabsContent",
+        "TabsList",
+        "TabsTrigger",
+        "tabsListVariants"
+      ],
+      "files": [
+        "registry/react/ui/tabs.tsx"
       ]
     },
     {
@@ -1177,6 +1728,34 @@
       ]
     },
     {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "keywords": [
+        "base",
+        "shadcn",
+        "tooltip",
+        "ui",
+        "基础组件",
+        "统一样式和交互"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry_dependencies": [],
+      "install_command": "pnpm dlx shadcn@latest add @quiai/tooltip",
+      "exports": [
+        "Tooltip",
+        "TooltipContent",
+        "TooltipProvider",
+        "TooltipTrigger"
+      ],
+      "files": [
+        "registry/react/ui/tooltip.tsx"
+      ]
+    },
+    {
       "name": "user-menu",
       "type": "registry:ui",
       "title": "UserMenu",
@@ -1193,7 +1772,9 @@
         "lucide-react"
       ],
       "registry_dependencies": [
-        "@quiai/button"
+        "@quiai/avatar",
+        "@quiai/button",
+        "@quiai/dropdown-menu"
       ],
       "install_command": "pnpm dlx shadcn@latest add @quiai/user-menu",
       "exports": [

@@ -6,6 +6,9 @@
   "dependencies": [
     "lucide-react"
   ],
+  "registryDependencies": [
+    "@quiai/spinner"
+  ],
   "files": [
     {
       "path": "registry/react/ui/app-loading.tsx",
@@ -14,7 +17,7 @@
     },
     {
       "path": "registry/react/ui/loading.tsx",
-      "content": "import * as React from 'react'\nimport { LoaderCircle } from 'lucide-react'\nimport { cn } from '@/lib/utils'\n\ninterface LoadingProps {\n  text?: string\n  iconOnly?: boolean\n  className?: string\n}\n\nexport function Loading({\n  text = '正在加载…',\n  iconOnly = false,\n  className,\n}: LoadingProps): React.JSX.Element {\n  const spinner = (\n    <LoaderCircle\n      data-slot=\"loading-spinner\"\n      aria-hidden\n      className={cn(\n        'shrink-0 motion-safe:animate-spin',\n        iconOnly ? 'size-4' : 'size-5',\n        iconOnly && className,\n      )}\n    />\n  )\n  if (iconOnly) return spinner\n\n  return (\n    <output\n      data-slot=\"loading\"\n      className={cn(\n        'flex flex-col items-center justify-center gap-2 text-center text-sm text-muted-foreground',\n        className,\n      )}\n    >\n      {spinner}\n      <span className=\"wrap-anywhere\">{text}</span>\n    </output>\n  )\n}\n",
+      "content": "import * as React from 'react'\nimport { Spinner } from '@/components/ui/spinner'\nimport { cn } from '@/lib/utils'\n\ninterface LoadingProps {\n  text?: string\n  iconOnly?: boolean\n  className?: string\n}\n\nexport function Loading({\n  text = '正在加载…',\n  iconOnly = false,\n  className,\n}: LoadingProps): React.JSX.Element {\n  const spinner = (\n    <Spinner\n      data-slot=\"loading-spinner\"\n      aria-hidden\n      className={cn('shrink-0', iconOnly ? 'size-4' : 'size-5', iconOnly && className)}\n    />\n  )\n  if (iconOnly) return spinner\n\n  return (\n    <output\n      data-slot=\"loading\"\n      className={cn(\n        'flex flex-col items-center justify-center gap-2 text-center text-sm text-muted-foreground',\n        className,\n      )}\n    >\n      {spinner}\n      <span className=\"wrap-anywhere\">{text}</span>\n    </output>\n  )\n}\n",
       "type": "registry:component"
     }
   ],

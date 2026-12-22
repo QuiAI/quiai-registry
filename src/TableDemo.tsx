@@ -1,7 +1,7 @@
 import * as React from 'react'
 import type { ColumnDef, RowSelectionState } from '@tanstack/react-table'
 import { Ellipsis, Pencil, Plus, RotateCcw, Trash2 } from 'lucide-react'
-import { Menu } from '@base-ui/react/menu'
+
 import { Button } from '@/components/ui/button'
 import {
   Select,
@@ -16,6 +16,14 @@ import { TableToolbar } from '@registry/react/blocks/table-toolbar'
 import { ColumnSettings } from '@registry/react/blocks/column-settings'
 import { FormDialog } from '@registry/react/blocks/form-dialog'
 import { ConfirmAction } from '@registry/react/ui/confirm-action'
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuItem,
+  DropdownMenuContent,
+} from '@/components/ui/dropdown-menu'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Input } from '@/components/ui/input'
 
 const avatars = [
   'bg-blue-100 text-blue-700 dark:bg-blue-400/20 dark:text-blue-300',
@@ -170,8 +178,8 @@ function MemberActions({
   const item =
     'flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent'
   return (
-    <Menu.Root modal={false}>
-      <Menu.Trigger
+    <DropdownMenu modal={false}>
+      <DropdownMenuTrigger
         render={
           <Button
             type="button"
@@ -184,24 +192,24 @@ function MemberActions({
           </Button>
         }
       />
-      <Menu.Portal>
-        <Menu.Positioner className="isolate z-50 outline-none" align="end" sideOffset={4}>
-          <Menu.Popup className="z-50 min-w-32 rounded-md border bg-popover p-1 text-popover-foreground shadow-lg">
-            <Menu.Item className={item} onClick={edit}>
-              <Pencil className="size-4" />
-              编辑
-            </Menu.Item>
-            <Menu.Item
-              className={cn(item, 'text-destructive focus:bg-destructive/10')}
-              onClick={remove}
-            >
-              <Trash2 className="size-4" />
-              删除
-            </Menu.Item>
-          </Menu.Popup>
-        </Menu.Positioner>
-      </Menu.Portal>
-    </Menu.Root>
+      <DropdownMenuContent
+        align="end"
+        sideOffset={4}
+        className="z-50 min-w-32 rounded-md border bg-popover p-1 text-popover-foreground shadow-lg"
+      >
+        <DropdownMenuItem className={item} onClick={edit}>
+          <Pencil className="size-4" />
+          编辑
+        </DropdownMenuItem>
+        <DropdownMenuItem
+          className={cn(item, 'text-destructive focus:bg-destructive/10')}
+          onClick={remove}
+        >
+          <Trash2 className="size-4" />
+          删除
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   )
 }
 
@@ -377,13 +385,12 @@ function MemberDemo({ id }: { id: number }) {
           {matches.map((member) => (
             <div key={member.id} className="flex items-center gap-3 px-4 py-3">
               {id === 2 && (
-                <input
-                  type="checkbox"
+                <Checkbox
                   aria-label={'选择' + member.name}
-                  className="size-4 shrink-0 accent-primary"
+                  className="size-4 shrink-0"
                   checked={!!selection[member.id]}
-                  onChange={(event) =>
-                    setSelection(setRowSelected(selection, member.id, event.target.checked))
+                  onCheckedChange={(checked) =>
+                    setSelection(setRowSelected(selection, member.id, checked))
                   }
                 />
               )}
@@ -443,7 +450,7 @@ function MemberDemo({ id }: { id: number }) {
       >
         <label>
           姓名
-          <input
+          <Input
             name="name"
             required
             maxLength={40}
@@ -454,7 +461,7 @@ function MemberDemo({ id }: { id: number }) {
         </label>
         <label>
           邮箱
-          <input
+          <Input
             name="email"
             required
             type="email"

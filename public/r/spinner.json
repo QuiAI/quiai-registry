@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner",
+  "title": "Spinner",
+  "description": "shadcn Base UI 基础组件，统一样式和交互。",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "registry/react/ui/spinner.tsx",
+      "content": "import * as React from 'react'\nimport { cn } from '@/lib/utils'\n\nimport { LoaderCircle } from 'lucide-react'\n\nfunction Spinner({ className, ...props }: React.ComponentProps<'svg'>) {\n  return (\n    <LoaderCircle\n      data-slot=\"spinner\"\n      role=\"status\"\n      aria-label=\"Loading\"\n      className={cn('size-4 motion-safe:animate-spin', className)}\n      {...props}\n    />\n  )\n}\n\nexport { Spinner }\n",
+      "type": "registry:ui",
+      "target": "src/components/ui/spinner.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

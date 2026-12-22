@@ -30,6 +30,15 @@ import { useCountdown } from '@registry/react/hooks/use-countdown'
 import { useLoading } from '@registry/react/hooks/use-loading'
 import { usePermission } from '@registry/react/hooks/use-permission'
 import { useTable } from '@registry/react/hooks/use-table'
+import { Input } from '@/components/ui/input'
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableHead,
+  TableRow,
+  TableCell,
+} from '@/components/ui/table'
 
 const services = [
   ['身份认证', 'auth', 32],
@@ -67,7 +76,7 @@ function TableDemo() {
       <div className="flex items-center justify-between gap-2">
         <label className="flex h-8 min-w-0 max-w-72 flex-1 items-center gap-2 rounded-md border px-2.5 focus-within:ring-2 focus-within:ring-ring/50">
           <Search aria-hidden className="size-4 shrink-0 text-muted-foreground" />
-          <input
+          <Input
             type="search"
             aria-label="搜索服务"
             placeholder="搜索服务名称或标识"
@@ -82,36 +91,38 @@ function TableDemo() {
         </Button>
       </div>
       <div className="overflow-x-auto rounded-md border">
-        <table
+        <Table
           aria-label="服务响应时间"
           aria-busy={table.loading}
           className="w-full whitespace-nowrap text-left"
         >
-          <thead className="bg-muted/60 text-xs text-muted-foreground">
-            <tr>
-              <th className="px-3 py-2 font-medium">服务</th>
-              <th className="px-3 py-2 font-medium">标识</th>
-              <th className="px-3 py-2 text-right font-medium">响应时间</th>
-            </tr>
-          </thead>
-          <tbody>
+          <TableHeader className="bg-muted/60 text-xs text-muted-foreground">
+            <TableRow>
+              <TableHead className="px-3 py-2 font-medium">服务</TableHead>
+              <TableHead className="px-3 py-2 font-medium">标识</TableHead>
+              <TableHead className="px-3 py-2 text-right font-medium">响应时间</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
             {table.loading || table.data.length === 0 ? (
-              <tr className="border-t">
-                <td colSpan={3} className="h-30 text-center text-muted-foreground">
+              <TableRow className="border-t">
+                <TableCell colSpan={3} className="h-30 text-center text-muted-foreground">
                   {table.loading ? <Loading /> : (table.error?.message ?? '暂无匹配的服务')}
-                </td>
-              </tr>
+                </TableCell>
+              </TableRow>
             ) : (
               table.data.map(([name, id, latency]) => (
-                <tr key={id} className="h-10 border-t">
-                  <td className="px-3">{name}</td>
-                  <td className="px-3 font-mono text-xs text-muted-foreground">{id}</td>
-                  <td className="px-3 text-right tabular-nums">{latency} ms</td>
-                </tr>
+                <TableRow key={id} className="h-10 border-t">
+                  <TableCell className="px-3">{name}</TableCell>
+                  <TableCell className="px-3 font-mono text-xs text-muted-foreground">
+                    {id}
+                  </TableCell>
+                  <TableCell className="px-3 text-right tabular-nums">{latency} ms</TableCell>
+                </TableRow>
               ))
             )}
-          </tbody>
-        </table>
+          </TableBody>
+        </Table>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <Select

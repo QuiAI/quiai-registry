@@ -18,9 +18,11 @@ import {
 } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import { Columns3, GripVertical } from 'lucide-react'
-import { Popover } from '@base-ui/react/popover'
+
+import { Checkbox } from '@/components/ui/checkbox'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover'
 
 export interface ColumnSetting {
   id: string
@@ -73,12 +75,12 @@ function SortableColumn({
         <GripVertical className="size-4" />
       </button>
       <label className="flex h-full flex-1 cursor-pointer items-center gap-2 text-sm">
-        <input
-          type="checkbox"
+        <Checkbox
+          aria-label={column.label}
           checked={column.visible}
           disabled={disabled}
-          onChange={toggle}
-          className="size-3.5 accent-primary"
+          onCheckedChange={toggle}
+          className="size-3.5"
         />
         {column.label}
       </label>
@@ -99,8 +101,8 @@ export function ColumnSettings<T extends ColumnSetting>({
   const visibleCount = columns.filter((column) => column.visible).length
   const ids = columns.map((column) => column.id)
   return (
-    <Popover.Root>
-      <Popover.Trigger
+    <Popover>
+      <PopoverTrigger
         render={
           <Button type="button" variant="outline" data-testid={testId}>
             <Columns3 />
@@ -108,66 +110,60 @@ export function ColumnSettings<T extends ColumnSetting>({
           </Button>
         }
       />
-      <Popover.Portal>
-        <Popover.Positioner
-          className="isolate z-50 outline-none"
-          align="end"
-          sideOffset={6}
-          collisionPadding={8}
-        >
-          <Popover.Popup
-            aria-label="列设置"
-            className="z-50 max-h-[var(--available-height)] w-52 overflow-auto rounded-lg border bg-popover p-1 text-popover-foreground shadow-lg"
-          >
-            <div className="flex items-center justify-between border-b px-2 py-1.5 text-sm font-medium">
-              显示列
-              {onReset && (
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="link"
-                  className="h-6 px-1 text-xs"
-                  onClick={onReset}
-                >
-                  重置
-                </Button>
-              )}
-            </div>
-            <DndContext
-              sensors={sensors}
-              collisionDetection={closestCenter}
-              accessibility={{
-                screenReaderInstructions: {
-                  draggable: '按空格开始排序，上下方向键移动，空格确认，Esc 取消。',
-                },
-              }}
-              onDragEnd={({ active, over }) => {
-                if (!over || active.id === over.id) return
-                const from = ids.indexOf(String(active.id))
-                const to = ids.indexOf(String(over.id))
-                if (from >= 0 && to >= 0) onChange(arrayMove(columns, from, to))
-              }}
+      <PopoverContent
+        align="end"
+        sideOffset={6}
+        collisionPadding={8}
+        aria-label="列设置"
+        className="z-50 max-h-[var(--available-height)] w-52 overflow-auto rounded-lg border bg-popover p-1 text-popover-foreground shadow-lg gap-0 p-1 ring-0"
+      >
+        <div className="flex items-center justify-between border-b px-2 py-1.5 text-sm font-medium">
+          显示列
+          {onReset && (
+            <Button
+              type="button"
+              size="sm"
+              variant="link"
+              className="h-6 px-1 text-xs"
+              onClick={onReset}
             >
-              <SortableContext items={ids} strategy={verticalListSortingStrategy}>
-                {columns.map((column) => (
-                  <SortableColumn
-                    key={column.id}
-                    column={column}
-                    disabled={column.visible && visibleCount === 1}
-                    toggle={() =>
-                      onChange(
-                        columns.map((item) =>
-                          item.id === column.id ? { ...item, visible: !item.visible } : item,
-                        ),
-                      )
-                    }
-                  />
-                ))}
-              </SortableContext>
-            </DndContext>
-          </Popover.Popup>
-        </Popover.Positioner>
-      </Popover.Portal>
-    </Popover.Root>
+              重置
+            </Button>
+          )}
+        </div>
+        <DndContext
+          sensors={sensors}
+          collisionDetection={closestCenter}
+          accessibility={{
+            screenReaderInstructions: {
+              draggable: '按空格开始排序，上下方向键移动，空格确认，Esc 取消。',
+            },
+          }}
+          onDragEnd={({ active, over }) => {
+            if (!over || active.id === over.id) return
+            const from = ids.indexOf(String(active.id))
+            const to = ids.indexOf(String(over.id))
+            if (from >= 0 && to >= 0) onChange(arrayMove(columns, from, to))
+          }}
+        >
+          <SortableContext items={ids} strategy={verticalListSortingStrategy}>
+            {columns.map((column) => (
+              <SortableColumn
+                key={column.id}
+                column={column}
+                disabled={column.visible && visibleCount === 1}
+                toggle={() =>
+                  onChange(
+                    columns.map((item) =>
+                      item.id === column.id ? { ...item, visible: !item.visible } : item,
+                    ),
+                  )
+                }
+              />
+            ))}
+          </SortableContext>
+        </DndContext>
+      </PopoverContent>
+    </Popover>
   )
 }

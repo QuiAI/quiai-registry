@@ -2,7 +2,8 @@
 
 import * as React from 'react'
 import { CornerDownLeft, Search } from 'lucide-react'
-import { Dialog } from '@base-ui/react/dialog'
+import { Dialog, DialogClose, DialogTitle, DialogContent } from '@/components/ui/dialog'
+import { Input } from '@/components/ui/input'
 
 export interface CommandItem {
   id: string
@@ -107,76 +108,77 @@ export function CommandPalette({
   }
 
   return (
-    <Dialog.Root open={visible} onOpenChange={show}>
-      <Dialog.Portal>
-        <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/35 backdrop-blur-[2px]" />
-        <Dialog.Popup
-          aria-describedby={undefined}
-          className="fixed top-[12vh] left-1/2 z-50 w-[min(560px,94vw)] -translate-x-1/2 overflow-hidden rounded-xl border bg-popover text-popover-foreground shadow-xl"
+    <Dialog open={visible} onOpenChange={show}>
+      <DialogContent
+        unstyled
+        aria-describedby={undefined}
+        className="fixed top-[12vh] left-1/2 z-50 w-[min(560px,94vw)] -translate-x-1/2 overflow-hidden rounded-xl border bg-popover text-popover-foreground shadow-xl"
+        overlayClassName="fixed inset-0 z-50 bg-black/35 backdrop-blur-[2px]"
+        showCloseButton={false}
+      >
+        <DialogTitle className="sr-only">命令面板</DialogTitle>
+        <div className="flex items-center gap-3 border-b px-4">
+          <Search className="size-4 text-muted-foreground" />
+          <Input
+            unstyled
+            autoFocus
+            role="combobox"
+            aria-expanded
+            aria-controls="command-palette-list"
+            aria-label="命令面板搜索"
+            value={query}
+            onChange={(event) => {
+              setQuery(event.target.value)
+              setSelected(0)
+            }}
+            onKeyDown={onInputKeyDown}
+            className="h-12 min-w-0 flex-1 bg-transparent text-sm outline-none"
+            placeholder={placeholder}
+          />
+          <DialogClose className="rounded border px-1.5 text-xs text-muted-foreground">
+            Esc
+          </DialogClose>
+        </div>
+        <div
+          id="command-palette-list"
+          role="listbox"
+          className="max-h-[55dvh] scroll-py-2 overflow-y-auto p-2"
         >
-          <Dialog.Title className="sr-only">命令面板</Dialog.Title>
-          <div className="flex items-center gap-3 border-b px-4">
-            <Search className="size-4 text-muted-foreground" />
-            <input
-              autoFocus
-              role="combobox"
-              aria-expanded
-              aria-controls="command-palette-list"
-              aria-label="命令面板搜索"
-              value={query}
-              onChange={(event) => {
-                setQuery(event.target.value)
-                setSelected(0)
-              }}
-              onKeyDown={onInputKeyDown}
-              className="h-12 min-w-0 flex-1 bg-transparent text-sm outline-none"
-              placeholder={placeholder}
-            />
-            <Dialog.Close className="rounded border px-1.5 text-xs text-muted-foreground">
-              Esc
-            </Dialog.Close>
-          </div>
-          <div
-            id="command-palette-list"
-            role="listbox"
-            className="max-h-[55dvh] scroll-py-2 overflow-y-auto p-2"
-          >
-            {visibleItems.length === 0 ? (
-              <div className="p-8 text-center text-sm text-muted-foreground">没有匹配结果</div>
-            ) : (
-              Array.from(groups, ([name, options]) => (
-                <div key={name} role="group" aria-label={name || undefined}>
-                  {name && <div className="px-2 py-2 text-xs text-muted-foreground">{name}</div>}
-                  {options.map((item) => {
-                    const index = visibleItems.indexOf(item)
-                    const active = index === activeIndex
-                    return (
-                      <div
-                        key={item.id}
-                        role="option"
-                        aria-selected={active}
-                        data-selected={active}
-                        onMouseEnter={() => setSelected(index)}
-                        onClick={() => choose(item)}
-                        className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-2 text-sm data-[selected=true]:bg-accent [&_svg]:size-4"
-                      >
-                        {item.icon}
-                        {item.label}
-                        {item.hint && (
-                          <span className="ml-auto text-xs text-muted-foreground">{item.hint}</span>
-                        )}
-                      </div>
-                    )
-                  })}
-                </div>
-              ))
-            )}
-          </div>
-          <div className="flex items-center justify-end gap-2 border-t px-4 py-2.5 text-xs text-muted-foreground">
-            ↑ ↓ 切换 <CornerDownLeft className="ml-2 size-3" /> 确认
-          </div>
-        </Dialog.Popup>
-      </Dialog.Portal>
-    </Dialog.Root>
+          {visibleItems.length === 0 ? (
+            <div className="p-8 text-center text-sm text-muted-foreground">没有匹配结果</div>
+          ) : (
+            Array.from(groups, ([name, options]) => (
+              <div key={name} role="group" aria-label={name || undefined}>
+                {name && <div className="px-2 py-2 text-xs text-muted-foreground">{name}</div>}
+                {options.map((item) => {
+                  const index = visibleItems.indexOf(item)
+                  const active = index === activeIndex
+                  return (
+                    <div
+                      key={item.id}
+                      role="option"
+                      aria-selected={active}
+                      data-selected={active}
+                      onMouseEnter={() => setSelected(index)}
+                      onClick={() => choose(item)}
+                      className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-2 text-sm data-[selected=true]:bg-accent [&_svg]:size-4"
+                    >
+                      {item.icon}
+                      {item.label}
+                      {item.hint && (
+                        <span className="ml-auto text-xs text-muted-foreground">{item.hint}</span>
+                      )}
+                    </div>
+                  )
+                })}
+              </div>
+            ))
+          )}
+        </div>
+        <div className="flex items-center justify-end gap-2 border-t px-4 py-2.5 text-xs text-muted-foreground">
+          ↑ ↓ 切换 <CornerDownLeft className="ml-2 size-3" /> 确认
+        </div>
+      </DialogContent>
+    </Dialog>
   )
 }

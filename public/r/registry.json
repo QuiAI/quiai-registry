@@ -38,11 +38,299 @@
       "type": "registry:ui"
     },
     {
+      "name": "dialog",
+      "title": "Dialog",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@quiai/button"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/dialog.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/dialog.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "alert-dialog",
+      "title": "Alert Dialog",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@quiai/button"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/alert-dialog.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/alert-dialog.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "dropdown-menu",
+      "title": "Dropdown Menu",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/dropdown-menu.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/dropdown-menu.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "context-menu",
+      "title": "Context Menu",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/context-menu.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/context-menu.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "popover",
+      "title": "Popover",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/popover.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/popover.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "tooltip",
+      "title": "Tooltip",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/tooltip.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "tabs",
+      "title": "Tabs",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/tabs.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/tabs.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "checkbox",
+      "title": "Checkbox",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/checkbox.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/checkbox.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "switch",
+      "title": "Switch",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/switch.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/switch.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "radio-group",
+      "title": "Radio Group",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/radio-group.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/radio-group.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "avatar",
+      "title": "Avatar",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/avatar.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/avatar.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "slider",
+      "title": "Slider",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/slider.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/slider.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "input",
+      "title": "Input",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/input.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/input.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "badge",
+      "title": "Badge",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/badge.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/badge.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "table",
+      "title": "Table",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "files": [
+        {
+          "path": "registry/react/ui/table.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/table.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "spinner",
+      "title": "Spinner",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/spinner.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/spinner.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "sheet",
+      "title": "Sheet",
+      "description": "shadcn Base UI 基础组件，统一样式和交互。",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@quiai/button"
+      ],
+      "files": [
+        {
+          "path": "registry/react/ui/sheet.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/sheet.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
       "name": "loading",
       "title": "Loading",
       "description": "统一的内容区加载状态和按钮加载图标。",
       "dependencies": [
         "lucide-react"
+      ],
+      "registryDependencies": [
+        "@quiai/spinner"
       ],
       "files": [
         {
@@ -60,7 +348,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@quiai/button"
+        "@quiai/button",
+        "@quiai/spinner"
       ],
       "files": [
         {
@@ -84,7 +373,10 @@
         "@tanstack/react-table"
       ],
       "registryDependencies": [
-        "@quiai/button"
+        "@quiai/button",
+        "@quiai/checkbox",
+        "@quiai/table",
+        "@quiai/spinner"
       ],
       "files": [
         {
@@ -106,7 +398,9 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@quiai/button"
+        "@quiai/button",
+        "@quiai/input",
+        "@quiai/spinner"
       ],
       "files": [
         {
@@ -132,7 +426,9 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "@quiai/button"
+        "@quiai/button",
+        "@quiai/checkbox",
+        "@quiai/popover"
       ],
       "files": [
         {
@@ -151,7 +447,9 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@quiai/button"
+        "@quiai/button",
+        "@quiai/dialog",
+        "@quiai/spinner"
       ],
       "files": [
         {
@@ -174,7 +472,9 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@quiai/button"
+        "@quiai/button",
+        "@quiai/alert-dialog",
+        "@quiai/spinner"
       ],
       "files": [
         {
@@ -196,7 +496,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@quiai/button"
+        "@quiai/button",
+        "@quiai/spinner"
       ],
       "files": [
         {
@@ -219,7 +520,9 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "@quiai/button"
+        "@quiai/button",
+        "@quiai/popover",
+        "@quiai/input"
       ],
       "files": [
         {
@@ -237,7 +540,8 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "@quiai/button"
+        "@quiai/button",
+        "@quiai/tooltip"
       ],
       "files": [
         {
@@ -251,6 +555,9 @@
       "name": "status-badge",
       "title": "StatusBadge",
       "description": "状态标签。用一致的颜色和文本区分业务状态。",
+      "registryDependencies": [
+        "@quiai/badge"
+      ],
       "files": [
         {
           "path": "registry/react/ui/status-badge.tsx",
@@ -266,6 +573,9 @@
       "dependencies": [
         "lucide-react",
         "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@quiai/context-menu"
       ],
       "files": [
         {
@@ -283,6 +593,10 @@
         "lucide-react",
         "@base-ui/react"
       ],
+      "registryDependencies": [
+        "@quiai/dialog",
+        "@quiai/input"
+      ],
       "files": [
         {
           "path": "registry/react/blocks/command-palette.tsx",
@@ -298,6 +612,9 @@
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
+      ],
+      "registryDependencies": [
+        "@quiai/sheet"
       ],
       "files": [
         {
@@ -315,6 +632,9 @@
         "lucide-react",
         "@base-ui/react"
       ],
+      "registryDependencies": [
+        "@quiai/dropdown-menu"
+      ],
       "files": [
         {
           "path": "registry/react/blocks/navigation-menu.tsx",
@@ -330,6 +650,9 @@
       "dependencies": [
         "lucide-react",
         "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@quiai/dropdown-menu"
       ],
       "files": [
         {
@@ -348,7 +671,9 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "@quiai/button"
+        "@quiai/button",
+        "@quiai/popover",
+        "@quiai/tabs"
       ],
       "files": [
         {
@@ -367,7 +692,9 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "@quiai/button"
+        "@quiai/button",
+        "@quiai/dropdown-menu",
+        "@quiai/avatar"
       ],
       "files": [
         {
@@ -420,6 +747,9 @@
       "dependencies": [
         "lucide-react"
       ],
+      "registryDependencies": [
+        "@quiai/input"
+      ],
       "files": [
         {
           "path": "registry/react/ui/color-picker.tsx",
@@ -437,7 +767,10 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "@quiai/button"
+        "@quiai/button",
+        "@quiai/sheet",
+        "@quiai/radio-group",
+        "@quiai/switch"
       ],
       "files": [
         {
@@ -498,6 +831,9 @@
       "description": "应用加载。在应用初始化时显示品牌标识和加载进度。",
       "dependencies": [
         "lucide-react"
+      ],
+      "registryDependencies": [
+        "@quiai/spinner"
       ],
       "files": [
         {
@@ -639,6 +975,24 @@
         "tw-animate-css",
         "colord",
         "defu"
+      ],
+      "registryDependencies": [
+        "@quiai/context-menu",
+        "@quiai/tooltip",
+        "@quiai/dialog",
+        "@quiai/dropdown-menu",
+        "@quiai/input",
+        "@quiai/alert-dialog",
+        "@quiai/radio-group",
+        "@quiai/checkbox",
+        "@quiai/switch",
+        "@quiai/select",
+        "@quiai/sheet",
+        "@quiai/tabs",
+        "@quiai/popover",
+        "@quiai/slider",
+        "@quiai/spinner",
+        "@quiai/button"
       ],
       "files": [
         {

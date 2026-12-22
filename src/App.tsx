@@ -18,7 +18,7 @@ import {
   User,
   Settings2,
 } from 'lucide-react'
-import { Tabs } from '@base-ui/react/tabs'
+
 import { Toaster, toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Loading } from '@/components/loading'
@@ -40,6 +40,7 @@ import { NotificationCenter, type NotificationItem } from '@registry/react/ui/no
 import { catalog, categories, type Example } from './catalog'
 import { WorkspaceDemo } from './WorkspaceDemo'
 import './index.css'
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
 
 const TableDemo = React.lazy(() => import('./TableDemo').then((m) => ({ default: m.TableDemo })))
 const ControlsDemo = React.lazy(() =>
@@ -198,7 +199,8 @@ function ExamplePanel({
         <span className="text-base font-medium text-muted-foreground">{label}</span>
       </div>
       <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
-      <Tabs.Root
+      <Tabs
+        unstyled
         value={mode}
         onValueChange={setMode}
         className={cn(
@@ -207,21 +209,22 @@ function ExamplePanel({
         )}
       >
         <div className="flex items-center justify-between gap-1 border-b px-3 sm:px-5">
-          <Tabs.List aria-label="查看方式" className="flex gap-5">
+          <TabsList unstyled aria-label="查看方式" className="flex gap-5">
             {[
               { key: 'preview', text: '预览', Icon: Eye },
               { key: 'source', text: '源码', Icon: Code2 },
             ].map(({ key, text, Icon }) => (
-              <Tabs.Tab
+              <TabsTrigger
+                unstyled
                 key={key}
                 value={key}
                 className="-mb-px flex h-12 items-center gap-2 border-b-2 border-transparent px-1 text-[13px] font-medium text-muted-foreground data-active:border-primary data-active:text-primary"
               >
                 <Icon className="size-4" />
                 {text}
-              </Tabs.Tab>
+              </TabsTrigger>
             ))}
-          </Tabs.List>
+          </TabsList>
           <div className="flex gap-0.5 text-muted-foreground">
             {mode === 'preview' ? (
               <Button
@@ -251,7 +254,8 @@ function ExamplePanel({
             </Button>
           </div>
         </div>
-        <Tabs.Panel
+        <TabsContent
+          unstyled
           keepMounted
           value="preview"
           data-testid={'demo-' + slug}
@@ -260,8 +264,8 @@ function ExamplePanel({
           <React.Suspense key={version} fallback={<Loading className="p-14" />}>
             {demo()}
           </React.Suspense>
-        </Tabs.Panel>
-        <Tabs.Panel value="source" className="min-w-0">
+        </TabsContent>
+        <TabsContent unstyled value="source" className="min-w-0">
           {slug === 'theme-config' && (
             <Select
               value={file}
@@ -297,8 +301,8 @@ function ExamplePanel({
           ) : (
             <Loading className="bg-muted/45 p-14" />
           )}
-        </Tabs.Panel>
-      </Tabs.Root>
+        </TabsContent>
+      </Tabs>
       <h2 className="mt-7 mb-3 text-base font-semibold">安装</h2>
       <div className="flex items-center gap-3 rounded-lg border bg-muted/60 px-3 py-2 text-muted-foreground">
         <Terminal className="size-4 shrink-0" />

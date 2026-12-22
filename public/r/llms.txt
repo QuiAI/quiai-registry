@@ -1,6 +1,6 @@
 # QuiAI Registry (`@quiai`)
 
-> Machine-readable component, block, hook, and style catalog (39 items, commit: b12b1bb3127a3be5ab2c4dc16707e3b152b6c896).
+> Machine-readable component, block, hook, and style catalog (56 items, commit: ec7aab677479633cfb062a70f7007904fedf1e74).
 > Install via `pnpm dlx shadcn@latest add @quiai/<name>`
 > Base UI convention: use `render` prop (with `nativeButton={false}` for non-button triggers) and `data-open:` / `data-pressed:` states.
 
@@ -34,23 +34,40 @@
 - `use-reload`: useReload — 可延迟的组件重载状态。 [exports: useReload]
 - `use-table`: useTable — 表格请求。管理异步分页请求、参数更新、结果转换与刷新。 [exports: useTable]
 
-## registry:ui (18)
+## registry:ui (35)
 
 - `action-button`: Action Button — High-density workbench button with loading spinner and optional keyboard shortcut hint. [deps: lucide-react] [exports: ActionButton, Loading]
+- `alert-dialog`: Alert Dialog — shadcn Base UI 基础组件，统一样式和交互。 [deps: @base-ui/react] [exports: AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogClose, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogMedia, AlertDialogOverlay, AlertDialogPortal, AlertDialogTitle, AlertDialogTrigger]
 - `app-loading`: AppLoading — 应用加载。在应用初始化时显示品牌标识和加载进度。 [deps: lucide-react] [exports: AppLoading, Loading]
+- `avatar`: Avatar — shadcn Base UI 基础组件，统一样式和交互。 [deps: @base-ui/react] [exports: Avatar, AvatarBadge, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage]
+- `badge`: Badge — shadcn Base UI 基础组件，统一样式和交互。 [deps: @base-ui/react, class-variance-authority] [exports: Badge, badgeVariants]
 - `breadcrumb-menu`: BreadcrumbMenu — 面包屑。沿路径返回上级，或通过下拉菜单切换同级页面。 [deps: @base-ui/react, lucide-react] [exports: BreadcrumbMenu]
 - `button`: Button — 基于 shadcn Base UI 的按钮，提供项目统一的视觉样式和 render 组合接口。 [deps: @base-ui/react, class-variance-authority] [exports: Button, buttonVariants]
 - `chart`: Chart — 图表。响应容器尺寸与主题变化，悬停查看数据详情。 [deps: recharts] [exports: Chart]
+- `checkbox`: Checkbox — shadcn Base UI 基础组件，统一样式和交互。 [deps: @base-ui/react, lucide-react] [exports: Checkbox]
 - `color-picker`: ColorPicker — 颜色选择器。从预设色板选色，或输入自定义颜色。 [deps: lucide-react] [exports: ColorPicker]
 - `confirm-action`: ConfirmAction — 操作确认。为删除等操作提供二次确认与提交反馈。 [deps: @base-ui/react, lucide-react] [exports: ConfirmAction, Loading]
+- `context-menu`: Context Menu — shadcn Base UI 基础组件，统一样式和交互。 [deps: @base-ui/react, lucide-react] [exports: ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuGroup, ContextMenuItem, ContextMenuLabel, ContextMenuPortal, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger]
 - `count-to`: CountTo — 数字动画。为数值变化添加过渡动画，支持精度与格式设置。 [exports: CountTo]
+- `dialog`: Dialog — shadcn Base UI 基础组件，统一样式和交互。 [deps: @base-ui/react, lucide-react] [exports: Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogOverlay, DialogPortal, DialogTitle, DialogTrigger]
+- `dropdown-menu`: Dropdown Menu — shadcn Base UI 基础组件，统一样式和交互。 [deps: @base-ui/react, lucide-react] [exports: DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuPortal, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger]
 - `fullscreen-button`: FullscreenButton — 全屏按钮。进入或退出浏览器全屏，同步显示当前状态。 [deps: lucide-react] [exports: FullscreenButton]
 - `icon-button`: IconButton — 图标按钮。带悬浮提示与无障碍标签的紧凑操作按钮。 [deps: @base-ui/react] [exports: IconButton]
 - `icon-picker`: IconPicker — 图标选择器。按名称搜索图标，预览并选择需要的图标。 [deps: @base-ui/react, lucide-react] [exports: IconPicker, defaultIconOptions]
+- `input`: Input — shadcn Base UI 基础组件，统一样式和交互。 [deps: @base-ui/react] [exports: Input]
 - `loading-empty-wrapper`: LoadingEmptyWrapper — 加载与空状态。统一展示加载、空数据和错误重试状态。 [deps: lucide-react] [exports: Loading, LoadingEmptyWrapper]
 - `notification-center`: NotificationCenter — 消息中心。分类查看未读消息，支持标记已读与清空。 [deps: @base-ui/react, lucide-react] [exports: NotificationCenter]
+- `popover`: Popover — shadcn Base UI 基础组件，统一样式和交互。 [deps: @base-ui/react] [exports: Popover, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger]
+- `radio-group`: Radio Group — shadcn Base UI 基础组件，统一样式和交互。 [deps: @base-ui/react] [exports: RadioGroup, RadioGroupItem]
 - `select`: Select — 基于 shadcn Base UI 的下拉选择器，支持键盘操作、表单及项目主题。 [deps: @base-ui/react, lucide-react] [exports: Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectScrollDownButton, SelectScrollUpButton, SelectSeparator, SelectTrigger, SelectValue]
+- `sheet`: Sheet — shadcn Base UI 基础组件，统一样式和交互。 [deps: @base-ui/react, lucide-react] [exports: Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger]
+- `slider`: Slider — shadcn Base UI 基础组件，统一样式和交互。 [deps: @base-ui/react] [exports: Slider]
+- `spinner`: Spinner — shadcn Base UI 基础组件，统一样式和交互。 [deps: lucide-react] [exports: Spinner]
 - `statistic-card`: StatisticCard — 指标卡片。展示核心数据和变化趋势。 [deps: lucide-react] [exports: StatisticCard]
 - `status-badge`: StatusBadge — 状态标签。用一致的颜色和文本区分业务状态。 [exports: StatusBadge]
+- `switch`: Switch — shadcn Base UI 基础组件，统一样式和交互。 [deps: @base-ui/react] [exports: Switch]
+- `table`: Table — shadcn Base UI 基础组件，统一样式和交互。 [exports: Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow]
+- `tabs`: Tabs — shadcn Base UI 基础组件，统一样式和交互。 [deps: @base-ui/react, class-variance-authority] [exports: Tabs, TabsContent, TabsList, TabsTrigger, tabsListVariants]
 - `theme-switcher`: ThemeSwitcher — 主题切换。以点击位置为中心，切换整个页面的明暗主题。 [deps: lucide-react] [exports: ThemeSwitcher]
+- `tooltip`: Tooltip — shadcn Base UI 基础组件，统一样式和交互。 [deps: @base-ui/react] [exports: Tooltip, TooltipContent, TooltipProvider, TooltipTrigger]
 - `user-menu`: UserMenu — 用户菜单。在头像菜单中展示身份信息与账号操作。 [deps: @base-ui/react, lucide-react] [exports: UserMenu]

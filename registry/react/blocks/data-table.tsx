@@ -1,8 +1,8 @@
 'use client'
 
 import * as React from 'react'
-import { Check, ChevronLeft, ChevronRight, Minus } from 'lucide-react'
-import { Checkbox } from '@base-ui/react/checkbox'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
+
 import {
   type ColumnDef,
   type RowData,
@@ -18,6 +18,15 @@ import {
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Loading } from '@/components/loading'
+import { Checkbox } from '@/components/ui/checkbox'
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableHead,
+  TableRow,
+  TableCell,
+} from '@/components/ui/table'
 
 export const dataTableFeatures = tableFeatures({
   columnVisibilityFeature,
@@ -56,17 +65,13 @@ function SelectBox({
   toggle: () => void
 }) {
   return (
-    <Checkbox.Root
+    <Checkbox
       aria-label={label}
       checked={checked === true}
       indeterminate={checked === 'indeterminate'}
       onCheckedChange={toggle}
-      className="inline-flex size-4 items-center justify-center rounded-[4px] border border-muted-foreground/45 bg-background align-middle shadow-xs outline-none focus-visible:ring-2 focus-visible:ring-ring data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground data-indeterminate:border-primary data-indeterminate:bg-primary data-indeterminate:text-primary-foreground"
-    >
-      <Checkbox.Indicator>
-        {checked === 'indeterminate' ? <Minus className="size-3" /> : <Check className="size-3" />}
-      </Checkbox.Indicator>
-    </Checkbox.Root>
+      className="border-muted-foreground/45 bg-background align-middle"
+    />
   )
 }
 
@@ -129,14 +134,15 @@ export function DataTable<TData extends RowData>({
       >
         <p className="text-destructive">数据加载失败</p>
         {onRetry && (
-          <button
+          <Button
+            size="sm"
             type="button"
             data-testid={`${testId}-retry`}
             onClick={onRetry}
-            className="mt-3 rounded-md bg-primary px-3 py-1.5 text-xs text-primary-foreground"
+            className="mt-3 text-xs"
           >
             重新加载
-          </button>
+          </Button>
         )}
       </div>
     )
@@ -148,76 +154,81 @@ export function DataTable<TData extends RowData>({
       aria-busy={isLoading}
       className={cn('min-w-0 rounded-lg border', className)}
     >
-      <div className="overflow-x-auto rounded-[inherit]">
-        <table className="w-full border-collapse text-left text-sm">
-          <thead className="bg-muted/60 text-[13px] whitespace-nowrap text-muted-foreground">
-            {table.getHeaderGroups().map((hg) => (
-              <tr key={hg.id} className="border-b border-border">
-                {selectable && (
-                  <th className="w-8 pl-4">
-                    {hg.depth === 0 && !isLoading && data.length > 0 && (
-                      <SelectBox
-                        label="全选当前页"
-                        checked={
-                          table.getIsSomePageRowsSelected()
-                            ? 'indeterminate'
-                            : table.getIsAllPageRowsSelected()
-                        }
-                        toggle={() => table.toggleAllPageRowsSelected()}
-                      />
-                    )}
-                  </th>
-                )}
-                {hg.headers.map((header) => (
-                  <th key={header.id} colSpan={header.colSpan} className="px-4 py-2.5 font-medium">
-                    {header.isPlaceholder
-                      ? null
-                      : flexRender(header.column.columnDef.header, header.getContext())}
-                  </th>
-                ))}
-              </tr>
-            ))}
-          </thead>
-          <tbody>
-            {isLoading ? (
-              <tr data-testid={`${testId}-loading`}>
-                <td colSpan={span} className="px-4 py-8 text-center text-muted-foreground">
-                  <Loading />
-                </td>
-              </tr>
-            ) : table.getRowModel().rows.length === 0 ? (
-              <tr data-testid={`${testId}-empty`}>
-                <td colSpan={span} className="px-4 py-8 text-center text-muted-foreground">
-                  {emptyText}
-                </td>
-              </tr>
-            ) : (
-              table.getRowModel().rows.map((row) => (
-                <tr
-                  key={row.id}
-                  aria-selected={selectable ? row.getIsSelected() : undefined}
-                  className="border-b last:border-b-0 hover:bg-muted/40 aria-selected:bg-primary/5"
-                >
-                  {selectable && (
-                    <td className="pl-4">
-                      <SelectBox
-                        label={`选择${rowLabel?.(row.original) ?? `第 ${row.index + 1} 行`}`}
-                        checked={row.getIsSelected()}
-                        toggle={() => row.toggleSelected()}
-                      />
-                    </td>
+      <Table
+        containerClassName="rounded-[inherit]"
+        className="w-full border-collapse text-left text-sm"
+      >
+        <TableHeader className="bg-muted/60 text-[13px] whitespace-nowrap text-muted-foreground">
+          {table.getHeaderGroups().map((hg) => (
+            <TableRow key={hg.id} className="border-b border-border">
+              {selectable && (
+                <TableHead className="w-8 pl-4">
+                  {hg.depth === 0 && !isLoading && data.length > 0 && (
+                    <SelectBox
+                      label="全选当前页"
+                      checked={
+                        table.getIsSomePageRowsSelected()
+                          ? 'indeterminate'
+                          : table.getIsAllPageRowsSelected()
+                      }
+                      toggle={() => table.toggleAllPageRowsSelected()}
+                    />
                   )}
-                  {row.getVisibleCells().map((cell) => (
-                    <td key={cell.id} className="px-4 py-2.5">
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </td>
-                  ))}
-                </tr>
-              ))
-            )}
-          </tbody>
-        </table>
-      </div>
+                </TableHead>
+              )}
+              {hg.headers.map((header) => (
+                <TableHead
+                  key={header.id}
+                  colSpan={header.colSpan}
+                  className="px-4 py-2.5 font-medium"
+                >
+                  {header.isPlaceholder
+                    ? null
+                    : flexRender(header.column.columnDef.header, header.getContext())}
+                </TableHead>
+              ))}
+            </TableRow>
+          ))}
+        </TableHeader>
+        <TableBody>
+          {isLoading ? (
+            <TableRow data-testid={`${testId}-loading`}>
+              <TableCell colSpan={span} className="px-4 py-8 text-center text-muted-foreground">
+                <Loading />
+              </TableCell>
+            </TableRow>
+          ) : table.getRowModel().rows.length === 0 ? (
+            <TableRow data-testid={`${testId}-empty`}>
+              <TableCell colSpan={span} className="px-4 py-8 text-center text-muted-foreground">
+                {emptyText}
+              </TableCell>
+            </TableRow>
+          ) : (
+            table.getRowModel().rows.map((row) => (
+              <TableRow
+                key={row.id}
+                aria-selected={selectable ? row.getIsSelected() : undefined}
+                className="border-b last:border-b-0 hover:bg-muted/40 aria-selected:bg-primary/5"
+              >
+                {selectable && (
+                  <TableCell className="pl-4">
+                    <SelectBox
+                      label={`选择${rowLabel?.(row.original) ?? `第 ${row.index + 1} 行`}`}
+                      checked={row.getIsSelected()}
+                      toggle={() => row.toggleSelected()}
+                    />
+                  </TableCell>
+                )}
+                {row.getVisibleCells().map((cell) => (
+                  <TableCell key={cell.id} className="px-4 py-2.5 whitespace-normal">
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))
+          )}
+        </TableBody>
+      </Table>
       {paginated ? (
         <nav
           aria-label="表格分页"

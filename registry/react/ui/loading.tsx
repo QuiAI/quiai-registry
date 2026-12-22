@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { LoaderCircle } from 'lucide-react'
+import { Spinner } from '@/components/ui/spinner'
 import { cn } from '@/lib/utils'
 
 interface LoadingProps {
@@ -14,14 +14,10 @@ export function Loading({
   className,
 }: LoadingProps): React.JSX.Element {
   const spinner = (
-    <LoaderCircle
+    <Spinner
       data-slot="loading-spinner"
       aria-hidden
-      className={cn(
-        'shrink-0 motion-safe:animate-spin',
-        iconOnly ? 'size-4' : 'size-5',
-        iconOnly && className,
-      )}
+      className={cn('shrink-0', iconOnly ? 'size-4' : 'size-5', iconOnly && className)}
     />
   )
   if (iconOnly) return spinner

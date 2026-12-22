@@ -2,8 +2,14 @@
 
 import * as React from 'react'
 import { ChevronDown, ChevronRight } from 'lucide-react'
-import { Menu } from '@base-ui/react/menu'
+
 import { cn } from '@/lib/utils'
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuItem,
+  DropdownMenuContent,
+} from '@/components/ui/dropdown-menu'
 
 export interface NavigationItem {
   id: string
@@ -70,23 +76,19 @@ export function NavigationMenu({
     )
     if (popup)
       return (
-        <Menu.Root key={item.id}>
-          <Menu.Trigger className={row} title={item.label}>
+        <DropdownMenu key={item.id}>
+          <DropdownMenuTrigger className={row} title={item.label}>
             {content}
-          </Menu.Trigger>
-          <Menu.Portal>
-            <Menu.Positioner
-              className="isolate z-50 outline-none"
-              side="right"
-              align="start"
-              sideOffset={8}
-            >
-              <Menu.Popup className="z-50 max-h-[75vh] min-w-48 overflow-y-auto rounded-lg border bg-popover p-1 text-popover-foreground shadow-lg">
-                {item.children!.map((child) => renderItem(child, depth + 1))}
-              </Menu.Popup>
-            </Menu.Positioner>
-          </Menu.Portal>
-        </Menu.Root>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent
+            side="right"
+            align="start"
+            sideOffset={8}
+            className="z-50 max-h-[75vh] min-w-48 overflow-y-auto rounded-lg border bg-popover p-1 text-popover-foreground shadow-lg"
+          >
+            {item.children!.map((child) => renderItem(child, depth + 1))}
+          </DropdownMenuContent>
+        </DropdownMenu>
       )
     if (group)
       return (
@@ -108,13 +110,13 @@ export function NavigationMenu({
       )
     if (depth && (mode === 'mixed' || collapsed))
       return (
-        <Menu.Item
+        <DropdownMenuItem
           key={item.id}
           className={cn(row, 'cursor-pointer outline-none focus:bg-accent')}
           onClick={() => onSelect(item.id)}
         >
           {content}
-        </Menu.Item>
+        </DropdownMenuItem>
       )
     return (
       <button
