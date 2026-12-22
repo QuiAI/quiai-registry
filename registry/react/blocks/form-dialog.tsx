@@ -41,16 +41,23 @@ export function FormDialog({
   testId = 'form-dialog',
 }: FormDialogProps) {
   const [localOpen, setLocalOpen] = React.useState(false)
-  function changeOpen(next: boolean) {
-    setLocalOpen(next)
-    onOpenChange?.(next)
-  }
   const [pending, setPending] = React.useState(false)
   const [error, setError] = React.useState('')
+  const [errorVisible, setErrorVisible] = React.useState(false)
+  const isOpen = open ?? localOpen
+  function changeOpen(next: boolean) {
+    setLocalOpen(next)
+    // 关闭时清空本次打开周期的报错，保证下次打开是干净状态。
+    if (!next) {
+      setError('')
+      setErrorVisible(false)
+    }
+    onOpenChange?.(next)
+  }
 
   return (
     <Dialog
-      open={open ?? localOpen}
+      open={isOpen}
       onOpenChange={(next) => {
         if (!pending) changeOpen(next)
       }}
@@ -58,10 +65,6 @@ export function FormDialog({
       {trigger && <DialogTrigger render={trigger} />}
       <DialogContent
         data-testid={testId}
-        initialFocus={() => {
-          setError('')
-          return true
-        }}
         className={cn(
           'block max-h-[90dvh] max-w-md overflow-auto border bg-background text-foreground shadow-xl ring-0',
           className,
@@ -83,12 +86,14 @@ export function FormDialog({
             if (pending) return
             const values = new FormData(event.currentTarget)
             setError('')
+            setErrorVisible(false)
             setPending(true)
             try {
               await onSubmit(values)
               changeOpen(false)
             } catch (reason) {
               setError(reason instanceof Error ? reason.message : '提交失败，请重试')
+              setErrorVisible(true)
             } finally {
               setPending(false)
             }
@@ -97,7 +102,7 @@ export function FormDialog({
           <fieldset className="grid min-w-0 gap-4 text-sm" disabled={pending}>
             {children}
           </fieldset>
-          {error && (
+          {errorVisible && error && (
             <p role="alert" className="text-sm text-destructive">
               {error}
             </p>

@@ -2,7 +2,7 @@
 
 import * as React from 'react'
 import { mergeAttributes, Node } from '@tiptap/core'
-import { useEditor, EditorContent } from '@tiptap/react'
+import { useEditor, useEditorState, EditorContent } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import {
   Bold,
@@ -24,6 +24,25 @@ import {
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
+const DEFAULT_MAX_DATA_URL_BYTES = 2 * 1024 * 1024
+
+function isSafeImageSrc(src: unknown): src is string {
+  if (typeof src !== 'string') return false
+  const trimmed = src.trim()
+  if (!trimmed) return false
+  const lower = trimmed.toLowerCase()
+  if (lower.startsWith('data:image/svg+xml')) return false
+  return (
+    lower.startsWith('https://') ||
+    lower.startsWith('http://') ||
+    lower.startsWith('blob:') ||
+    lower.startsWith('data:image/') ||
+    trimmed.startsWith('/') ||
+    trimmed.startsWith('./') ||
+    trimmed.startsWith('../')
+  )
+}
+
 const InlineImage = Node.create({
   name: 'image',
   group: 'block',
@@ -40,16 +59,24 @@ const InlineImage = Node.create({
     return [{ tag: 'img[src]' }]
   },
   renderHTML({ HTMLAttributes }) {
+    const safeAttrs: Record<string, unknown> = { ...HTMLAttributes }
+    if (!isSafeImageSrc(safeAttrs.src)) {
+      delete safeAttrs.src
+    }
     return [
       'img',
-      mergeAttributes(HTMLAttributes, {
+      mergeAttributes(safeAttrs, {
         class: 'my-2 block max-w-full rounded-md border border-border object-contain',
       }),
     ]
   },
 })
 
-function fileToDataUrl(file: File): Promise<string> {
+function fileToDataUrl(file: File, maxBytes: number): Promise<string> {
+  if (file.size > maxBytes) {
+    const maxMb = (maxBytes / (1024 * 1024)).toFixed(maxBytes % (1024 * 1024) === 0 ? 0 : 1)
+    return Promise.reject(new Error(`图片大小超过 ${maxMb}MB 限制，请压缩后重试或配置自定义上传`))
+  }
   return new Promise((resolve, reject) => {
     const reader = new FileReader()
     reader.addEventListener('load', () => {
@@ -70,6 +97,8 @@ export interface RichTextEditorProps {
   onChange?: (html: string) => void
   /** 可选：自定义图片上传函数，未传时自动转为本地 Data URL 预览 */
   onUploadImage?: (file: File) => Promise<string>
+  /** 未传 onUploadImage 时本地 Data URL 预览的最大单图字节数，默认 2MB */
+  maxDataUrlBytes?: number
   /** 图片上传或读取失败回调 */
   onUploadError?: (error: unknown) => void
   /** 只读模式 */
@@ -115,6 +144,7 @@ export function RichTextEditor({
   defaultValue = '',
   onChange,
   onUploadImage,
+  maxDataUrlBytes = DEFAULT_MAX_DATA_URL_BYTES,
   onUploadError,
   readOnly = false,
   className,
@@ -125,10 +155,18 @@ export function RichTextEditor({
 }: RichTextEditorProps): React.JSX.Element {
   const fileInputId = React.useId()
   const [uploading, setUploading] = React.useState(false)
+  const mountedRef = React.useRef(true)
   const onChangeRef = React.useRef(onChange)
   const onUploadImageRef = React.useRef(onUploadImage)
   const onUploadErrorRef = React.useRef(onUploadError)
   const insertImagesRef = React.useRef<(files: File[]) => void>(() => {})
+
+  React.useEffect(() => {
+    mountedRef.current = true
+    return () => {
+      mountedRef.current = false
+    }
+  }, [])
 
   React.useEffect(() => {
     onChangeRef.current = onChange
@@ -172,143 +210,176 @@ export function RichTextEditor({
 
   React.useEffect(() => {
     insertImagesRef.current = (files: File[]) => {
-      if (!editor || readOnly || !files.length) return
+      if (!editor || editor.isDestroyed || readOnly || !files.length) return
       setUploading(true)
-      const uploader = onUploadImageRef.current ?? fileToDataUrl
+      const uploader =
+        onUploadImageRef.current ?? ((file: File) => fileToDataUrl(file, maxDataUrlBytes))
       void Promise.all(
         files.map(async (file) => {
           const src = await uploader(file)
+          if (!isSafeImageSrc(src)) {
+            throw new Error('不支持的图片地址协议')
+          }
           return { src, alt: file.name || 'image' }
         }),
       )
         .then((images) => {
+          if (!mountedRef.current || editor.isDestroyed) return
           const nodes = images.map((attrs) => ({ type: 'image', attrs }))
           editor.chain().focus().insertContent(nodes).run()
         })
         .catch((error: unknown) => {
+          if (!mountedRef.current) return
           onUploadErrorRef.current?.(error)
         })
         .finally(() => {
-          setUploading(false)
+          if (mountedRef.current) setUploading(false)
         })
     }
-  }, [editor, readOnly])
+  }, [editor, readOnly, maxDataUrlBytes])
 
   React.useEffect(() => {
-    if (!editor) return
+    if (!editor || editor.isDestroyed) return
     editor.setEditable(!readOnly)
   }, [editor, readOnly])
 
   React.useEffect(() => {
-    if (!editor || value === undefined) return
+    if (!editor || editor.isDestroyed || value === undefined) return
     if (editor.getHTML() !== value) {
       editor.commands.setContent(value, { emitUpdate: false })
     }
   }, [editor, value])
 
-  const groups: ToolbarItem[][] = editor
-    ? [
-        [
-          {
-            label: '加粗',
-            icon: Bold,
-            active: editor.isActive('bold'),
-            disabled: !editor.can().chain().focus().toggleBold().run(),
-            action: () => editor.chain().focus().toggleBold().run(),
-          },
-          {
-            label: '斜体',
-            icon: Italic,
-            active: editor.isActive('italic'),
-            disabled: !editor.can().chain().focus().toggleItalic().run(),
-            action: () => editor.chain().focus().toggleItalic().run(),
-          },
-          {
-            label: '删除线',
-            icon: Strikethrough,
-            active: editor.isActive('strike'),
-            disabled: !editor.can().chain().focus().toggleStrike().run(),
-            action: () => editor.chain().focus().toggleStrike().run(),
-          },
-          {
-            label: '行内代码',
-            icon: Code,
-            active: editor.isActive('code'),
-            disabled: !editor.can().chain().focus().toggleCode().run(),
-            action: () => editor.chain().focus().toggleCode().run(),
-          },
-        ],
-        [
-          {
-            label: '二级标题',
-            icon: Heading2,
-            active: editor.isActive('heading', { level: 2 }),
-            action: () => editor.chain().focus().toggleHeading({ level: 2 }).run(),
-          },
-          {
-            label: '三级标题',
-            icon: Heading3,
-            active: editor.isActive('heading', { level: 3 }),
-            action: () => editor.chain().focus().toggleHeading({ level: 3 }).run(),
-          },
-        ],
-        [
-          {
-            label: '无序列表',
-            icon: List,
-            active: editor.isActive('bulletList'),
-            action: () => editor.chain().focus().toggleBulletList().run(),
-          },
-          {
-            label: '有序列表',
-            icon: ListOrdered,
-            active: editor.isActive('orderedList'),
-            action: () => editor.chain().focus().toggleOrderedList().run(),
-          },
-          {
-            label: '引用',
-            icon: Quote,
-            active: editor.isActive('blockquote'),
-            action: () => editor.chain().focus().toggleBlockquote().run(),
-          },
-          {
-            label: '代码块',
-            icon: CodeXml,
-            active: editor.isActive('codeBlock'),
-            action: () => editor.chain().focus().toggleCodeBlock().run(),
-          },
-          {
-            label: '分割线',
-            icon: Minus,
-            action: () => editor.chain().focus().setHorizontalRule().run(),
-          },
-          {
-            label: '插入图片',
-            icon: ImagePlus,
-            disabled: uploading,
-            action: () => {
-              document.getElementById(fileInputId)?.click()
-            },
-          },
-        ],
-        [
-          {
-            label: '撤销',
-            icon: Undo2,
-            disabled: !editor.can().chain().focus().undo().run(),
-            action: () => editor.chain().focus().undo().run(),
-          },
-          {
-            label: '重做',
-            icon: Redo2,
-            disabled: !editor.can().chain().focus().redo().run(),
-            action: () => editor.chain().focus().redo().run(),
-          },
-        ],
-      ]
-    : []
+  const editorState = useEditorState({
+    editor,
+    selector: ({ editor: current }) => {
+      if (!current) return null
+      return {
+        isBold: current.isActive('bold'),
+        canBold: current.can().chain().focus().toggleBold().run(),
+        isItalic: current.isActive('italic'),
+        canItalic: current.can().chain().focus().toggleItalic().run(),
+        isStrike: current.isActive('strike'),
+        canStrike: current.can().chain().focus().toggleStrike().run(),
+        isCode: current.isActive('code'),
+        canCode: current.can().chain().focus().toggleCode().run(),
+        isH2: current.isActive('heading', { level: 2 }),
+        isH3: current.isActive('heading', { level: 3 }),
+        isBulletList: current.isActive('bulletList'),
+        isOrderedList: current.isActive('orderedList'),
+        isBlockquote: current.isActive('blockquote'),
+        isCodeBlock: current.isActive('codeBlock'),
+        canUndo: current.can().chain().focus().undo().run(),
+        canRedo: current.can().chain().focus().redo().run(),
+        textLength: current.getText().length,
+      }
+    },
+  })
 
-  const textLength = editor?.getText().length ?? 0
+  const groups: ToolbarItem[][] =
+    editor && editorState
+      ? [
+          [
+            {
+              label: '加粗',
+              icon: Bold,
+              active: editorState.isBold,
+              disabled: !editorState.canBold,
+              action: () => editor.chain().focus().toggleBold().run(),
+            },
+            {
+              label: '斜体',
+              icon: Italic,
+              active: editorState.isItalic,
+              disabled: !editorState.canItalic,
+              action: () => editor.chain().focus().toggleItalic().run(),
+            },
+            {
+              label: '删除线',
+              icon: Strikethrough,
+              active: editorState.isStrike,
+              disabled: !editorState.canStrike,
+              action: () => editor.chain().focus().toggleStrike().run(),
+            },
+            {
+              label: '行内代码',
+              icon: Code,
+              active: editorState.isCode,
+              disabled: !editorState.canCode,
+              action: () => editor.chain().focus().toggleCode().run(),
+            },
+          ],
+          [
+            {
+              label: '二级标题',
+              icon: Heading2,
+              active: editorState.isH2,
+              action: () => editor.chain().focus().toggleHeading({ level: 2 }).run(),
+            },
+            {
+              label: '三级标题',
+              icon: Heading3,
+              active: editorState.isH3,
+              action: () => editor.chain().focus().toggleHeading({ level: 3 }).run(),
+            },
+          ],
+          [
+            {
+              label: '无序列表',
+              icon: List,
+              active: editorState.isBulletList,
+              action: () => editor.chain().focus().toggleBulletList().run(),
+            },
+            {
+              label: '有序列表',
+              icon: ListOrdered,
+              active: editorState.isOrderedList,
+              action: () => editor.chain().focus().toggleOrderedList().run(),
+            },
+            {
+              label: '引用',
+              icon: Quote,
+              active: editorState.isBlockquote,
+              action: () => editor.chain().focus().toggleBlockquote().run(),
+            },
+            {
+              label: '代码块',
+              icon: CodeXml,
+              active: editorState.isCodeBlock,
+              action: () => editor.chain().focus().toggleCodeBlock().run(),
+            },
+            {
+              label: '分割线',
+              icon: Minus,
+              action: () => editor.chain().focus().setHorizontalRule().run(),
+            },
+            {
+              label: '插入图片',
+              icon: ImagePlus,
+              disabled: uploading,
+              action: () => {
+                document.getElementById(fileInputId)?.click()
+              },
+            },
+          ],
+          [
+            {
+              label: '撤销',
+              icon: Undo2,
+              disabled: !editorState.canUndo,
+              action: () => editor.chain().focus().undo().run(),
+            },
+            {
+              label: '重做',
+              icon: Redo2,
+              disabled: !editorState.canRedo,
+              action: () => editor.chain().focus().redo().run(),
+            },
+          ],
+        ]
+      : []
+
+  const textLength = editorState?.textLength ?? 0
 
   return (
     <div

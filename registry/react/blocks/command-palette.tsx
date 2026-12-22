@@ -42,6 +42,8 @@ export function CommandPalette({
   const [internal, setInternal] = React.useState(false)
   const [query, setQuery] = React.useState('')
   const [selected, setSelected] = React.useState(0)
+  const listId = React.useId()
+  const activeOptionRef = React.useRef<HTMLDivElement>(null)
   const visible = open ?? internal
 
   function reset() {
@@ -85,6 +87,11 @@ export function CommandPalette({
   const visibleItems = [...groups.values()].flat()
   const activeIndex = visibleItems.length === 0 ? -1 : Math.min(selected, visibleItems.length - 1)
 
+  React.useEffect(() => {
+    if (!visible || activeIndex < 0) return
+    activeOptionRef.current?.scrollIntoView({ block: 'nearest' })
+  }, [visible, activeIndex])
+
   function choose(item: CommandItem) {
     show(false)
     onSelect(item.id)
@@ -124,7 +131,7 @@ export function CommandPalette({
             autoFocus
             role="combobox"
             aria-expanded
-            aria-controls="command-palette-list"
+            aria-controls={listId}
             aria-label="命令面板搜索"
             value={query}
             onChange={(event) => {
@@ -139,11 +146,7 @@ export function CommandPalette({
             Esc
           </DialogClose>
         </div>
-        <div
-          id="command-palette-list"
-          role="listbox"
-          className="max-h-[55dvh] scroll-py-2 overflow-y-auto p-2"
-        >
+        <div id={listId} role="listbox" className="max-h-[55dvh] scroll-py-2 overflow-y-auto p-2">
           {visibleItems.length === 0 ? (
             <div className="p-8 text-center text-sm text-muted-foreground">没有匹配结果</div>
           ) : (
@@ -156,6 +159,7 @@ export function CommandPalette({
                   return (
                     <div
                       key={item.id}
+                      ref={active ? activeOptionRef : undefined}
                       role="option"
                       aria-selected={active}
                       data-selected={active}

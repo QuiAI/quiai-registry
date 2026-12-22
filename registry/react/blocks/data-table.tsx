@@ -39,9 +39,11 @@ export interface DataTableProps<TData extends RowData> {
   columns: ColumnDef<typeof dataTableFeatures, TData>[]
   data: TData[]
   getRowId?: (row: TData, index: number) => string
-  /** Provide pageSize to enable client pagination. Page numbers start at 1. */
+  /** Provide pageSize to enable pagination. Page numbers start at 1. */
   pageSize?: number
   page?: number
+  /** Provide total row count to enable server-side pagination (expects `data` to contain only the current page). */
+  total?: number
   onPageChange?: (page: number) => void
   /** Use stable row IDs when filtering or reordering the data. */
   selection?: RowSelectionState
@@ -81,6 +83,7 @@ export function DataTable<TData extends RowData>({
   getRowId,
   pageSize,
   page,
+  total,
   onPageChange,
   selection,
   onSelectionChange,
@@ -97,8 +100,10 @@ export function DataTable<TData extends RowData>({
   const rowSelection = selection ?? localSelection
   const selectable = !!onSelectionChange || !!selection
   const paginated = pageSize !== undefined && pageSize >= 1
+  const serverPaginated = paginated && total !== undefined
+  const totalCount = serverPaginated ? Math.max(0, Math.floor(total)) : data.length
   const size = paginated ? Math.floor(pageSize) : Math.max(1, data.length)
-  const pages = Math.max(1, Math.ceil(data.length / size))
+  const pages = Math.max(1, Math.ceil(totalCount / size))
   const current = Math.max(1, Math.min(page ?? localPage, pages))
   function changePage(next: number) {
     setLocalPage(next)
@@ -110,6 +115,7 @@ export function DataTable<TData extends RowData>({
     data,
     columns,
     getRowId,
+    rowCount: serverPaginated ? totalCount : undefined,
     state: { pagination: { pageIndex: current - 1, pageSize: size }, rowSelection },
     autoResetPageIndex: false,
     onRowSelectionChange: (update) => {
@@ -122,7 +128,7 @@ export function DataTable<TData extends RowData>({
         typeof update === 'function' ? update({ pageIndex: current - 1, pageSize: size }) : update
       changePage(next.pageIndex + 1)
     },
-    manualPagination: !paginated,
+    manualPagination: !paginated || serverPaginated,
   })
   const span = table.getVisibleLeafColumns().length + Number(selectable)
 
@@ -235,7 +241,7 @@ export function DataTable<TData extends RowData>({
           className="flex flex-wrap items-center justify-between gap-2 border-t px-4 py-3 text-[13px]"
         >
           <span aria-live="polite" className="text-muted-foreground">
-            共 {data.length} 条
+            共 {totalCount} 条
           </span>
           <div className="flex items-center gap-1 tabular-nums">
             <Button
