@@ -1061,64 +1061,9 @@
           "target": "src/components/theme-config/icons/service-error.svg"
         },
         {
-          "path": "registry/react/blocks/theme-config/icons/ant-design-close-outlined.svg",
-          "type": "registry:file",
-          "target": "src/components/theme-config/icons/ant-design-close-outlined.svg"
-        },
-        {
-          "path": "registry/react/blocks/theme-config/icons/ant-design-column-width-outlined.svg",
-          "type": "registry:file",
-          "target": "src/components/theme-config/icons/ant-design-column-width-outlined.svg"
-        },
-        {
-          "path": "registry/react/blocks/theme-config/icons/ant-design-line-outlined.svg",
-          "type": "registry:file",
-          "target": "src/components/theme-config/icons/ant-design-line-outlined.svg"
-        },
-        {
-          "path": "registry/react/blocks/theme-config/icons/ant-design-reload-outlined.svg",
-          "type": "registry:file",
-          "target": "src/components/theme-config/icons/ant-design-reload-outlined.svg"
-        },
-        {
-          "path": "registry/react/blocks/theme-config/icons/color-swatch-line.svg",
-          "type": "registry:file",
-          "target": "src/components/theme-config/icons/color-swatch-line.svg"
-        },
-        {
-          "path": "registry/react/blocks/theme-config/icons/hdr-auto.svg",
-          "type": "registry:file",
-          "target": "src/components/theme-config/icons/hdr-auto.svg"
-        },
-        {
           "path": "registry/react/blocks/theme-config/icons/logo.svg",
           "type": "registry:file",
           "target": "src/components/theme-config/icons/logo.svg"
-        },
-        {
-          "path": "registry/react/blocks/theme-config/icons/mdi-format-horizontal-align-left.svg",
-          "type": "registry:file",
-          "target": "src/components/theme-config/icons/mdi-format-horizontal-align-left.svg"
-        },
-        {
-          "path": "registry/react/blocks/theme-config/icons/mdi-format-horizontal-align-right.svg",
-          "type": "registry:file",
-          "target": "src/components/theme-config/icons/mdi-format-horizontal-align-right.svg"
-        },
-        {
-          "path": "registry/react/blocks/theme-config/icons/mdi-refresh.svg",
-          "type": "registry:file",
-          "target": "src/components/theme-config/icons/mdi-refresh.svg"
-        },
-        {
-          "path": "registry/react/blocks/theme-config/icons/nightlight-rounded.svg",
-          "type": "registry:file",
-          "target": "src/components/theme-config/icons/nightlight-rounded.svg"
-        },
-        {
-          "path": "registry/react/blocks/theme-config/icons/sunny.svg",
-          "type": "registry:file",
-          "target": "src/components/theme-config/icons/sunny.svg"
         },
         {
           "path": "registry/react/blocks/theme-config/index.ts",
@@ -1194,6 +1139,11 @@
           "path": "registry/react/blocks/theme-config/settings/preset/dark.json",
           "type": "registry:file",
           "target": "src/components/theme-config/settings/preset/dark.json"
+        },
+        {
+          "path": "registry/react/blocks/theme-config/settings/preset/inset.json",
+          "type": "registry:file",
+          "target": "src/components/theme-config/settings/preset/inset.json"
         },
         {
           "path": "registry/react/blocks/theme-config/settings/preset/default.json",
