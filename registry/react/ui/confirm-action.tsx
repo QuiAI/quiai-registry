@@ -76,7 +76,7 @@ export function ConfirmAction({
         overlayClassName="fixed inset-0 z-50 bg-black/45"
       >
         <AlertDialogTitle className="text-base font-semibold">{title}</AlertDialogTitle>
-        <AlertDialogDescription className="mt-2 text-sm leading-6 break-words text-muted-foreground">
+        <AlertDialogDescription className="mt-2 text-sm leading-6 wrap-break-word text-muted-foreground">
           {description}
         </AlertDialogDescription>
         {error && (
