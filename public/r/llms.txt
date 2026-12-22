@@ -72,3 +72,50 @@
 - `theme-switcher`: ThemeSwitcher — 主题切换。以点击位置为中心，切换整个页面的明暗主题。 [deps: lucide-react] [exports: ThemeSwitcher]
 - `tooltip`: Tooltip — shadcn Base UI 基础组件，统一样式和交互。 [deps: @base-ui/react] [exports: Tooltip, TooltipContent, TooltipProvider, TooltipTrigger]
 - `user-menu`: UserMenu — 用户菜单。在头像菜单中展示身份信息与账号操作。 [deps: @base-ui/react, lucide-react] [exports: UserMenu]
+
+## Golden Composition Recipes
+
+### 1. Base UI `render` composition (never use Radix `asChild`)
+```tsx
+<DialogClose render={<Button type="button" variant="outline">取消</Button>} />
+```
+
+### 2. Server-paginated `DataTable` + `TableToolbar`
+```tsx
+<TableToolbar search={q} onSearchChange={setQ} onRefresh={refetch} onAdd={openCreate} />
+<DataTable
+  columns={columns}
+  data={rows}
+  pageSize={20}
+  page={page}
+  total={total}
+  onPageChange={setPage}
+  isLoading={isFetching}
+  isError={isError}
+  onRetry={refetch}
+/>
+```
+
+### 3. `FormDialog` + `Select` (sentinel value) + inline error opt-out
+```tsx
+<FormDialog
+  open={open}
+  onOpenChange={setOpen}
+  title="编辑用户"
+  onSubmit={async (values) => {
+    const { error } = await fetchClient.POST("/users", {
+      headers: { [SILENT_ERROR_HEADER]: "1" },
+      body: { name: String(values.get("name") ?? ""), role },
+    })
+    if (error) throw new Error("保存失败，请检查输入")
+  }}
+>
+  <Select value={role} onValueChange={setRole}>
+    <SelectTrigger><SelectValue placeholder="选择角色" /></SelectTrigger>
+    <SelectContent>
+      <SelectItem value="all">全部角色</SelectItem>
+      <SelectItem value="admin">管理员</SelectItem>
+    </SelectContent>
+  </Select>
+</FormDialog>
+```
