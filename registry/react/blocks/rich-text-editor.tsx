@@ -175,6 +175,8 @@ export function RichTextEditor({
   }, [onChange, onUploadImage, onUploadError])
 
   const editor = useEditor({
+    // A suspended render can outlive the provisional editor created before commit.
+    immediatelyRender: false,
     extensions: [StarterKit, InlineImage],
     content: value ?? defaultValue,
     editable: !readOnly,
@@ -253,7 +255,7 @@ export function RichTextEditor({
   const editorState = useEditorState({
     editor,
     selector: ({ editor: current }) => {
-      if (!current) return null
+      if (!current || current.isDestroyed) return null
       return {
         isBold: current.isActive('bold'),
         canBold: current.can().chain().focus().toggleBold().run(),
